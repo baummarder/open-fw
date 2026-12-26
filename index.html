@@ -138,9 +138,10 @@
           </div>
         </div>
 
-        <!-- New projects: copy another <article class="project-card">,
-             adjust title/description/hardware, and choose a status badge:
-             status-dev | status-planned | status-open -->
+        <!-- New projects: copy another <article class="project-card">, add a .card-link
+             to the title, adjust title/description/hardware, choose a status badge
+             (status-dev | status-planned | status-open), and create a matching HTML page
+             in projects/. -->
         <div class="projects-grid">
           <!-- Project: PanaCore -->
           <article class="project-card">
@@ -159,7 +160,9 @@
               </span>
             </div>
             <p class="card-label">Custom Firmware Research</p>
-            <h3 class="card-title">PanaCore</h3>
+            <h3 class="card-title">
+              <a class="card-link" href="projects/panacore.html">PanaCore</a>
+            </h3>
             <p class="card-desc">
               Research and development around custom firmware for the Panasonic DMP-BDT310EG.
               The project explores the platform and investigates possibilities for open, understandable
@@ -171,6 +174,12 @@
                 <span class="meta-value">Panasonic DMP-BDT310EG</span>
               </span>
             </div>
+            <p class="card-cta" aria-hidden="true">
+              <span>View project guide</span>
+              <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </p>
           </article>
 
           <!-- Project: HellFireOS -->
@@ -189,7 +198,9 @@
               </span>
             </div>
             <p class="card-label">Custom OS Project</p>
-            <h3 class="card-title">HellFireOS</h3>
+            <h3 class="card-title">
+              <a class="card-link" href="projects/hellfireos.html">HellFireOS</a>
+            </h3>
             <p class="card-desc">
               A planned custom operating system project for the Amazon Fire TV Box (Bueller).
               The goal is to explore what an open operating system could look like on this device.
@@ -200,6 +211,12 @@
                 <span class="meta-value">Amazon Fire TV Box (Bueller)</span>
               </span>
             </div>
+            <p class="card-cta" aria-hidden="true">
+              <span>View project guide</span>
+              <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </p>
           </article>
 
           <!-- Placeholder-style card that invites growth (not a fake project) -->

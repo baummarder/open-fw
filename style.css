@@ -637,6 +637,28 @@ a {
   margin-bottom: 0.75rem;
 }
 
+/* Stretched link makes the whole card clickable while keeping a real <a> for keyboard/screen readers */
+.project-card:focus-within {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 3px;
+}
+
+.card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+}
+
+.card-link:focus-visible {
+  outline: none; /* focus is shown on the card container via :focus-within */
+}
+
 .card-desc {
   color: var(--text-muted);
   font-size: 0.95rem;
@@ -647,6 +669,22 @@ a {
   margin-top: auto;
   padding-top: 1rem;
   border-top: 1px solid var(--border);
+}
+
+.card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  color: var(--accent-light);
+  font-size: 0.86rem;
+  font-weight: 550;
+  transition: gap var(--transition), color var(--transition);
+}
+
+.project-card:hover .card-cta {
+  gap: 0.7rem;
+  color: #fff;
 }
 
 .meta-item {
@@ -853,6 +891,109 @@ a {
 
 .cta-action {
   flex: none;
+}
+
+/* --------------------------------------------------------------------------
+   Project guide pages
+   -------------------------------------------------------------------------- */
+.guide-main {
+  padding-block: clamp(3.5rem, 7vw, 6rem) clamp(4rem, 8vw, 6.5rem);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: color var(--transition), transform var(--transition);
+}
+
+.back-link:hover {
+  color: var(--accent-light);
+  transform: translateX(-2px);
+}
+
+.guide-hero {
+  max-width: 780px;
+  margin-bottom: 2rem;
+}
+
+.guide-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.guide-device {
+  color: var(--text-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+}
+
+.guide-title {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  margin-bottom: 1rem;
+}
+
+.guide-lead {
+  max-width: 660px;
+  color: var(--text-muted);
+  font-size: 1.08rem;
+}
+
+.coming-soon-card {
+  max-width: 780px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(76, 157, 255, 0.14), transparent 50%),
+    var(--surface);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius-md);
+}
+
+.coming-soon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid rgba(103, 183, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(103, 183, 255, 0.1);
+  color: var(--accent-light);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.coming-soon-title {
+  font-size: 1.45rem;
+  font-weight: 680;
+  margin-bottom: 0.6rem;
+}
+
+.coming-soon-text {
+  max-width: 620px;
+  color: var(--text-muted);
+  font-size: 0.96rem;
+  margin-bottom: 1.5rem;
+}
+
+.coming-soon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
 }
 
 /* Small external-resource note, visually separated from OpenFW content */
