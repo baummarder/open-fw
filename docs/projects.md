@@ -6,8 +6,8 @@ OpenFW hosts independent research and development efforts in open software, cust
 
 | Project | Status | Target | Documentation | License |
 | --- | --- | --- | --- | --- |
-| [PanaCore](../projects/panacore/README.md) | In Development | Panasonic DMP-BDT310EG | [README](../projects/panacore/README.md), [docs](../projects/panacore/docs/README.md) | Per-project license (not yet specified) |
-| [HellFireOS](../projects/hellfireos/README.md) | Planned | Amazon Fire TV Box (Bueller) | [README](../projects/hellfireos/README.md), [docs](../projects/hellfireos/docs/README.md) | Per-project license (not yet specified) |
+| [PanaCore](../projects/panacore/README.md) | In Development | Panasonic DMP-BDT310EG | [README](../projects/panacore/README.md), [docs](../projects/panacore/docs/README.md) | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| [HellFireOS](../projects/hellfireos/README.md) | Planned | Amazon Fire TV Box (Bueller) | [README](../projects/hellfireos/README.md), [docs](../projects/hellfireos/docs/README.md) | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 
 The website at [open-fw.is-a.software](https://open-fw.is-a.software/) reflects these projects and statuses. Status must stay consistent across the website and documentation.
 
@@ -28,7 +28,7 @@ Only `Planned` and `In Development` are currently assigned to OpenFW projects. O
 ## Adding a project
 
 1. Create `projects/<project-name>/` following the layout in [projects/README.md](../projects/README.md).
-2. Add a `README.md` with a clear, factual description, target hardware or platform, status, and license information (or an explicit note that no license has been assigned yet).
+2. Add a `README.md` with a clear, factual description, target hardware or platform, status, and verified license information.
 3. Add a `docs/` directory with a documentation index and a status document.
 4. Add a row to the table above and, if the project should be listed publicly, add its verified metadata to `projects.json`, a card with matching `data-project` / `data-field` hooks to the Projects section of `index.html`, and a matching guide page in `projects/`.
 5. Do not add feature lists, screenshots, changelogs, or milestones until there is something real to document.

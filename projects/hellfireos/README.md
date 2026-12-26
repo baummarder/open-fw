@@ -27,4 +27,11 @@ Design notes and platform documentation will be added here once they exist.
 
 ## License
 
-No license has been assigned to HellFireOS yet. A license will be chosen deliberately and documented in this directory when code or other licensed material is published. Third-party code is never relicensed automatically; see [docs/licensing.md](../../docs/licensing.md).
+HellFireOS's project directory is licensed under the Apache License 2.0. See
+[LICENSE](LICENSE) for the complete text and the
+[official Apache-2.0 license](https://www.apache.org/licenses/LICENSE-2.0).
+
+This project-specific license applies to the HellFireOS project material in
+this directory. It does not change the root website repository's AGPL-3.0
+license. Third-party code or documentation keeps its original license and
+notices.

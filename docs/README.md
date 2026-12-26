@@ -12,20 +12,26 @@ open-fw/
 │   │   ├── feature_request.md
 │   │   └── config.yml
 │   ├── PULL_REQUEST_TEMPLATE.md
-│   └── labels.md
+│   ├── labels.md
+│   └── workflows/
+│       └── quality.yml
 ├── assets/                 # Website graphics, GitHub, docs search and project sync scripts
 ├── docs/                   # Project-wide documentation (this directory)
 │   ├── README.md           # Documentation index and repository structure
 │   ├── projects.md         # Project index and status vocabulary
-│   └── licensing.md        # Licensing guidance
+│   ├── licensing.md        # Licensing guidance
+│   └── local-development.md # Local preview, editing and validation guide
 ├── projects/               # One directory per OpenFW project
 │   ├── README.md           # How to add and structure a project
 │   ├── panacore/
 │   └── hellfireos/
+├── scripts/
+│   └── check-site.py       # Standard-library repository consistency checks
 ├── CONTRIBUTING.md
 ├── CODE_OF_CONDUCT.md
 ├── SECURITY.md
 ├── CNAME                   # GitHub Pages custom domain
+├── CHANGELOG.md            # Curated verified update record
 ├── LICENSE                 # GNU AGPL-3.0 (applies to this website repository)
 ├── README.md
 ├── 404.html                # Custom not-found page
@@ -50,6 +56,7 @@ HTML pages, and [docs/projects.md](projects.md) together.
 | --- | --- |
 | [docs/projects.md](projects.md) | Overview of OpenFW projects, their status, and rules for adding new ones |
 | [docs/licensing.md](licensing.md) | Comparison of AGPL-3.0, GPL-3.0, and Apache-2.0 and how OpenFW intends to use them |
+| [docs/local-development.md](local-development.md) | Requirements, local preview, editing, project metadata, and validation |
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | How to report issues and contribute changes |
 | [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) | Community expectations and reporting |
 | [SECURITY.md](../SECURITY.md) | Private vulnerability reporting |

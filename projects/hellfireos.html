@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="HellFireOS project guide by OpenFW. A planned custom operating system project for the Amazon Fire TV Box (Bueller). Guide coming soon.">
+  <meta name="description" content="HellFireOS project overview by OpenFW. A planned custom operating system project for the Amazon Fire TV Box (Bueller).">
   <meta name="theme-color" content="#0b1220">
   <title>HellFireOS – OpenFW Project Guide</title>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OpenFW">
   <meta property="og:title" content="HellFireOS – OpenFW Project Guide">
-  <meta property="og:description" content="Planned custom operating system project for the Amazon Fire TV Box (Bueller). Guide coming soon.">
+  <meta property="og:description" content="Planned custom operating system project for the Amazon Fire TV Box (Bueller).">
   <meta property="og:url" content="https://open-fw.is-a.software/projects/hellfireos.html">
   <meta property="og:image" content="https://open-fw.is-a.software/assets/social-preview.png">
   <meta property="og:image:alt" content="OpenFW – Open Source Firmware &amp; Software">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="HellFireOS – OpenFW Project Guide">
-  <meta name="twitter:description" content="Planned custom operating system project for the Amazon Fire TV Box (Bueller). Guide coming soon.">
+  <meta name="twitter:description" content="Planned custom operating system project for the Amazon Fire TV Box (Bueller).">
   <meta name="twitter:image" content="https://open-fw.is-a.software/assets/social-preview.png">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
@@ -107,11 +107,14 @@
             </div>
             <div class="guide-detail">
               <dt>License</dt>
-              <dd data-field="license">Not specified yet</dd>
+              <dd>
+                <span data-field="license">Apache-2.0</span>
+                <a class="inline-link" href="https://www.apache.org/licenses/LICENSE-2.0" data-link-field="licenseUrl" target="_blank" rel="noopener noreferrer">Official text</a>
+              </dd>
             </div>
             <div class="guide-detail">
               <dt>Documentation</dt>
-              <dd data-field="documentation">Coming Soon</dd>
+              <dd data-field="documentation">Available</dd>
             </div>
             <div class="guide-detail">
               <dt>Repository</dt>
@@ -120,26 +123,66 @@
           </dl>
           <p class="guide-section-text">
             HellFireOS is a planned OpenFW project for the Amazon Fire TV Box (Bueller).
-            This page is the central place for its project guide and documentation.
+            The repository currently documents its intent, target hardware, status and
+            documentation structure. No implementation work or architecture decisions
+            are published yet.
           </p>
         </section>
 
-        <!-- Future documentation sections can be added here (e.g. design notes, platform notes, resources)
-             by adding more <section class="guide-section"> blocks inside .guide-layout. -->
-        <section class="guide-section guide-section-placeholder" aria-labelledby="coming-soon-title">
-          <p class="coming-soon-badge">
-            <span class="status-dot" aria-hidden="true"></span>
-            Coming Soon
-          </p>
-          <h2 id="coming-soon-title" class="guide-section-title">Project guide in preparation</h2>
+        <section class="guide-section" aria-labelledby="target-title">
+          <p class="guide-section-label">Target hardware</p>
+          <h2 id="target-title" class="guide-section-title">Amazon Fire TV Box (Bueller)</h2>
           <p class="guide-section-text">
-            The HellFireOS guide is currently being prepared. When there is verified information to share,
-            this section will be replaced with documentation, notes, and resources for the project.
+            The verified target is the Amazon Fire TV Box (Bueller). The repository does
+            not currently publish verified platform capabilities, supported hardware
+            features, architecture decisions, or implementation details.
+          </p>
+        </section>
+
+        <section class="guide-section" aria-labelledby="status-title">
+          <p class="guide-section-label">Current status</p>
+          <h2 id="status-title" class="guide-section-title">Planned, with no documented implementation</h2>
+          <p class="guide-section-text">
+            HellFireOS remains Planned. Work has not yet been documented in this repository.
+            Its purpose is to explore the possibility of an open operating system for the
+            target device when project work begins.
+          </p>
+        </section>
+
+        <section class="guide-section" aria-labelledby="planning-title">
+          <p class="guide-section-label">Planning boundaries</p>
+          <h2 id="planning-title" class="guide-section-title">What this page does not claim</h2>
+          <ul class="guide-list">
+            <li>No operating-system components are implemented or documented.</li>
+            <li>No architecture, boot process, kernel, userspace, or build decision is published.</li>
+            <li>No hardware feature or capability is described as supported.</li>
+            <li>No release, milestone, or technical finding is claimed.</li>
+          </ul>
+        </section>
+
+        <section class="guide-section" aria-labelledby="published-title">
+          <p class="guide-section-label">Published documentation</p>
+          <h2 id="published-title" class="guide-section-title">Available project material</h2>
+          <ul class="guide-list">
+            <li><a class="inline-link" href="https://github.com/baummarder/open-fw/blob/main/projects/hellfireos/README.md" target="_blank" rel="noopener noreferrer">HellFireOS project README</a></li>
+            <li><a class="inline-link" href="https://github.com/baummarder/open-fw/blob/main/projects/hellfireos/docs/README.md" target="_blank" rel="noopener noreferrer">HellFireOS documentation index</a></li>
+            <li><a class="inline-link" href="https://github.com/baummarder/open-fw/blob/main/projects/hellfireos/docs/status.md" target="_blank" rel="noopener noreferrer">HellFireOS status statement</a></li>
+            <li><a class="inline-link" href="https://github.com/baummarder/open-fw/blob/main/projects/hellfireos/LICENSE" target="_blank" rel="noopener noreferrer">HellFireOS Apache-2.0 license</a></li>
+          </ul>
+        </section>
+
+        <section class="guide-section" aria-labelledby="navigation-title">
+          <p class="guide-section-label">Documentation navigation</p>
+          <h2 id="navigation-title" class="guide-section-title">Continue with the project repository</h2>
+          <p class="guide-section-text">
+            The project folder is the source for its current README, status statement,
+            documentation index and license. Future technical documents should be added
+            only when verified material exists.
           </p>
           <div class="guide-actions">
             <a class="btn btn-secondary" href="../index.html#projects">Back to all projects</a>
-            <a class="btn btn-primary" href="https://github.com/baummarder/open-fw" target="_blank" rel="noopener noreferrer">
-              <span>OpenFW on GitHub</span>
+            <a class="btn btn-primary" href="https://github.com/baummarder/open-fw/tree/main/projects/hellfireos" target="_blank" rel="noopener noreferrer">
+              <span>Open HellFireOS files</span>
               <svg class="icon icon-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
                 <path fill="currentColor" d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>

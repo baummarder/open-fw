@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="PanaCore project guide by OpenFW. A custom firmware research project for the Panasonic DMP-BDT310EG. Guide coming soon.">
+  <meta name="description" content="PanaCore project overview by OpenFW. A custom firmware research project for the Panasonic DMP-BDT310EG with factual status and published documentation.">
   <meta name="theme-color" content="#0b1220">
   <title>PanaCore – OpenFW Project Guide</title>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OpenFW">
   <meta property="og:title" content="PanaCore – OpenFW Project Guide">
-  <meta property="og:description" content="Custom firmware research project for the Panasonic DMP-BDT310EG. Guide coming soon.">
+  <meta property="og:description" content="Custom firmware research project for the Panasonic DMP-BDT310EG with factual status and published documentation.">
   <meta property="og:url" content="https://open-fw.is-a.software/projects/panacore.html">
   <meta property="og:image" content="https://open-fw.is-a.software/assets/social-preview.png">
   <meta property="og:image:alt" content="OpenFW – Open Source Firmware &amp; Software">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="PanaCore – OpenFW Project Guide">
-  <meta name="twitter:description" content="Custom firmware research project for the Panasonic DMP-BDT310EG. Guide coming soon.">
+  <meta name="twitter:description" content="Custom firmware research project for the Panasonic DMP-BDT310EG with factual status and published documentation.">
   <meta name="twitter:image" content="https://open-fw.is-a.software/assets/social-preview.png">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
@@ -107,11 +107,14 @@
             </div>
             <div class="guide-detail">
               <dt>License</dt>
-              <dd data-field="license">Not specified yet</dd>
+              <dd>
+                <span data-field="license">Apache-2.0</span>
+                <a class="inline-link" href="https://www.apache.org/licenses/LICENSE-2.0" data-link-field="licenseUrl" target="_blank" rel="noopener noreferrer">Official text</a>
+              </dd>
             </div>
             <div class="guide-detail">
               <dt>Documentation</dt>
-              <dd data-field="documentation">Coming Soon</dd>
+              <dd data-field="documentation">Available</dd>
             </div>
             <div class="guide-detail">
               <dt>Repository</dt>
@@ -119,27 +122,98 @@
             </div>
           </dl>
           <p class="guide-section-text">
-            PanaCore is an OpenFW project focused on custom firmware research for the Panasonic DMP-BDT310EG.
-            This page is the central place for its project guide and documentation.
+            PanaCore is an OpenFW project focused on custom firmware research for the
+            Panasonic DMP-BDT310EG. The repository currently documents the project's
+            intent, target hardware, status and documentation structure; it does not
+            publish technical findings or implemented firmware.
           </p>
         </section>
 
-        <!-- Future documentation sections can be added here (e.g. installation, notes, resources)
-             by adding more <section class="guide-section"> blocks inside .guide-layout. -->
-        <section class="guide-section guide-section-placeholder" aria-labelledby="coming-soon-title">
-          <p class="coming-soon-badge">
-            <span class="status-dot" aria-hidden="true"></span>
-            Coming Soon
-          </p>
-          <h2 id="coming-soon-title" class="guide-section-title">Project guide in preparation</h2>
+        <section class="guide-section" aria-labelledby="target-title">
+          <p class="guide-section-label">Target hardware</p>
+          <h2 id="target-title" class="guide-section-title">Panasonic DMP-BDT310EG</h2>
           <p class="guide-section-text">
-            The PanaCore guide is currently being prepared. When there is verified information to share,
-            this section will be replaced with documentation, notes, and resources for the project.
+            The verified target for PanaCore is the Panasonic DMP-BDT310EG. The project
+            repository does not currently publish verified hardware architecture,
+            firmware format, boot process, or build instructions.
+          </p>
+        </section>
+
+        <section class="guide-section" aria-labelledby="objectives-title">
+          <p class="guide-section-label">Research objectives</p>
+          <h2 id="objectives-title" class="guide-section-title">What PanaCore aims to investigate</h2>
+          <ul class="guide-list">
+            <li>Investigate the Panasonic DMP-BDT310EG platform when verified material becomes available.</li>
+            <li>Explore whether open, understandable software is technically possible on this hardware.</li>
+            <li>Document results only when supporting repository material is available.</li>
+            <li>Respect existing licenses and preserve third-party notices.</li>
+          </ul>
+        </section>
+
+        <section class="guide-section" aria-labelledby="areas-title">
+          <p class="guide-section-label">Research areas</p>
+          <h2 id="areas-title" class="guide-section-title">Potential areas for future documentation</h2>
+          <p class="guide-section-text">
+            These are areas the project intends to investigate. They are not claims of
+            completed work or published findings.
+          </p>
+          <ul class="guide-list">
+            <li>Hardware and platform documentation</li>
+            <li>Firmware structure and format</li>
+            <li>Reproducible build or analysis procedures</li>
+            <li>License, attribution and third-party notice requirements</li>
+          </ul>
+        </section>
+
+        <section class="guide-section" aria-labelledby="evidence-title">
+          <p class="guide-section-label">Evidence and certainty</p>
+          <h2 id="evidence-title" class="guide-section-title">What is known, supported, or unresolved</h2>
+          <dl class="guide-details">
+            <div class="guide-detail">
+              <dt>Verified</dt>
+              <dd>PanaCore is In Development, targets the DMP-BDT310EG, and currently publishes project documentation structure and status only.</dd>
+            </div>
+            <div class="guide-detail">
+              <dt>Strongly supported</dt>
+              <dd>The project README explicitly defines custom firmware research and platform investigation as its scope.</dd>
+            </div>
+            <div class="guide-detail">
+              <dt>Hypothesis</dt>
+              <dd>Open, understandable software may be possible on this hardware. This is a project goal, not a published finding.</dd>
+            </div>
+            <div class="guide-detail">
+              <dt>Unknown or unresolved</dt>
+              <dd>Hardware architecture, firmware format, boot process, buildability, jailbreak status, and custom firmware functionality are not documented here.</dd>
+            </div>
+          </dl>
+          <p class="guide-section-text">
+            No jailbreak or custom firmware functionality is claimed as operational.
+          </p>
+        </section>
+
+        <section class="guide-section" aria-labelledby="published-title">
+          <p class="guide-section-label">Published documentation</p>
+          <h2 id="published-title" class="guide-section-title">Available project material</h2>
+          <ul class="guide-list">
+            <li><a class="inline-link" href="https://github.com/baummarder/open-fw/blob/main/projects/panacore/README.md" target="_blank" rel="noopener noreferrer">PanaCore project README</a></li>
+            <li><a class="inline-link" href="https://github.com/baummarder/open-fw/blob/main/projects/panacore/docs/README.md" target="_blank" rel="noopener noreferrer">PanaCore documentation index</a></li>
+            <li><a class="inline-link" href="https://github.com/baummarder/open-fw/blob/main/projects/panacore/docs/status.md" target="_blank" rel="noopener noreferrer">PanaCore status statement</a></li>
+            <li><a class="inline-link" href="https://github.com/baummarder/open-fw/blob/main/projects/panacore/LICENSE" target="_blank" rel="noopener noreferrer">PanaCore Apache-2.0 license</a></li>
+          </ul>
+        </section>
+
+        <section class="guide-section" aria-labelledby="references-title">
+          <p class="guide-section-label">References and resources</p>
+          <h2 id="references-title" class="guide-section-title">Repository references</h2>
+          <p class="guide-section-text">
+            No external technical references are published in the repository at this time.
+            The project README and documentation files above are the available source of
+            verified project information.
           </p>
           <div class="guide-actions">
             <a class="btn btn-secondary" href="../index.html#projects">Back to all projects</a>
-            <a class="btn btn-primary" href="https://github.com/baummarder/open-fw" target="_blank" rel="noopener noreferrer">
-              <span>OpenFW on GitHub</span>
+            <a class="btn btn-primary" href="https://github.com/baummarder/open-fw/tree/main/projects/panacore" target="_blank" rel="noopener noreferrer">
+              <span>Open PanaCore files</span>
               <svg class="icon icon-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
                 <path fill="currentColor" d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>

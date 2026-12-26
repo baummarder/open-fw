@@ -1,0 +1,43 @@
+name: Website quality checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate repository structure and metadata
+        run: python3 scripts/check-site.py
+
+      - name: Validate HTML
+        run: npx --yes html-validate@10.10.0 index.html docs.html updates.html 404.html projects/*.html
+
+      - name: Check JavaScript syntax
+        run: node --check assets/projects.js && node --check assets/docs.js && node --check assets/github.js
+
+      - name: Validate projects JSON
+        run: python3 -m json.tool projects.json >/dev/null
+
+      - name: Check committed whitespace
+        run: git diff --check HEAD^ HEAD

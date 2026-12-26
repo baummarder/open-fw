@@ -41,4 +41,6 @@ By submitting a contribution, you agree that it may be distributed under the lic
 
 ## Maintainership
 
-This project is maintained by the repository owner. There is no automated release or CI pipeline; reviews and merges are handled manually.
+This project is maintained by the repository owner. GitHub Actions runs
+lightweight quality checks for pushes and pull requests; maintainers still
+review changes manually.

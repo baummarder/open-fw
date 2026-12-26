@@ -31,13 +31,13 @@ Official texts: [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html), [GPL-3.0
 | Area | Intended license approach | Current state |
 | --- | --- | --- |
 | Website repository (`index.html`, `style.css`, `assets/`, website docs) | **GNU AGPL-3.0** for the website source; this also covers the network-source expectation if a modified version is operated remotely | AGPL-3.0 in root [`LICENSE`](../LICENSE) |
-| Custom firmware and OS projects | Choose per project based on its goals and dependencies: AGPL-3.0 if network-facing components are central, GPL-3.0 for standalone system software where copyleft without the network clause fits better, Apache-2.0 for reusable libraries or tools | No license assigned to [PanaCore](../projects/panacore/README.md) or [HellFireOS](../projects/hellfireos/README.md) yet |
+| Custom firmware and OS projects | Apache-2.0 for OpenFW-owned project material where the relevant rights are available; preserve third-party licenses and notices | [PanaCore](../projects/panacore/README.md) and [HellFireOS](../projects/hellfireos/README.md) publish Apache-2.0 project license files |
 | Documentation | Kept alongside the repository or project it describes, under the license applicable to that repository | Covered by root `LICENSE` unless a project states otherwise |
 
 ## Rules
 
-1. **Each project chooses its own license.** A project's `LICENSE` file and `README.md` state the terms that apply to that project. The website's AGPL-3.0 license does not automatically determine a separate project's license.
+1. **Each project states its own license.** A project's `LICENSE` file and `README.md` state the terms that apply to that project. The website's AGPL-3.0 license does not automatically determine a separate project's license.
 2. **Do not automatically relicense third-party code.** Third-party source, firmware, binary blobs, vendor SDKs, and documentation keep their original licenses and notices unless their rights holders grant a change. Attribute them clearly and keep their license texts.
 3. **Verify compatibility before combining code.** If a project incorporates third-party components, check whether their licenses can be combined with the intended project license.
-4. **Do not claim a license that is not present.** Until a project includes a license file or an explicit statement in its README, treat its licensing as unspecified.
+4. **Do not claim a license that is not present.** Apache-2.0 is the standard for OpenFW-owned project material when the relevant rights are available. A project may claim Apache-2.0 only when its project `LICENSE` file and README are present and third-party rights are preserved.
 5. **Keep the existing website license intact.** Changes to the website remain under the root AGPL-3.0 unless an explicit, deliberate decision is documented.

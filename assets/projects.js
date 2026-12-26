@@ -18,10 +18,13 @@
     if (typeof url !== 'string' || !url) {
       return false;
     }
-    // Relative paths or the verified OpenFW GitHub organization only.
+    // Relative paths, the verified OpenFW GitHub organization, or the official
+    // Apache-2.0 license text only.
     var isScheme = /^[a-z][a-z0-9+.-]*:/i.test(url);
     var isRelative = !isScheme && url.charAt(0) !== '/' && url.indexOf('//') !== 0;
-    return isRelative || url.indexOf('https://github.com/baummarder/') === 0;
+    return isRelative ||
+      url.indexOf('https://github.com/baummarder/') === 0 ||
+      url === 'https://www.apache.org/licenses/LICENSE-2.0';
   }
 
   function valueFor(project, field) {

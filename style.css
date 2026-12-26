@@ -1058,6 +1058,18 @@ a {
   margin-top: 1rem;
 }
 
+.guide-list {
+  margin: 1rem 0 0;
+  padding-left: 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.96rem;
+  list-style: disc;
+}
+
+.guide-list li + li {
+  margin-top: 0.45rem;
+}
+
 /* Placeholder section is replaced with real documentation when available */
 .guide-section-placeholder {
   background:
@@ -1461,6 +1473,52 @@ a {
 
 .updates-main .section-header .guide-section-title {
   margin-bottom: 0.4rem;
+}
+
+.updates-explanation {
+  margin-bottom: 1.25rem;
+  padding: 1.15rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.updates-explanation-title {
+  margin-bottom: 0.65rem;
+  color: var(--accent-light);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.updates-categories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+.updates-categories li {
+  position: relative;
+  padding-left: 0.85rem;
+}
+
+.updates-categories li::before {
+  content: "";
+  position: absolute;
+  top: 0.65em;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.updates-categories span {
+  color: var(--text);
+  font-weight: 600;
 }
 
 /* Styles for manually added changelog entries (template in updates.html) */
@@ -2067,6 +2125,10 @@ a {
   .principles-grid,
   .hero-stats,
   .guide-details {
+    grid-template-columns: 1fr;
+  }
+
+  .updates-categories {
     grid-template-columns: 1fr;
   }
 
