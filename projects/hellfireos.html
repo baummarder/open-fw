@@ -6,10 +6,21 @@
   <meta name="description" content="HellFireOS project guide by OpenFW. A planned custom operating system project for the Amazon Fire TV Box (Bueller). Guide coming soon.">
   <meta name="theme-color" content="#0b1220">
   <title>HellFireOS – OpenFW Project Guide</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenFW">
+  <meta property="og:title" content="HellFireOS – OpenFW Project Guide">
+  <meta property="og:description" content="Planned custom operating system project for the Amazon Fire TV Box (Bueller). Guide coming soon.">
+  <meta property="og:url" content="https://open-fw.is-a.software/projects/hellfireos.html">
+  <meta property="og:image" content="https://open-fw.is-a.software/assets/social-preview.png">
+  <meta property="og:image:alt" content="OpenFW – Open Source Firmware &amp; Software">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HellFireOS – OpenFW Project Guide">
+  <meta name="twitter:description" content="Planned custom operating system project for the Amazon Fire TV Box (Bueller). Guide coming soon.">
+  <meta name="twitter:image" content="https://open-fw.is-a.software/assets/social-preview.png">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
 </head>
-<body id="top">
+<body id="top" data-projects-src="../projects.json">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <div class="page-bg" aria-hidden="true">
@@ -24,17 +35,18 @@
         <span class="brand-name">Open<span class="brand-accent">FW</span></span>
       </a>
 
-      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-controls="site-nav">
       <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
         <span></span>
       </label>
 
-      <nav class="site-nav" aria-label="Main navigation">
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <ul class="nav-list">
           <li><a class="nav-link" href="../index.html">Home</a></li>
           <li><a class="nav-link is-active" href="../index.html#projects" aria-current="page">Projects</a></li>
           <li><a class="nav-link" href="../docs.html">Documentation</a></li>
           <li><a class="nav-link" href="../updates.html">Updates</a></li>
+          <li><a class="nav-link" href="../index.html#about">About</a></li>
           <li>
             <a class="nav-link nav-link-github" href="https://github.com/baummarder/open-fw" target="_blank" rel="noopener noreferrer">
               <svg class="icon" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
@@ -48,7 +60,7 @@
     </div>
   </header>
 
-  <main id="main" class="guide-main">
+  <main id="main" class="guide-main" data-project="hellfireos">
     <div class="container">
       <a class="back-link" href="../index.html">
         <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -63,14 +75,14 @@
           <span>Project Guide</span>
         </p>
         <div class="guide-meta">
-          <span class="status-badge status-planned">
+          <span class="status-badge status-planned" data-status-badge>
             <span class="status-dot" aria-hidden="true"></span>
-            Planned
+            <span data-field="status">Planned</span>
           </span>
-          <p class="guide-device"><span class="guide-device-label">Target device:</span> Amazon Fire TV Box (Bueller)</p>
+          <p class="guide-device"><span class="guide-device-label">Target device:</span> <span data-field="target">Amazon Fire TV Box (Bueller)</span></p>
         </div>
-        <h1 class="guide-title">HellFireOS</h1>
-        <p class="guide-lead">
+        <h1 class="guide-title" data-field="name">HellFireOS</h1>
+        <p class="guide-lead" data-field="description">
           A planned custom operating system project for the Amazon Fire TV Box (Bueller).
           The goal is to explore what an open operating system could look like on this device.
         </p>
@@ -83,27 +95,27 @@
           <dl class="guide-details">
             <div class="guide-detail">
               <dt>Status</dt>
-              <dd>Planned</dd>
+              <dd data-field="status">Planned</dd>
             </div>
             <div class="guide-detail">
               <dt>Type</dt>
-              <dd>Custom Operating System</dd>
+              <dd data-field="type">Custom Operating System</dd>
             </div>
             <div class="guide-detail">
               <dt>Target</dt>
-              <dd>Amazon Fire TV Box (Bueller)</dd>
+              <dd data-field="target">Amazon Fire TV Box (Bueller)</dd>
             </div>
             <div class="guide-detail">
               <dt>License</dt>
-              <dd>Not specified yet</dd>
+              <dd data-field="license">Not specified yet</dd>
             </div>
             <div class="guide-detail">
               <dt>Documentation</dt>
-              <dd>Coming Soon</dd>
+              <dd data-field="documentation">Coming Soon</dd>
             </div>
             <div class="guide-detail">
               <dt>Repository</dt>
-              <dd>Not available yet</dd>
+              <dd data-field="repositoryUrl">Not available yet</dd>
             </div>
           </dl>
           <p class="guide-section-text">
@@ -155,6 +167,7 @@
           <li><a class="footer-link" href="../index.html#projects">Projects</a></li>
           <li><a class="footer-link" href="../docs.html">Documentation</a></li>
           <li><a class="footer-link" href="../updates.html">Updates</a></li>
+          <li><a class="footer-link" href="../index.html#about">About</a></li>
         </ul>
       </div>
 
@@ -175,5 +188,7 @@
       </p>
     </div>
   </footer>
+
+  <script src="../assets/projects.js" defer></script>
 </body>
 </html>

@@ -6,6 +6,17 @@
   <meta name="description" content="OpenFW documentation hub: getting started, project documentation, development, licensing, contributing, and external resources.">
   <meta name="theme-color" content="#0b1220">
   <title>Documentation – OpenFW</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenFW">
+  <meta property="og:title" content="Documentation – OpenFW">
+  <meta property="og:description" content="Documentation hub for OpenFW: guides, project notes, licensing, contributing, and external resources.">
+  <meta property="og:url" content="https://open-fw.is-a.software/docs.html">
+  <meta property="og:image" content="https://open-fw.is-a.software/assets/social-preview.png">
+  <meta property="og:image:alt" content="OpenFW – Open Source Firmware &amp; Software">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Documentation – OpenFW">
+  <meta name="twitter:description" content="Documentation hub for OpenFW: guides, project notes, licensing, contributing, and external resources.">
+  <meta name="twitter:image" content="https://open-fw.is-a.software/assets/social-preview.png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -24,17 +35,18 @@
         <span class="brand-name">Open<span class="brand-accent">FW</span></span>
       </a>
 
-      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-controls="site-nav">
       <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
         <span></span>
       </label>
 
-      <nav class="site-nav" aria-label="Main navigation">
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <ul class="nav-list">
           <li><a class="nav-link" href="index.html">Home</a></li>
           <li><a class="nav-link" href="index.html#projects">Projects</a></li>
           <li><a class="nav-link is-active" href="docs.html" aria-current="page">Documentation</a></li>
           <li><a class="nav-link" href="updates.html">Updates</a></li>
+          <li><a class="nav-link" href="index.html#about">About</a></li>
           <li>
             <a class="nav-link nav-link-github" href="https://github.com/baummarder/open-fw" target="_blank" rel="noopener noreferrer">
               <svg class="icon" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
@@ -72,7 +84,7 @@
             </ul>
           </nav>
           <div class="docs-sidebar-note">
-            <p>Markdown documents open on GitHub for readable formatting.</p>
+            <p>Markdown files link to their source on GitHub; they are not rendered as HTML on this site.</p>
             <a class="inline-link" href="https://github.com/baummarder/open-fw" target="_blank" rel="noopener noreferrer">Browse repository</a>
           </div>
         </aside>
@@ -90,6 +102,21 @@
               entries marked <span class="availability-badge badge-prepared">In Preparation</span> are planned but not published yet.
             </p>
           </header>
+
+          <form class="docs-search" data-docs-search role="search" hidden>
+            <label class="docs-search-label" for="docs-search-input">Search documentation entries</label>
+            <input
+              id="docs-search-input"
+              class="docs-search-input"
+              type="search"
+              placeholder="Filter by title, file name, or topic&hellip;"
+              autocomplete="off"
+            >
+            <p class="docs-search-status" data-docs-search-status role="status" aria-live="polite"></p>
+            <p class="docs-search-empty" data-docs-search-empty hidden>
+              No documentation entries match your search. Try a different term or browse the sections below.
+            </p>
+          </form>
 
           <section class="docs-section" id="getting-started" aria-labelledby="getting-started-title">
             <p class="guide-section-label">01</p>
@@ -326,6 +353,7 @@
           <li><a class="footer-link" href="index.html#projects">Projects</a></li>
           <li><a class="footer-link" href="docs.html">Documentation</a></li>
           <li><a class="footer-link" href="updates.html">Updates</a></li>
+          <li><a class="footer-link" href="index.html#about">About</a></li>
         </ul>
       </div>
 
@@ -346,5 +374,7 @@
       </p>
     </div>
   </footer>
+
+  <script src="assets/docs.js" defer></script>
 </body>
 </html>

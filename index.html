@@ -6,10 +6,21 @@
   <meta name="description" content="OpenFW is an independent open-source development project for open software, custom firmware, operating system components, and technical tools.">
   <meta name="theme-color" content="#0b1220">
   <title>OpenFW – Open Source Firmware &amp; Software</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenFW">
+  <meta property="og:title" content="OpenFW – Open Source Firmware &amp; Software">
+  <meta property="og:description" content="Independent open-source development: open software, custom firmware, operating system components, and technical tools.">
+  <meta property="og:url" content="https://open-fw.is-a.software/">
+  <meta property="og:image" content="https://open-fw.is-a.software/assets/social-preview.png">
+  <meta property="og:image:alt" content="OpenFW – Open Source Firmware &amp; Software">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenFW – Open Source Firmware &amp; Software">
+  <meta name="twitter:description" content="Independent open-source development: open software, custom firmware, operating system components, and technical tools.">
+  <meta name="twitter:image" content="https://open-fw.is-a.software/assets/social-preview.png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
-<body id="top">
+<body id="top" data-projects-src="projects.json">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Subtle background grid/gradient layers (decorative) -->
@@ -27,17 +38,18 @@
       </a>
 
       <!-- CSS-only mobile navigation toggle (no JavaScript) -->
-      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-controls="site-nav">
       <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
         <span></span>
       </label>
 
-      <nav class="site-nav" aria-label="Main navigation">
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <ul class="nav-list">
           <li><a class="nav-link is-active" href="#top" aria-current="page">Home</a></li>
           <li><a class="nav-link" href="#projects">Projects</a></li>
           <li><a class="nav-link" href="docs.html">Documentation</a></li>
           <li><a class="nav-link" href="updates.html">Updates</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
           <li>
             <a class="nav-link nav-link-github" href="https://github.com/baummarder/open-fw" target="_blank" rel="noopener noreferrer">
               <svg class="icon" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
@@ -140,13 +152,12 @@
           </div>
         </div>
 
-        <!-- New projects: copy another <article class="project-card">, add a .card-link
-             to the title, fill in the metadata items (type, target, license, documentation,
-             repository only if available), choose a status badge (status-dev | status-planned |
-             status-open), and create a matching HTML page in projects/ with the same metadata. -->
+        <!-- New projects: add an entry to projects.json, copy a <article class="project-card">
+             with matching data-project / data-field hooks, and create a matching guide page in
+             projects/ with the same hooks. Static text is kept as a no-JavaScript fallback. -->
         <div class="projects-grid">
-          <!-- Project: PanaCore -->
-          <article class="project-card">
+          <!-- Project: PanaCore (metadata synced from projects.json) -->
+          <article class="project-card" data-project="panacore">
             <div class="card-top">
               <div class="card-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -156,16 +167,16 @@
                   <path d="M12 9.5 14 11l-2 1.5"/>
                 </svg>
               </div>
-              <span class="status-badge status-dev">
+              <span class="status-badge status-dev" data-status-badge>
                 <span class="status-dot" aria-hidden="true"></span>
-                In Development
+                <span data-field="status">In Development</span>
               </span>
             </div>
-            <p class="card-label">Custom Firmware Research</p>
+            <p class="card-label" data-field="label">Custom Firmware Research</p>
             <h3 class="card-title">
-              <a class="card-link" href="projects/panacore.html">PanaCore</a>
+              <a class="card-link" href="projects/panacore.html" data-field="name" data-link-field="pageUrl">PanaCore</a>
             </h3>
-            <p class="card-desc">
+            <p class="card-desc" data-field="description">
               Research and development around custom firmware for the Panasonic DMP-BDT310EG.
               The project explores the platform and investigates possibilities for open, understandable
               software on this hardware.
@@ -173,19 +184,19 @@
             <div class="card-meta card-meta-grid">
               <span class="meta-item">
                 <span class="meta-key">Type</span>
-                <span class="meta-value">Custom Firmware</span>
+                <span class="meta-value" data-field="type">Custom Firmware</span>
               </span>
               <span class="meta-item">
                 <span class="meta-key">Target</span>
-                <span class="meta-value">Panasonic DMP-BDT310EG</span>
+                <span class="meta-value" data-field="target">Panasonic DMP-BDT310EG</span>
               </span>
               <span class="meta-item">
                 <span class="meta-key">License</span>
-                <span class="meta-value">Not specified yet</span>
+                <span class="meta-value" data-field="license">Not specified yet</span>
               </span>
               <span class="meta-item">
                 <span class="meta-key">Documentation</span>
-                <span class="meta-value">Coming Soon</span>
+                <span class="meta-value" data-field="documentation">Coming Soon</span>
               </span>
             </div>
             <p class="card-cta" aria-hidden="true">
@@ -196,8 +207,8 @@
             </p>
           </article>
 
-          <!-- Project: HellFireOS -->
-          <article class="project-card">
+          <!-- Project: HellFireOS (metadata synced from projects.json) -->
+          <article class="project-card" data-project="hellfireos">
             <div class="card-top">
               <div class="card-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -206,35 +217,35 @@
                   <path d="M12 12c1.2 1 2 2 2 3.2A2.2 2.2 0 0 1 9.8 16c0-.9.3-1.6 1-2.2"/>
                 </svg>
               </div>
-              <span class="status-badge status-planned">
+              <span class="status-badge status-planned" data-status-badge>
                 <span class="status-dot" aria-hidden="true"></span>
-                Planned
+                <span data-field="status">Planned</span>
               </span>
             </div>
-            <p class="card-label">Custom OS Project</p>
+            <p class="card-label" data-field="label">Custom OS Project</p>
             <h3 class="card-title">
-              <a class="card-link" href="projects/hellfireos.html">HellFireOS</a>
+              <a class="card-link" href="projects/hellfireos.html" data-field="name" data-link-field="pageUrl">HellFireOS</a>
             </h3>
-            <p class="card-desc">
+            <p class="card-desc" data-field="description">
               A planned custom operating system project for the Amazon Fire TV Box (Bueller).
               The goal is to explore what an open operating system could look like on this device.
             </p>
             <div class="card-meta card-meta-grid">
               <span class="meta-item">
                 <span class="meta-key">Type</span>
-                <span class="meta-value">Custom Operating System</span>
+                <span class="meta-value" data-field="type">Custom Operating System</span>
               </span>
               <span class="meta-item">
                 <span class="meta-key">Target</span>
-                <span class="meta-value">Amazon Fire TV Box (Bueller)</span>
+                <span class="meta-value" data-field="target">Amazon Fire TV Box (Bueller)</span>
               </span>
               <span class="meta-item">
                 <span class="meta-key">License</span>
-                <span class="meta-value">Not specified yet</span>
+                <span class="meta-value" data-field="license">Not specified yet</span>
               </span>
               <span class="meta-item">
                 <span class="meta-key">Documentation</span>
-                <span class="meta-value">Coming Soon</span>
+                <span class="meta-value" data-field="documentation">Coming Soon</span>
               </span>
             </div>
             <p class="card-cta" aria-hidden="true">
@@ -279,6 +290,74 @@
           Project status is communicated honestly&mdash;no invented milestones or features.
           See <a class="inline-link" href="updates.html">Updates</a> for project news and GitHub activity.
         </p>
+      </div>
+    </section>
+
+    <!-- Live public GitHub summary -->
+    <section class="section section-alt" id="github" aria-labelledby="github-home-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">
+              <span class="eyebrow-line" aria-hidden="true"></span>
+              <span>GitHub Activity</span>
+            </p>
+            <h2 id="github-home-title" class="section-title">Open development, in public</h2>
+            <p class="section-lead">
+              Live public repository data from GitHub. No authentication, no tracking&mdash;
+              see <a class="inline-link" href="updates.html">Updates</a> for full activity and the changelog.
+            </p>
+          </div>
+        </div>
+
+        <div class="home-github" data-github-home>
+          <div class="home-github-head">
+            <a
+              class="home-github-repo inline-link"
+              href="https://github.com/baummarder/open-fw"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open baummarder/open-fw on GitHub (external website)"
+            >baummarder/open-fw</a>
+            <p class="home-github-status" data-home-github-status role="status">
+              Live GitHub data requires JavaScript.
+            </p>
+          </div>
+
+          <dl class="home-github-grid">
+            <div class="home-github-stat">
+              <dt>Stars</dt>
+              <dd data-home-github="stars">&mdash;</dd>
+            </div>
+            <div class="home-github-stat">
+              <dt>Forks</dt>
+              <dd data-home-github="forks">&mdash;</dd>
+            </div>
+            <div class="home-github-stat">
+              <dt>Open issues</dt>
+              <dd data-home-github="issues">&mdash;</dd>
+            </div>
+            <div class="home-github-stat">
+              <dt>Last update</dt>
+              <dd data-home-github="updated">&mdash;</dd>
+            </div>
+          </dl>
+
+          <div class="home-github-details">
+            <p class="home-github-item">
+              <span class="home-github-key">Latest commit</span>
+              <span class="home-github-value" data-home-github-link="commit">Requires JavaScript.</span>
+            </p>
+            <p class="home-github-item">
+              <span class="home-github-key">Latest release</span>
+              <span class="home-github-value" data-home-github-link="release">Requires JavaScript.</span>
+            </p>
+          </div>
+
+          <p class="home-github-foot">
+            <a class="inline-link" href="updates.html">View commits, issues, releases and repository details</a>
+          </p>
+        </div>
       </div>
     </section>
 
@@ -461,7 +540,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <a class="brand brand-footer" href="#top" aria-label="Back to top">
+        <a class="brand brand-footer" href="#top" aria-label="OpenFW home page">
           <img src="assets/logo.svg" alt="" class="brand-mark" width="32" height="32">
           <span class="brand-name">Open<span class="brand-accent">FW</span></span>
         </a>
@@ -475,6 +554,7 @@
           <li><a class="footer-link" href="#projects">Projects</a></li>
           <li><a class="footer-link" href="docs.html">Documentation</a></li>
           <li><a class="footer-link" href="updates.html">Updates</a></li>
+          <li><a class="footer-link" href="#about">About</a></li>
         </ul>
       </div>
 
@@ -499,5 +579,8 @@
       </p>
     </div>
   </footer>
+
+  <script src="assets/projects.js" defer></script>
+  <script src="assets/github.js" defer></script>
 </body>
 </html>

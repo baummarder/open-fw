@@ -1,0 +1,34 @@
+{
+  "projects": [
+    {
+      "id": "panacore",
+      "name": "PanaCore",
+      "description": "Research and development around custom firmware for the Panasonic DMP-BDT310EG. The project explores the platform and investigates possibilities for open, understandable software on this hardware.",
+      "label": "Custom Firmware Research",
+      "type": "Custom Firmware",
+      "target": "Panasonic DMP-BDT310EG",
+      "status": "In Development",
+      "statusClass": "status-dev",
+      "license": "Not specified yet",
+      "documentation": "Coming Soon",
+      "documentationUrl": "projects/panacore.html",
+      "repositoryUrl": null,
+      "pageUrl": "projects/panacore.html"
+    },
+    {
+      "id": "hellfireos",
+      "name": "HellFireOS",
+      "description": "A planned custom operating system project for the Amazon Fire TV Box (Bueller). The goal is to explore what an open operating system could look like on this device.",
+      "label": "Custom OS Project",
+      "type": "Custom Operating System",
+      "target": "Amazon Fire TV Box (Bueller)",
+      "status": "Planned",
+      "statusClass": "status-planned",
+      "license": "Not specified yet",
+      "documentation": "Coming Soon",
+      "documentationUrl": "projects/hellfireos.html",
+      "repositoryUrl": null,
+      "pageUrl": "projects/hellfireos.html"
+    }
+  ]
+}

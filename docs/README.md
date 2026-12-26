@@ -13,7 +13,7 @@ open-fw/
 │   │   └── config.yml
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   └── labels.md
-├── assets/                 # Website graphics (logo, favicon) and github.js
+├── assets/                 # Website graphics, GitHub, docs search and project sync scripts
 ├── docs/                   # Project-wide documentation (this directory)
 │   ├── README.md           # Documentation index and repository structure
 │   ├── projects.md         # Project index and status vocabulary
@@ -28,11 +28,21 @@ open-fw/
 ├── CNAME                   # GitHub Pages custom domain
 ├── LICENSE                 # GNU AGPL-3.0 (applies to this website repository)
 ├── README.md
-├── docs.html               # Documentation hub
+├── 404.html                # Custom not-found page
+├── docs.html               # Documentation hub (with client-side search)
 ├── index.html              # Static website entry point
+├── projects.json           # Single source of truth for website project metadata
 ├── style.css               # Shared website styles
 └── updates.html            # Changelog and GitHub activity
 ```
+
+## Website project metadata
+
+`projects.json` holds the verified metadata used by the homepage project cards and the
+individual project guide pages (`assets/projects.js` syncs `data-project` / `data-field`
+elements). Static HTML on those pages mirrors `projects.json` so the website remains
+accurate without JavaScript. When adding a project, update `projects.json`, the matching
+HTML pages, and [docs/projects.md](projects.md) together.
 
 ## Documentation index
 
