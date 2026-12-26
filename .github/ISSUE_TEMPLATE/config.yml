@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://github.com/baummarder/open-fw/blob/main/docs/README.md
+    about: Project index, structure, licensing guidance, and contribution rules.
+  - name: Security reporting
+    url: https://github.com/baummarder/open-fw/blob/main/SECURITY.md
+    about: Report vulnerabilities privately; do not open public issues for security problems.
