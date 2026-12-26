@@ -48,14 +48,14 @@
 
   <main id="main" class="guide-main">
     <div class="container">
-      <a class="back-link" href="../index.html#projects">
+      <a class="back-link" href="../index.html">
         <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
           <path d="M19 12H5M11 6l-6 6 6 6"/>
         </svg>
-        <span>Back to projects</span>
+        <span>Back to homepage</span>
       </a>
 
-      <div class="guide-hero">
+      <header class="guide-hero">
         <p class="eyebrow">
           <span class="eyebrow-line" aria-hidden="true"></span>
           <span>Project Guide</span>
@@ -65,34 +65,62 @@
             <span class="status-dot" aria-hidden="true"></span>
             In Development
           </span>
-          <span class="guide-device">Panasonic DMP-BDT310EG</span>
+          <p class="guide-device"><span class="guide-device-label">Target device:</span> Panasonic DMP-BDT310EG</p>
         </div>
         <h1 class="guide-title">PanaCore</h1>
         <p class="guide-lead">
-          Custom firmware research for the Panasonic DMP-BDT310EG. This page will host the project guide and documentation as it becomes available.
+          Research and development around custom firmware for the Panasonic DMP-BDT310EG.
+          The project explores the platform and investigates possibilities for open, understandable software on this hardware.
         </p>
-      </div>
+      </header>
 
-      <section class="coming-soon-card" aria-labelledby="coming-soon-title">
-        <p class="coming-soon-badge">
-          <span class="status-dot" aria-hidden="true"></span>
-          Coming Soon
-        </p>
-        <h2 id="coming-soon-title" class="coming-soon-title">Project guide in preparation</h2>
-        <p class="coming-soon-text">
-          The PanaCore guide is currently being prepared. When there is verified information to share,
-          you will find documentation, notes, and resources for this project here.
-        </p>
-        <div class="coming-soon-actions">
-          <a class="btn btn-secondary" href="../index.html#projects">Back to overview</a>
-          <a class="btn btn-primary" href="https://github.com/baummarder/open-fw" target="_blank" rel="noopener noreferrer">
-            <span>OpenFW on GitHub</span>
-            <svg class="icon icon-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-              <path fill="currentColor" d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </div>
-      </section>
+      <div class="guide-layout">
+        <section class="guide-section" aria-labelledby="overview-title">
+          <p class="guide-section-label">Overview</p>
+          <h2 id="overview-title" class="guide-section-title">About this project</h2>
+          <dl class="guide-details">
+            <div class="guide-detail">
+              <dt>Status</dt>
+              <dd>In Development</dd>
+            </div>
+            <div class="guide-detail">
+              <dt>Category</dt>
+              <dd>Custom Firmware Research</dd>
+            </div>
+            <div class="guide-detail">
+              <dt>Target device</dt>
+              <dd>Panasonic DMP-BDT310EG</dd>
+            </div>
+          </dl>
+          <p class="guide-section-text">
+            PanaCore is an OpenFW project focused on custom firmware research for the Panasonic DMP-BDT310EG.
+            This page is the central place for its project guide and documentation.
+          </p>
+        </section>
+
+        <!-- Future documentation sections can be added here (e.g. installation, notes, resources)
+             by adding more <section class="guide-section"> blocks inside .guide-layout. -->
+        <section class="guide-section guide-section-placeholder" aria-labelledby="coming-soon-title">
+          <p class="coming-soon-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            Coming Soon
+          </p>
+          <h2 id="coming-soon-title" class="guide-section-title">Project guide in preparation</h2>
+          <p class="guide-section-text">
+            The PanaCore guide is currently being prepared. When there is verified information to share,
+            this section will be replaced with documentation, notes, and resources for the project.
+          </p>
+          <div class="guide-actions">
+            <a class="btn btn-secondary" href="../index.html#projects">Back to all projects</a>
+            <a class="btn btn-primary" href="https://github.com/baummarder/open-fw" target="_blank" rel="noopener noreferrer">
+              <span>OpenFW on GitHub</span>
+              <svg class="icon icon-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </section>
+      </div>
     </div>
   </main>
 
