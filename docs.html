@@ -71,9 +71,9 @@
 
       <div class="docs-layout">
         <!-- On-page documentation navigation -->
-        <aside class="docs-sidebar" aria-label="Documentation sections">
+        <aside class="docs-sidebar" aria-label="Documentation sidebar">
           <p class="docs-sidebar-label">On this page</p>
-          <nav class="docs-sidebar-nav">
+          <nav class="docs-sidebar-nav" aria-label="Documentation sections">
             <ul class="docs-nav">
               <li><a class="docs-nav-link" href="#getting-started">Getting Started</a></li>
               <li><a class="docs-nav-link" href="#project-documentation">Project Documentation</a></li>
@@ -103,7 +103,7 @@
             </p>
           </header>
 
-          <form class="docs-search" data-docs-search role="search" hidden>
+          <div class="docs-search" data-docs-search role="search" hidden>
             <label class="docs-search-label" for="docs-search-input">Search documentation entries</label>
             <input
               id="docs-search-input"
@@ -116,7 +116,7 @@
             <p class="docs-search-empty" data-docs-search-empty hidden>
               No documentation entries match your search. Try a different term or browse the sections below.
             </p>
-          </form>
+          </div>
 
           <section class="docs-section" id="getting-started" aria-labelledby="getting-started-title">
             <p class="guide-section-label">01</p>

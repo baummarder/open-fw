@@ -6,13 +6,13 @@
 (function () {
   'use strict';
 
-  var form = document.querySelector('[data-docs-search]');
+  var search = document.querySelector('[data-docs-search]');
   var content = document.querySelector('.docs-content');
-  if (!form || !content) {
+  if (!search || !content) {
     return;
   }
 
-  var input = form.querySelector('input[type="search"]');
+  var input = search.querySelector('input[type="search"]');
   var status = document.querySelector('[data-docs-search-status]');
   var empty = document.querySelector('[data-docs-search-empty]');
   var sections = Array.prototype.slice.call(content.querySelectorAll('.docs-section'));
@@ -20,7 +20,7 @@
     return;
   }
 
-  form.hidden = false;
+  search.hidden = false;
 
   function normalize(text) {
     return (text || '').toLowerCase().trim();
@@ -63,7 +63,4 @@
   }
 
   input.addEventListener('input', update);
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
-  });
 })();
