@@ -855,6 +855,67 @@ a {
   flex: none;
 }
 
+/* Small external-resource note, visually separated from OpenFW content */
+.resource-section {
+  padding-block: 0 clamp(3rem, 6vw, 4.5rem);
+}
+
+.resource-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.35rem 1.6rem;
+  background: rgba(15, 24, 40, 0.45);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.resource-label {
+  color: var(--text-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.resource-title {
+  font-size: 1.1rem;
+  font-weight: 650;
+  margin-bottom: 0.35rem;
+}
+
+.resource-desc {
+  max-width: 660px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.resource-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  flex: none;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+  color: var(--accent-light);
+  font-size: 0.9rem;
+  font-weight: 550;
+  transition: border-color var(--transition), background var(--transition),
+    color var(--transition), transform var(--transition);
+}
+
+.resource-link:hover {
+  border-color: var(--border-strong);
+  background: var(--accent-tint);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
 /* --------------------------------------------------------------------------
    14. Footer
    -------------------------------------------------------------------------- */
@@ -937,6 +998,15 @@ a {
   .cta-box {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .resource-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .resource-link {
+    width: 100%;
   }
 
   .footer-inner {
