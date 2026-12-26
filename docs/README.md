@@ -13,7 +13,7 @@ open-fw/
 │   │   └── config.yml
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   └── labels.md
-├── assets/                 # Website graphics (logo, favicon)
+├── assets/                 # Website graphics (logo, favicon) and github.js
 ├── docs/                   # Project-wide documentation (this directory)
 │   ├── README.md           # Documentation index and repository structure
 │   ├── projects.md         # Project index and status vocabulary
@@ -28,8 +28,10 @@ open-fw/
 ├── CNAME                   # GitHub Pages custom domain
 ├── LICENSE                 # GNU AGPL-3.0 (applies to this website repository)
 ├── README.md
+├── docs.html               # Documentation hub
 ├── index.html              # Static website entry point
-└── style.css
+├── style.css               # Shared website styles
+└── updates.html            # Changelog and GitHub activity
 ```
 
 ## Documentation index

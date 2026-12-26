@@ -263,6 +263,7 @@ a {
 }
 
 .nav-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -276,6 +277,21 @@ a {
 .nav-link:hover,
 .nav-link:focus-visible {
   color: var(--text);
+}
+
+.nav-link.is-active {
+  color: var(--accent-light);
+}
+
+.nav-link.is-active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0.5rem;
+  right: 0.5rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
 }
 
 .nav-link-github {
@@ -671,6 +687,12 @@ a {
   border-top: 1px solid var(--border);
 }
 
+.card-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1rem;
+}
+
 .card-cta {
   display: inline-flex;
   align-items: center;
@@ -992,7 +1014,7 @@ a {
 
 .guide-details {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 1px;
   margin: 0 0 1.5rem;
   background: var(--border);
@@ -1128,6 +1150,494 @@ a {
 }
 
 /* --------------------------------------------------------------------------
+   13b. Interior page header & breadcrumbs
+   -------------------------------------------------------------------------- */
+.page-main {
+  padding-block: clamp(2rem, 4vw, 3rem) clamp(4rem, 8vw, 6rem);
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  color: var(--text-subtle);
+  font-size: 0.86rem;
+}
+
+.breadcrumbs li + li::before {
+  content: "/";
+  margin-right: 0.5rem;
+  color: var(--border-strong);
+}
+
+.breadcrumbs a {
+  transition: color var(--transition);
+}
+
+.breadcrumbs a:hover {
+  color: var(--accent-light);
+}
+
+.page-intro {
+  max-width: 780px;
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.page-intro .guide-title {
+  margin-bottom: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   13c. Documentation hub
+   -------------------------------------------------------------------------- */
+.docs-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.docs-sidebar {
+  position: sticky;
+  top: 6rem;
+  padding: 1.35rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.docs-sidebar-label {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+
+.docs-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.docs-nav-link {
+  display: block;
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  transition: color var(--transition), background var(--transition);
+}
+
+.docs-nav-link:hover,
+.docs-nav-link:focus-visible {
+  color: var(--text);
+  background: var(--accent-tint);
+}
+
+.docs-sidebar-note {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-subtle);
+  font-size: 0.82rem;
+}
+
+.docs-sidebar-note p {
+  margin-bottom: 0.45rem;
+}
+
+.docs-content {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3rem);
+  min-width: 0;
+}
+
+.docs-section {
+  scroll-margin-top: 6rem;
+}
+
+.docs-section + .docs-section {
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.docs-section .guide-section-title {
+  margin-bottom: 0.4rem;
+}
+
+.docs-section > .guide-section-text {
+  margin-bottom: 1.25rem;
+}
+
+.doc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.doc-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 1rem 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition);
+}
+
+.doc-item:hover {
+  border-color: var(--border-strong);
+}
+
+.doc-item-prepared {
+  background: rgba(15, 24, 40, 0.45);
+  border-style: dashed;
+}
+
+.doc-item-main {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.doc-item-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.doc-item-desc {
+  margin-top: 0.15rem;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+.inline-meta {
+  color: var(--text-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.doc-item-link {
+  flex: none;
+  color: var(--accent-light);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-decoration: underline;
+  text-decoration-color: rgba(143, 208, 255, 0.35);
+  text-underline-offset: 3px;
+  transition: color var(--transition), text-decoration-color var(--transition);
+}
+
+.doc-item-link:hover {
+  color: #fff;
+  text-decoration-color: var(--accent-light);
+}
+
+.availability-badge {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 0.22rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.badge-available {
+  color: var(--status-dev);
+  background: rgba(103, 183, 255, 0.1);
+  border-color: rgba(103, 183, 255, 0.28);
+}
+
+.badge-prepared {
+  color: var(--status-planned);
+  background: rgba(224, 184, 120, 0.1);
+  border-color: rgba(224, 184, 120, 0.26);
+}
+
+.badge-external {
+  color: var(--status-open);
+  background: rgba(148, 169, 196, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   13d. Updates timeline & GitHub integration
+   -------------------------------------------------------------------------- */
+.updates-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.updates-main .section-header {
+  margin-bottom: 1.5rem;
+}
+
+.updates-main .section-header .guide-section-title {
+  margin-bottom: 0.4rem;
+}
+
+/* Styles for manually added changelog entries (template in updates.html) */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-left: 1px solid var(--border);
+  padding-left: 1.25rem;
+}
+
+.timeline-card {
+  padding: 1.2rem 1.4rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.timeline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.timeline-date {
+  color: var(--text-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.category-badge {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid rgba(103, 183, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(103, 183, 255, 0.1);
+  color: var(--accent-light);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.timeline-title {
+  font-size: 1.1rem;
+  font-weight: 650;
+  margin-bottom: 0.4rem;
+}
+
+.timeline-text {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius-md);
+}
+
+.empty-state-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 0.4rem;
+  color: var(--accent-light);
+  background: var(--accent-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.empty-state-title {
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+
+.empty-state-text {
+  color: var(--text-muted);
+  font-size: 0.93rem;
+}
+
+.github-section {
+  padding: clamp(1.5rem, 3vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.github-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.github-header .guide-section-text {
+  margin-top: 0.35rem;
+}
+
+.github-notice {
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.github-status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+  padding: 0.7rem 1rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+.github-status .status-dot {
+  color: var(--accent);
+}
+
+.github-status.is-ok .status-dot {
+  color: var(--status-dev);
+}
+
+.github-status.is-error .status-dot,
+.github-status.is-error {
+  color: var(--status-planned);
+}
+
+.github-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.github-grid .github-card:first-child {
+  grid-column: 1 / -1;
+}
+
+.github-card,
+.github-repo {
+  padding: 1.15rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.github-card-title {
+  font-size: 0.92rem;
+  font-weight: 650;
+  margin-bottom: 0.85rem;
+}
+
+.github-state {
+  color: var(--text-subtle);
+  font-size: 0.88rem;
+}
+
+.github-state-error {
+  color: var(--status-planned);
+}
+
+.github-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.github-item + .github-item {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.github-item-title {
+  font-size: 0.9rem;
+  font-weight: 550;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.github-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+  color: var(--text-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.github-sep {
+  opacity: 0.6;
+}
+
+.github-repo {
+  margin-top: 1rem;
+}
+
+.github-repo-name {
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.github-repo-desc {
+  margin-top: 0.35rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.github-repo-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.github-repo-fact dt {
+  color: var(--text-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.github-repo-fact dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.88rem;
+}
+
+.github-footnote {
+  margin-top: 1.25rem;
+  color: var(--text-subtle);
+  font-size: 0.8rem;
+}
+
+/* --------------------------------------------------------------------------
    14. Footer
    -------------------------------------------------------------------------- */
 .site-footer {
@@ -1218,6 +1728,20 @@ a {
 
   .resource-link {
     width: 100%;
+  }
+
+  .docs-layout,
+  .updates-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .docs-sidebar {
+    position: static;
+  }
+
+  .docs-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
   }
 
   .footer-inner {
@@ -1334,11 +1858,25 @@ a {
     margin-top: 0.5rem;
   }
 
+  .nav-link.is-active::after {
+    bottom: 0.35rem;
+    left: 0;
+    right: auto;
+    width: 2px;
+    height: 1em;
+  }
+
+  .card-meta-grid,
+  .github-grid,
   .projects-grid,
   .principles-grid,
   .hero-stats,
   .guide-details {
     grid-template-columns: 1fr;
+  }
+
+  .github-grid .github-card:first-child {
+    grid-column: auto;
   }
 
   .guide-actions .btn {

@@ -30,7 +30,7 @@ Only `Planned` and `In Development` are currently assigned to OpenFW projects. O
 1. Create `projects/<project-name>/` following the layout in [projects/README.md](../projects/README.md).
 2. Add a `README.md` with a clear, factual description, target hardware or platform, status, and license information (or an explicit note that no license has been assigned yet).
 3. Add a `docs/` directory with a documentation index and a status document.
-4. Add a row to the table above and, if the project should be listed publicly, add a card to the Projects section of `index.html`.
+4. Add a row to the table above and, if the project should be listed publicly, add a card with consistent metadata to the Projects section of `index.html` plus a matching guide page in `projects/`.
 5. Do not add feature lists, screenshots, changelogs, or milestones until there is something real to document.
 
 ## Scope and honesty

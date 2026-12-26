@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OpenFW documentation hub: getting started, project documentation, development, licensing, contributing, and external resources.">
+  <meta name="theme-color" content="#0b1220">
+  <title>Documentation – OpenFW</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page-bg" aria-hidden="true">
+    <span class="glow glow-a"></span>
+    <span class="glow glow-b"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="OpenFW home page">
+        <img src="assets/logo.svg" alt="" class="brand-mark" width="38" height="38">
+        <span class="brand-name">Open<span class="brand-accent">FW</span></span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+      <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
+        <span></span>
+      </label>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="index.html#projects">Projects</a></li>
+          <li><a class="nav-link is-active" href="docs.html" aria-current="page">Documentation</a></li>
+          <li><a class="nav-link" href="updates.html">Updates</a></li>
+          <li>
+            <a class="nav-link nav-link-github" href="https://github.com/baummarder/open-fw" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38l-.01-1.33c-2.23.48-2.7-.95-2.7-.95-.36-.92-.89-1.16-.89-1.16-.73-.5.06-.49.06-.49.8.06 1.22.83 1.22.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4.01 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li aria-current="page">Documentation</li>
+        </ol>
+      </nav>
+
+      <div class="docs-layout">
+        <!-- On-page documentation navigation -->
+        <aside class="docs-sidebar" aria-label="Documentation sections">
+          <p class="docs-sidebar-label">On this page</p>
+          <nav class="docs-sidebar-nav">
+            <ul class="docs-nav">
+              <li><a class="docs-nav-link" href="#getting-started">Getting Started</a></li>
+              <li><a class="docs-nav-link" href="#project-documentation">Project Documentation</a></li>
+              <li><a class="docs-nav-link" href="#development">Development</a></li>
+              <li><a class="docs-nav-link" href="#licensing">Licensing</a></li>
+              <li><a class="docs-nav-link" href="#contributing">Contributing</a></li>
+              <li><a class="docs-nav-link" href="#external-resources">External Resources</a></li>
+            </ul>
+          </nav>
+          <div class="docs-sidebar-note">
+            <p>Markdown documents open on GitHub for readable formatting.</p>
+            <a class="inline-link" href="https://github.com/baummarder/open-fw" target="_blank" rel="noopener noreferrer">Browse repository</a>
+          </div>
+        </aside>
+
+        <div class="docs-content">
+          <header class="page-intro">
+            <p class="eyebrow">
+              <span class="eyebrow-line" aria-hidden="true"></span>
+              <span>Documentation Hub</span>
+            </p>
+            <h1 class="guide-title">OpenFW Documentation</h1>
+            <p class="guide-lead">
+              Documentation for the OpenFW website, projects, and contribution workflow.
+              Entries marked <span class="availability-badge badge-available">Available</span> are ready to read;
+              entries marked <span class="availability-badge badge-prepared">In Preparation</span> are planned but not published yet.
+            </p>
+          </header>
+
+          <section class="docs-section" id="getting-started" aria-labelledby="getting-started-title">
+            <p class="guide-section-label">01</p>
+            <h2 id="getting-started-title" class="guide-section-title">Getting Started</h2>
+            <p class="guide-section-text">Start here for an overview of OpenFW, the repository layout, and how the project is organized.</p>
+            <ul class="doc-list">
+              <li class="doc-item">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">Repository overview</p>
+                  <p class="doc-item-desc">What OpenFW is and where everything lives in the repository.</p>
+                </div>
+                <span class="availability-badge badge-available">Available</span>
+                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/README.md" target="_blank" rel="noopener noreferrer" aria-label="Read README.md on GitHub">README.md</a>
+              </li>
+              <li class="doc-item">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">Documentation index</p>
+                  <p class="doc-item-desc">Repository structure, documentation principles, and links to all core files.</p>
+                </div>
+                <span class="availability-badge badge-available">Available</span>
+                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/docs/README.md" target="_blank" rel="noopener noreferrer" aria-label="Read docs/README.md on GitHub">docs/README.md</a>
+              </li>
+              <li class="doc-item">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">Project index &amp; status vocabulary</p>
+                  <p class="doc-item-desc">Authoritative list of projects and the meaning of each status label.</p>
+                </div>
+                <span class="availability-badge badge-available">Available</span>
+                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/docs/projects.md" target="_blank" rel="noopener noreferrer" aria-label="Read docs/projects.md on GitHub">docs/projects.md</a>
+              </li>
+              <li class="doc-item doc-item-prepared">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">Local development setup</p>
+                  <p class="doc-item-desc">Step-by-step instructions for previewing the site locally are not published yet.</p>
+                </div>
+                <span class="availability-badge badge-prepared">In Preparation</span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="docs-section" id="project-documentation" aria-labelledby="project-documentation-title">
+            <p class="guide-section-label">02</p>
+            <h2 id="project-documentation-title" class="guide-section-title">Project Documentation</h2>
+            <p class="guide-section-text">Each project has a guide page on this website and a documentation folder in the repository.</p>
+            <ul class="doc-list">
+              <li class="doc-item">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">PanaCore <span class="inline-meta">In Development</span></p>
+                  <p class="doc-item-desc">Custom firmware research for the Panasonic DMP-BDT310EG. Website guide coming soon.</p>
+                </div>
+                <span class="availability-badge badge-prepared">In Preparation</span>
+                <a class="doc-item-link" href="projects/panacore.html">Guide page</a>
+              </li>
+              <li class="doc-item">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">PanaCore repository notes</p>
+                  <p class="doc-item-desc">Overview, documentation index, and status note in the repository.</p>
+                </div>
+                <span class="availability-badge badge-available">Available</span>
+                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/tree/main/projects/panacore" target="_blank" rel="noopener noreferrer" aria-label="Open PanaCore folder on GitHub">projects/panacore/</a>
+              </li>
+              <li class="doc-item">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">HellFireOS <span class="inline-meta">Planned</span></p>
+                  <p class="doc-item-desc">Planned custom operating system for the Amazon Fire TV Box (Bueller). Website guide coming soon.</p>
+                </div>
+                <span class="availability-badge badge-prepared">In Preparation</span>
+                <a class="doc-item-link" href="projects/hellfireos.html">Guide page</a>
+              </li>
+              <li class="doc-item">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">HellFireOS repository notes</p>
+                  <p class="doc-item-desc">Overview, documentation index, and status note in the repository.</p>
+                </div>
+                <span class="availability-badge badge-available">Available</span>
+                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/tree/main/projects/hellfireos" target="_blank" rel="noopener noreferrer" aria-label="Open HellFireOS folder on GitHub">projects/hellfireos/</a>
+              </li>
+              <li class="doc-item">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">How to structure a project</p>
+                  <p class="doc-item-desc">Conventions for adding a new project directory and its documentation.</p>
+                </div>
+                <span class="availability-badge badge-available">Available</span>
+                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/projects/README.md" target="_blank" rel="noopener noreferrer" aria-label="Read projects/README.md on GitHub">projects/README.md</a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="docs-section" id="development" aria-labelledby="development-title">
+            <p class="guide-section-label">03</p>
+            <h2 id="development-title" class="guide-section-title">Development</h2>
+            <p class="guide-section-text">Conventions for website development, issue tracking, and repository organization.</p>
+            <ul class="doc-list">
+              <li class="doc-item">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">Contribution workflow</p>
+                  <p class="doc-item-desc">How issues, pull requests, and documentation changes are handled.</p>
+                </div>
+                <span class="availability-badge badge-available">Available</span>
+                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" aria-label="Read CONTRIBUTING.md on GitHub">CONTRIBUTING.md</a>
+              </li>
+              <li class="doc-item">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">Label vocabulary</p>
+                  <p class="doc-item-desc">Issue and pull request labels used across the repository.</p>
+                </div>
+                <span class="availability-badge badge-available">Available</span>
+                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/.github/labels.md" target="_blank" rel="noopener noreferrer" aria-label="Read .github/labels.md on GitHub">.github/labels.md</a>
+              </li>
+              <li class="doc-item">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">Security policy</p>
+                  <p class="doc-item-desc">How to report vulnerabilities privately.</p>
+                </div>
+                <span class="availability-badge badge-available">Available</span>
+                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" aria-label="Read SECURITY.md on GitHub">SECURITY.md</a>
+              </li>
+              <li class="doc-item doc-item-prepared">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">Architecture &amp; design notes</p>
+                  <p class="doc-item-desc">Detailed notes on website structure and future project architectures are not published yet.</p>
+                </div>
+                <span class="availability-badge badge-prepared">In Preparation</span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="docs-section" id="licensing" aria-labelledby="licensing-title">
+            <p class="guide-section-label">04</p>
+            <h2 id="licensing-title" class="guide-section-title">Licensing</h2>
+            <p class="guide-section-text">License guidance, comparison of open-source licenses, and the license of the website repository.</p>
+            <ul class="doc-list">
+              <li class="doc-item">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">License guide</p>
+                  <p class="doc-item-desc">Differences and intended use of AGPL-3.0, GPL-3.0, and Apache-2.0.</p>
+                </div>
+                <span class="availability-badge badge-available">Available</span>
+                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/docs/licensing.md" target="_blank" rel="noopener noreferrer" aria-label="Read docs/licensing.md on GitHub">docs/licensing.md</a>
+              </li>
+              <li class="doc-item">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">Website license (AGPL-3.0)</p>
+                  <p class="doc-item-desc">Full text of the license covering this website repository.</p>
+                </div>
+                <span class="availability-badge badge-available">Available</span>
+                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" aria-label="Read LICENSE on GitHub">LICENSE</a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="docs-section" id="contributing" aria-labelledby="contributing-title">
+            <p class="guide-section-label">05</p>
+            <h2 id="contributing-title" class="guide-section-title">Contributing</h2>
+            <p class="guide-section-text">Guidelines for participating, reporting issues, and submitting changes.</p>
+            <ul class="doc-list">
+              <li class="doc-item">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">Contributing guide</p>
+                  <p class="doc-item-desc">How to report bugs, suggest improvements, and open pull requests.</p>
+                </div>
+                <span class="availability-badge badge-available">Available</span>
+                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" aria-label="Read CONTRIBUTING.md on GitHub">CONTRIBUTING.md</a>
+              </li>
+              <li class="doc-item">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">Code of Conduct</p>
+                  <p class="doc-item-desc">Expected behavior, scope, and private reporting.</p>
+                </div>
+                <span class="availability-badge badge-available">Available</span>
+                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer" aria-label="Read CODE_OF_CONDUCT.md on GitHub">CODE_OF_CONDUCT.md</a>
+              </li>
+              <li class="doc-item">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">Issue &amp; pull request templates</p>
+                  <p class="doc-item-desc">Templates for bug reports, feature requests, and pull requests.</p>
+                </div>
+                <span class="availability-badge badge-available">Available</span>
+                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/tree/main/.github/ISSUE_TEMPLATE" target="_blank" rel="noopener noreferrer" aria-label="Open issue templates on GitHub">.github/ISSUE_TEMPLATE/</a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="docs-section" id="external-resources" aria-labelledby="external-resources-title">
+            <p class="guide-section-label">06</p>
+            <h2 id="external-resources-title" class="guide-section-title">External Resources</h2>
+            <p class="guide-section-text">Independent resources and official license references. These are not part of OpenFW and imply no affiliation.</p>
+            <ul class="doc-list">
+              <li class="doc-item">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">CFW.guide</p>
+                  <p class="doc-item-desc">External community resource for guides and information about custom firmware. Independent project, not affiliated with OpenFW.</p>
+                </div>
+                <span class="availability-badge badge-external">External</span>
+                <a class="doc-item-link" href="https://cfw.guide/" target="_blank" rel="noopener noreferrer" aria-label="Visit CFW.guide (external website)">cfw.guide</a>
+              </li>
+              <li class="doc-item">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">GNU license texts</p>
+                  <p class="doc-item-desc">Official texts for AGPL-3.0 and GPL-3.0 published by the Free Software Foundation.</p>
+                </div>
+                <span class="availability-badge badge-external">External</span>
+                <a class="doc-item-link" href="https://www.gnu.org/licenses/" target="_blank" rel="noopener noreferrer" aria-label="Visit GNU licenses (external website)">gnu.org/licenses</a>
+              </li>
+              <li class="doc-item">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">Apache License 2.0</p>
+                  <p class="doc-item-desc">Official license text published by the Apache Software Foundation.</p>
+                </div>
+                <span class="availability-badge badge-external">External</span>
+                <a class="doc-item-link" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer" aria-label="Visit Apache License 2.0 (external website)">apache.org</a>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="index.html" aria-label="OpenFW home page">
+          <img src="assets/logo.svg" alt="" class="brand-mark" width="32" height="32">
+          <span class="brand-name">Open<span class="brand-accent">FW</span></span>
+        </a>
+        <p class="footer-tagline">Technology should be open.</p>
+      </div>
+
+      <div class="footer-nav-wrap">
+        <p class="footer-heading">Explore</p>
+        <ul class="footer-nav">
+          <li><a class="footer-link" href="index.html">Home</a></li>
+          <li><a class="footer-link" href="index.html#projects">Projects</a></li>
+          <li><a class="footer-link" href="docs.html">Documentation</a></li>
+          <li><a class="footer-link" href="updates.html">Updates</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-nav-wrap">
+        <p class="footer-heading">Community</p>
+        <ul class="footer-nav">
+          <li><a class="footer-link" href="https://github.com/baummarder/open-fw" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a class="footer-link" href="https://github.com/baummarder/open-fw" target="_blank" rel="noopener noreferrer">Website repository</a></li>
+          <li><a class="footer-link" href="index.html#open-source">Open Source &amp; License</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p class="footer-copy">&copy; 2026 OpenFW. Open-source project.</p>
+      <p class="footer-note">
+        <a class="footer-link" href="https://github.com/baummarder/open-fw/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License in repository</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
