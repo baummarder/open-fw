@@ -20,6 +20,7 @@ open-fw/
 │   ├── README.md           # Documentation index and repository structure
 │   ├── projects.md         # Project index and status vocabulary
 │   ├── licensing.md        # Licensing guidance
+│   ├── platform.md         # Community, Archive, upload and Discord concept (implemented vs. planned)
 │   └── local-development.md # Local preview, editing and validation guide
 ├── projects/               # One directory per OpenFW project
 │   ├── README.md           # How to add and structure a project
@@ -35,8 +36,13 @@ open-fw/
 ├── LICENSE                 # GNU AGPL-3.0 (applies to this website repository)
 ├── README.md
 ├── 404.html                # Custom not-found page
+├── about.html              # About OpenFW and principles
+├── archive.html            # OpenFW Archive preview (Coming Soon, illustrative)
+├── community.html          # Community landing page (Discord planned)
+├── contributing.html       # Contribution areas and roles
 ├── docs.html               # Documentation hub (with client-side search)
 ├── index.html              # Static website entry point
+├── knowledge-base.html     # Knowledge Base index (with client-side search)
 ├── projects.json           # Single source of truth for website project metadata
 ├── style.css               # Shared website styles
 └── updates.html            # Changelog and GitHub activity
@@ -56,6 +62,7 @@ HTML pages, and [docs/projects.md](projects.md) together.
 | --- | --- |
 | [docs/projects.md](projects.md) | Overview of OpenFW projects, their status, and rules for adding new ones |
 | [docs/licensing.md](licensing.md) | Comparison of AGPL-3.0, GPL-3.0, and Apache-2.0 and how OpenFW intends to use them |
+| [docs/platform.md](platform.md) | Community structure, OpenFW Archive concept, future upload/moderation architecture, Discord plan, and implemented-vs-planned status |
 | [docs/local-development.md](local-development.md) | Requirements, local preview, editing, project metadata, and validation |
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | How to report issues and contribute changes |
 | [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) | Community expectations and reporting |

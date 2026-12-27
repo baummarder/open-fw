@@ -11,6 +11,8 @@ Please read [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) before participating and [S
 - **Improve documentation:** Fix inaccuracies, clarify wording, and keep indexes and status descriptions synchronized.
 - **Submit code:** Open a pull request against `main` using the [pull request template](.github/PULL_REQUEST_TEMPLATE.md).
 
+Contributions are welcome beyond code: firmware and software development, operating systems, hardware research, reverse engineering, documentation, web development, testing, and community management. Beginners are welcome—clear bug reports, documentation fixes, and careful testing all count. See the [Contributing page](contributing.html) for the full map of areas and roles. Note that Archive uploads are not open yet and the planned Discord server has not launched; see [docs/platform.md](docs/platform.md) for what is implemented versus planned.
+
 Before opening a new issue, search existing issues to avoid duplicates. Apply labels according to [.github/labels.md](.github/labels.md); maintainers can adjust them if needed.
 
 ## Working on the website

@@ -37,6 +37,7 @@ projects.json     Central project metadata
 - [Local development](docs/local-development.md) — requirements, local preview, editing and validation
 - [Projects and status](docs/projects.md) — [PanaCore](projects/panacore/README.md) (In Development), [HellFireOS](projects/hellfireos/README.md) (Planned)
 - [Licensing](docs/licensing.md) — AGPL-3.0, GPL-3.0, Apache-2.0 and intended use
+- [Platform concept](docs/platform.md) — Community, OpenFW Archive, future uploads/moderation, and Discord (implemented vs. planned)
 - [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
 - [Label documentation](.github/labels.md)
 
