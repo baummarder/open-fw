@@ -118,6 +118,7 @@ Run these checks from the repository root:
 ```bash
 python3 scripts/check-site.py
 node --check assets/projects.js
+node --check assets/explorer.js
 node --check assets/docs.js
 node --check assets/github.js
 python3 -m json.tool projects.json >/dev/null

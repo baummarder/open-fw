@@ -4,12 +4,14 @@ OpenFW hosts independent research and development efforts in open software, cust
 
 ## Project index
 
-| Project | Status | Target | Documentation | License |
-| --- | --- | --- | --- | --- |
-| [PanaCore](../projects/panacore/README.md) | In Development | Panasonic DMP-BDT310EG | [README](../projects/panacore/README.md), [docs](../projects/panacore/docs/README.md) | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
-| [HellFireOS](../projects/hellfireos/README.md) | Planned | Amazon Fire TV Box (Bueller) | [README](../projects/hellfireos/README.md), [docs](../projects/hellfireos/docs/README.md) | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| Project | Status | Target | Repository | Documentation | License |
+| --- | --- | --- | --- | --- | --- |
+| [PanaCore](../projects/panacore/README.md) | In Development | Panasonic DMP-BDT310EG | [baummarder/PanaCore](https://github.com/baummarder/PanaCore) | [README](../projects/panacore/README.md), [docs](../projects/panacore/docs/README.md) | Not specified yet in the GitHub repository (no LICENSE file there yet; the copy in this website repository is [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0)) |
+| [HellFireOS](../projects/hellfireos/README.md) | Planned | Amazon Fire TV Box (Bueller) | [baummarder/HellFireOS](https://github.com/baummarder/HellFireOS) | [README](../projects/hellfireos/README.md), [docs](../projects/hellfireos/docs/README.md) | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 
 The website at [open-fw.is-a.software](https://open-fw.is-a.software/) reflects these projects and statuses. Status must stay consistent across the website and documentation.
+
+`projects.json` is the website's single source of truth for project metadata (category, target, status, repository, documentation links, and roadmap). Live GitHub statistics (stars, forks, issues, language, license metadata, latest commit/release) are fetched from the public GitHub API at runtime—never hardcoded—and development status is never derived from commit activity.
 
 ## Status vocabulary
 

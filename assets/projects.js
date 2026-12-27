@@ -7,7 +7,14 @@
   'use strict';
 
   var SOURCE = document.body.getAttribute('data-projects-src') || 'projects.json';
-  var STATUS_CLASSES = ['status-dev', 'status-planned', 'status-open'];
+  var STATUS_CLASSES = ['status-dev', 'status-planned', 'status-open', 'status-progress'];
+  var ROADMAP_CLASSES = {
+    'Planned': 'status-planned',
+    'Research': 'status-dev',
+    'In Progress': 'status-progress',
+    'Completed': 'status-dev',
+    'On Hold': 'status-open'
+  };
   var FALLBACK = {
     license: 'Not specified yet',
     repositoryUrl: 'Not available yet',
@@ -28,6 +35,10 @@
   }
 
   function valueFor(project, field) {
+    if (field === 'repositoryUrl' && project.repositoryUrl && project.repository) {
+      // Show the short owner/name form as text; the href stays the full URL.
+      return project.repository;
+    }
     if (field === 'repositoryUrl' && !project.repositoryUrl) {
       return FALLBACK.repositoryUrl;
     }
@@ -60,6 +71,42 @@
         node.textContent = String(value);
       }
     });
+
+    // Explorer filter attributes on project cards
+    if (scope.hasAttribute('data-project')) {
+      if (project.category) {
+        scope.setAttribute('data-category', project.category);
+      }
+      if (project.status) {
+        scope.setAttribute('data-status', project.status);
+      }
+    }
+
+    // Roadmap (OpenFW-managed metadata from projects.json)
+    var roadmapList = scope.querySelector('[data-roadmap-list]');
+    if (roadmapList && Array.isArray(project.roadmap)) {
+      roadmapList.textContent = '';
+      project.roadmap.forEach(function (item) {
+        if (!item || !item.title) {
+          return;
+        }
+        var entry = document.createElement('li');
+        entry.className = 'roadmap-item';
+        var title = document.createElement('span');
+        title.className = 'roadmap-item-title';
+        title.textContent = String(item.title);
+        var badge = document.createElement('span');
+        badge.className = 'status-badge ' + (ROADMAP_CLASSES[item.status] || 'status-open');
+        var dot = document.createElement('span');
+        dot.className = 'status-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        badge.appendChild(dot);
+        badge.appendChild(document.createTextNode(String(item.status || '')));
+        entry.appendChild(title);
+        entry.appendChild(badge);
+        roadmapList.appendChild(entry);
+      });
+    }
 
     // Link hrefs (never inject arbitrary URLs)
     scope.querySelectorAll('[data-link-field]').forEach(function (link) {

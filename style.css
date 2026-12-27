@@ -51,6 +51,7 @@
   --status-dev: #67b7ff;
   --status-planned: #e0b878;
   --status-open: #94a9c4;
+  --status-progress: #6fd3a7;
 
   /* Typography */
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
@@ -672,6 +673,12 @@ a {
 .status-open {
   color: var(--status-open);
   background: rgba(148, 169, 196, 0.08);
+}
+
+.status-progress {
+  color: var(--status-progress);
+  background: rgba(111, 211, 167, 0.1);
+  border-color: rgba(111, 211, 167, 0.28);
 }
 
 .card-label {
@@ -2111,6 +2118,100 @@ a {
   color: var(--text);
   font-weight: 600;
   white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   13g. Project Explorer, card GitHub stats & roadmap
+   -------------------------------------------------------------------------- */
+.explorer-controls {
+  margin-bottom: 1.75rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.explorer-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.9rem;
+}
+
+.explorer-field {
+  flex: 1 1 190px;
+  min-width: 0;
+}
+
+.explorer-clear {
+  flex: none;
+}
+
+.explorer-status {
+  margin-top: 0.6rem;
+  color: var(--text-subtle);
+  font-size: 0.82rem;
+}
+
+[data-explorer-empty] {
+  margin-top: 1.25rem;
+}
+
+.card-github {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.card-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.card-repo {
+  margin-top: 1rem;
+}
+
+/* Sits above the stretched title link so both links stay usable */
+.card-repo-link {
+  position: relative;
+  z-index: 1;
+}
+
+.roadmap-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.5rem;
+}
+
+.roadmap-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.85rem 0;
+}
+
+.roadmap-item + .roadmap-item {
+  border-top: 1px solid var(--border);
+}
+
+.roadmap-item-title {
+  color: var(--text);
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1180px) {
+  .card-github {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* --------------------------------------------------------------------------

@@ -159,9 +159,43 @@
         <!-- New projects: add an entry to projects.json, copy a <article class="project-card">
              with matching data-project / data-field hooks, and create a matching guide page in
              projects/ with the same hooks. Static text is kept as a no-JavaScript fallback. -->
+        <form class="explorer-controls" data-explorer role="search" hidden>
+          <div class="explorer-fields">
+            <div class="explorer-field">
+              <label class="docs-search-label" for="project-search">Search projects</label>
+              <input
+                id="project-search"
+                class="docs-search-input"
+                type="search"
+                placeholder="Name or description&hellip;"
+                autocomplete="off"
+                data-explorer-search
+              >
+            </div>
+            <div class="explorer-field">
+              <label class="docs-search-label" for="category-filter">Category</label>
+              <select id="category-filter" class="docs-search-input" data-explorer-category>
+                <option value="">All categories</option>
+                <option>Custom Firmware</option>
+                <option>Custom Operating System</option>
+              </select>
+            </div>
+            <div class="explorer-field">
+              <label class="docs-search-label" for="status-filter">Development status</label>
+              <select id="status-filter" class="docs-search-input" data-explorer-status-select>
+                <option value="">All statuses</option>
+                <option>In Development</option>
+                <option>Planned</option>
+              </select>
+            </div>
+            <button class="btn btn-secondary explorer-clear" type="button" data-explorer-clear hidden>Clear filters</button>
+          </div>
+          <p class="explorer-status" data-explorer-status role="status" aria-live="polite"></p>
+        </form>
+
         <div class="projects-grid">
           <!-- Project: PanaCore (metadata synced from projects.json) -->
-          <article class="project-card" data-project="panacore">
+          <article class="project-card" data-project="panacore" data-category="Custom Firmware" data-status="In Development" data-github-project="baummarder/PanaCore">
             <div class="card-top">
               <div class="card-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -181,9 +215,7 @@
               <a class="card-link" href="projects/panacore.html" data-field="name" data-link-field="pageUrl">PanaCore</a>
             </h3>
             <p class="card-desc" data-field="description">
-              Research and development around custom firmware for the Panasonic DMP-BDT310EG.
-              The project explores the platform and investigates possibilities for open, understandable
-              software on this hardware.
+              Independent firmware research and development project exploring older Panasonic Blu-ray hardware, with the Panasonic DMP-BDT310EG as the initial development target.
             </p>
             <div class="card-meta card-meta-grid">
               <span class="meta-item">
@@ -196,13 +228,34 @@
               </span>
               <span class="meta-item">
                 <span class="meta-key">License</span>
-                <span class="meta-value" data-field="license">Apache-2.0</span>
+                <span class="meta-value" data-field="license">Not specified yet</span>
               </span>
               <span class="meta-item">
                 <span class="meta-key">Documentation</span>
                 <span class="meta-value" data-field="documentation">Available</span>
               </span>
             </div>
+            <div class="card-github" aria-label="GitHub statistics">
+              <span class="card-stat">
+                <span class="meta-key">Stars</span>
+                <span class="meta-value" data-github-field="stars">&mdash;</span>
+              </span>
+              <span class="card-stat">
+                <span class="meta-key">Forks</span>
+                <span class="meta-value" data-github-field="forks">&mdash;</span>
+              </span>
+              <span class="card-stat">
+                <span class="meta-key">Issues</span>
+                <span class="meta-value" data-github-field="issues">&mdash;</span>
+              </span>
+              <span class="card-stat">
+                <span class="meta-key">Updated</span>
+                <time class="meta-value" data-github-field="updated">&mdash;</time>
+              </span>
+            </div>
+            <p class="card-repo">
+              <a class="card-repo-link inline-link" href="https://github.com/baummarder/PanaCore" data-link-field="repositoryUrl" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+            </p>
             <p class="card-cta" aria-hidden="true">
               <span>View project guide</span>
               <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
@@ -212,7 +265,7 @@
           </article>
 
           <!-- Project: HellFireOS (metadata synced from projects.json) -->
-          <article class="project-card" data-project="hellfireos">
+          <article class="project-card" data-project="hellfireos" data-category="Custom Operating System" data-status="Planned" data-github-project="baummarder/HellFireOS">
             <div class="card-top">
               <div class="card-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -231,8 +284,7 @@
               <a class="card-link" href="projects/hellfireos.html" data-field="name" data-link-field="pageUrl">HellFireOS</a>
             </h3>
             <p class="card-desc" data-field="description">
-              A planned custom operating system project for the Amazon Fire TV Box (Bueller).
-              The goal is to explore what an open operating system could look like on this device.
+              Open-source project to create a custom operating system for the first-generation Amazon Fire TV Box (bueller), giving device owners more control over their hardware.
             </p>
             <div class="card-meta card-meta-grid">
               <span class="meta-item">
@@ -252,6 +304,27 @@
                 <span class="meta-value" data-field="documentation">Available</span>
               </span>
             </div>
+            <div class="card-github" aria-label="GitHub statistics">
+              <span class="card-stat">
+                <span class="meta-key">Stars</span>
+                <span class="meta-value" data-github-field="stars">&mdash;</span>
+              </span>
+              <span class="card-stat">
+                <span class="meta-key">Forks</span>
+                <span class="meta-value" data-github-field="forks">&mdash;</span>
+              </span>
+              <span class="card-stat">
+                <span class="meta-key">Issues</span>
+                <span class="meta-value" data-github-field="issues">&mdash;</span>
+              </span>
+              <span class="card-stat">
+                <span class="meta-key">Updated</span>
+                <time class="meta-value" data-github-field="updated">&mdash;</time>
+              </span>
+            </div>
+            <p class="card-repo">
+              <a class="card-repo-link inline-link" href="https://github.com/baummarder/HellFireOS" data-link-field="repositoryUrl" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+            </p>
             <p class="card-cta" aria-hidden="true">
               <span>View project guide</span>
               <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
@@ -287,6 +360,11 @@
               </span>
             </div>
           </article>
+        </div>
+
+        <div class="empty-state" data-explorer-empty role="status" hidden>
+          <h3 class="empty-state-title">No projects match your filters</h3>
+          <p class="empty-state-text">Try a different search term, or clear the filters to see all projects.</p>
         </div>
 
         <p class="projects-note">
@@ -597,6 +675,7 @@
   </footer>
 
   <script src="assets/projects.js" defer></script>
+  <script src="assets/explorer.js" defer></script>
   <script src="assets/github.js" defer></script>
 </body>
 </html>

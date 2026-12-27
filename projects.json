@@ -3,34 +3,54 @@
     {
       "id": "panacore",
       "name": "PanaCore",
-      "description": "Research and development around custom firmware for the Panasonic DMP-BDT310EG. The project explores the platform and investigates possibilities for open, understandable software on this hardware.",
+      "description": "Independent firmware research and development project exploring older Panasonic Blu-ray hardware, with the Panasonic DMP-BDT310EG as the initial development target.",
       "label": "Custom Firmware Research",
       "type": "Custom Firmware",
+      "category": "Custom Firmware",
       "target": "Panasonic DMP-BDT310EG",
       "status": "In Development",
       "statusClass": "status-dev",
-      "license": "Apache-2.0",
-      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "featured": true,
+      "license": "Not specified yet",
+      "licenseUrl": null,
       "documentation": "Available",
       "documentationUrl": "projects/panacore.html",
-      "repositoryUrl": null,
-      "pageUrl": "projects/panacore.html"
+      "repository": "baummarder/PanaCore",
+      "repositoryUrl": "https://github.com/baummarder/PanaCore",
+      "pageUrl": "projects/panacore.html",
+      "image": null,
+      "roadmap": [
+        { "title": "Investigate Panasonic Blu-ray hardware and firmware architecture", "status": "Research" },
+        { "title": "Explore UART interfaces and diagnostic functionality", "status": "Research" },
+        { "title": "Develop hardware research and diagnostic tools", "status": "Planned" },
+        { "title": "Create a modular alternative firmware platform", "status": "Planned" },
+        { "title": "Document discoveries and preserve legacy hardware", "status": "Planned" }
+      ]
     },
     {
       "id": "hellfireos",
       "name": "HellFireOS",
-      "description": "A planned custom operating system project for the Amazon Fire TV Box (Bueller). The goal is to explore what an open operating system could look like on this device.",
+      "description": "Open-source project to create a custom operating system for the first-generation Amazon Fire TV Box (bueller), giving device owners more control over their hardware.",
       "label": "Custom OS Project",
       "type": "Custom Operating System",
+      "category": "Custom Operating System",
       "target": "Amazon Fire TV Box (Bueller)",
       "status": "Planned",
       "statusClass": "status-planned",
+      "featured": true,
       "license": "Apache-2.0",
       "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
       "documentation": "Available",
       "documentationUrl": "projects/hellfireos.html",
-      "repositoryUrl": null,
-      "pageUrl": "projects/hellfireos.html"
+      "repository": "baummarder/HellFireOS",
+      "repositoryUrl": "https://github.com/baummarder/HellFireOS",
+      "pageUrl": "projects/hellfireos.html",
+      "image": null,
+      "roadmap": [
+        { "title": "Define the direction and boundaries of a custom OS for the Amazon Fire TV Box (bueller)", "status": "Planned" },
+        { "title": "Investigate the target platform when project work begins", "status": "Planned" },
+        { "title": "Publish development details and build instructions as the project progresses", "status": "Planned" }
+      ]
     }
   ]
 }

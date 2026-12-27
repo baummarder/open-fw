@@ -31,7 +31,7 @@ Official texts: [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html), [GPL-3.0
 | Area | Intended license approach | Current state |
 | --- | --- | --- |
 | Website repository (`index.html`, `style.css`, `assets/`, website docs) | **GNU AGPL-3.0** for the website source; this also covers the network-source expectation if a modified version is operated remotely | AGPL-3.0 in root [`LICENSE`](../LICENSE) |
-| Custom firmware and OS projects | Apache-2.0 for OpenFW-owned project material where the relevant rights are available; preserve third-party licenses and notices | [PanaCore](../projects/panacore/README.md) and [HellFireOS](../projects/hellfireos/README.md) publish Apache-2.0 project license files |
+| Custom firmware and OS projects | Apache-2.0 for OpenFW-owned project material where the relevant rights are available; preserve third-party licenses and notices | The copies in this website repository publish Apache-2.0 license files. Of the GitHub repositories, [HellFireOS](https://github.com/baummarder/HellFireOS) publishes an Apache-2.0 `LICENSE`; [PanaCore](https://github.com/baummarder/PanaCore) does not contain a license file yet, so the website lists its license as not specified until one is published there |
 | Documentation | Kept alongside the repository or project it describes, under the license applicable to that repository | Covered by root `LICENSE` unless a project states otherwise |
 
 ## Rules

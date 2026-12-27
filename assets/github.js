@@ -1,9 +1,10 @@
 /* ==========================================================================
    OpenFW – Public GitHub activity integration
    Vanilla JS, no dependencies, no authentication, no secrets.
-   Reused by index.html (compact summary) and updates.html (detailed panels).
+   Reused by index.html (repository summary + project cards), updates.html
+   (detailed panels), and the project pages (per-repository activity).
    Successful responses are cached in localStorage for 15 minutes to avoid
-   excessive unauthenticated API requests. Both pages work without JavaScript.
+   excessive unauthenticated API requests. All pages work without JavaScript.
    ========================================================================== */
 (function () {
   'use strict';
@@ -17,7 +18,23 @@
 
   var updatesView = Boolean(document.querySelector('[data-github-status]'));
   var homeView = Boolean(document.querySelector('[data-github-home]'));
-  if (!updatesView && !homeView) {
+
+  // Per-repository scopes (project cards and project detail pages).
+  var projectScopesByRepo = {};
+  var projectRepos = [];
+  Array.prototype.forEach.call(document.querySelectorAll('[data-github-project]'), function (scope) {
+    var repo = scope.getAttribute('data-github-project');
+    if (!repo || !/^[\w.-]+\/[\w.-]+$/.test(repo)) {
+      return;
+    }
+    if (!projectScopesByRepo[repo]) {
+      projectScopesByRepo[repo] = [];
+      projectRepos.push(repo);
+    }
+    projectScopesByRepo[repo].push(scope);
+  });
+
+  if (!updatesView && !homeView && projectRepos.length === 0) {
     return;
   }
 
@@ -71,6 +88,17 @@
       return '';
     }
     return date.toISOString().slice(0, 10);
+  }
+
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function readableDate(isoString) {
+    var text = formatDate(isoString);
+    if (!text) {
+      return '';
+    }
+    var parts = text.split('-');
+    return parseInt(parts[2], 10) + ' ' + MONTHS[parseInt(parts[1], 10) - 1] + ' ' + parts[0];
   }
 
   function timezoneDate(isoString) {
@@ -155,37 +183,39 @@
       if (error instanceof Error && /^GitHub API/.test(error.message)) {
         throw error;
       }
+      if (error instanceof Error && /^Repository data/.test(error.message)) {
+        throw error;
+      }
       throw new Error('Could not reach the GitHub API. Check your network connection.');
     });
   }
 
-  function fetchCached(key) {
-    var path = ENDPOINTS[key];
+  function fetchCached(path) {
     var hit = readCache(path);
     if (hit && Date.now() - hit.ts < CACHE_TTL_MS) {
       return Promise.resolve({ data: hit.data, cached: true });
     }
-    if (inflight[key]) {
-      return inflight[key];
+    if (inflight[path]) {
+      return inflight[path];
     }
     var request = fetchJson(path).then(function (data) {
-      delete inflight[key];
+      delete inflight[path];
       writeCache(path, data);
       return { data: data };
     }).catch(function (error) {
-      delete inflight[key];
+      delete inflight[path];
       if (hit) {
         return { data: hit.data, stale: true };
       }
       throw error;
     });
-    inflight[key] = request;
+    inflight[path] = request;
     return request;
   }
 
   function loadAll() {
     return Promise.allSettled(Object.keys(ENDPOINTS).map(function (key) {
-      return fetchCached(key).then(function (result) {
+      return fetchCached(ENDPOINTS[key]).then(function (result) {
         result.key = key;
         return result;
       });
@@ -508,6 +538,142 @@
     }
   }
 
+  /* ---------- Project repositories (cards and detail pages) ---------- */
+
+  function loadProject(repo, wantReadme) {
+    var prefix = '/repos/' + repo;
+    var paths = [
+      prefix,
+      prefix + '/commits?per_page=1',
+      prefix + '/issues?state=open&per_page=100',
+      prefix + '/releases?per_page=1'
+    ];
+    var keys = ['repo', 'commits', 'issues', 'releases'];
+    if (wantReadme) {
+      paths.push(prefix + '/readme');
+      keys.push('readme');
+    }
+    return Promise.allSettled(paths.map(function (path) {
+      return fetchCached(path);
+    })).then(function (results) {
+      var values = {};
+      results.forEach(function (entry, index) {
+        values[keys[index]] = entry.status === 'fulfilled' ? entry.value : { error: entry.reason };
+      });
+      return values;
+    });
+  }
+
+  function renderProject(scope, values) {
+    var repo = values.repo && values.repo.data ? values.repo.data : null;
+
+    function fieldNodes(name) {
+      return Array.prototype.slice.call(scope.querySelectorAll('[data-github-field="' + name + '"]'));
+    }
+
+    function setText(name, text) {
+      fieldNodes(name).forEach(function (node) {
+        node.textContent = String(text);
+      });
+    }
+
+    function count(value) {
+      return typeof value === 'number' ? String(value) : 'Unavailable';
+    }
+
+    setText('stars', repo ? count(repo.stargazers_count) : 'Unavailable');
+    setText('forks', repo ? count(repo.forks_count) : 'Unavailable');
+    var issues = openIssues(values.issues && values.issues.data);
+    setText('issues', issues === null ? 'Unavailable' : (issues.length === 100 ? '100+' : String(issues.length)));
+    setText('language', repo ? (repo.language || 'Not specified') : 'Unavailable');
+    setText('license', repo ? ((repo.license && repo.license.spdx_id) || 'Not specified') : 'Unavailable');
+
+    fieldNodes('updated').forEach(function (node) {
+      var iso = repo ? repo.pushed_at : null;
+      if (iso && formatDate(iso)) {
+        node.setAttribute('datetime', formatDate(iso));
+        node.textContent = readableDate(iso);
+      } else {
+        node.textContent = 'Unavailable';
+      }
+    });
+
+    fieldNodes('commit').forEach(function (node) {
+      var commits = values.commits && values.commits.data;
+      if (Array.isArray(commits) && commits.length > 0) {
+        var latest = commits[0];
+        var message = (latest.commit && latest.commit.message ? latest.commit.message : 'Untitled commit').split('\n')[0];
+        node.textContent = '';
+        node.appendChild(externalLink(latest.html_url, message, 'Open latest commit on GitHub'));
+        var when = latest.commit && latest.commit.author && latest.commit.author.date;
+        if (when && readableDate(when)) {
+          node.appendChild(document.createTextNode(' \u00b7 ' + readableDate(when)));
+        }
+      } else if (values.commits && values.commits.error) {
+        node.textContent = 'Unavailable';
+      } else {
+        node.textContent = 'No commits could be listed.';
+      }
+    });
+
+    fieldNodes('release').forEach(function (node) {
+      var releases = values.releases && values.releases.data;
+      if (Array.isArray(releases) && releases.length > 0) {
+        var release = releases[0];
+        var label = release.name || release.tag_name || 'Release';
+        node.textContent = '';
+        node.appendChild(externalLink(release.html_url, label, 'Open latest release on GitHub'));
+        var when = release.published_at;
+        if (when && readableDate(when)) {
+          var time = document.createElement('time');
+          time.setAttribute('datetime', formatDate(when));
+          time.textContent = readableDate(when);
+          node.appendChild(document.createTextNode(' \u00b7 '));
+          node.appendChild(time);
+        }
+      } else if (Array.isArray(releases)) {
+        node.textContent = 'No releases published yet.';
+      } else {
+        node.textContent = 'Unavailable';
+      }
+    });
+
+    fieldNodes('readme').forEach(function (node) {
+      var readme = values.readme;
+      if (readme && readme.data && readme.data.html_url) {
+        node.textContent = '';
+        node.appendChild(externalLink(readme.data.html_url, 'README on GitHub', 'Open the repository README on GitHub'));
+      } else if (readme && readme.error && /could not be found/i.test(readme.error.message || '')) {
+        node.textContent = 'No README found in repository.';
+      } else {
+        node.textContent = 'Unavailable';
+      }
+    });
+
+    var statusNode = scope.querySelector('[data-github-project-status]');
+    if (statusNode) {
+      var mainKeys = ['repo', 'commits', 'issues', 'releases'];
+      var okCount = mainKeys.filter(function (key) {
+        return values[key] && values[key].data !== undefined;
+      }).length;
+      var stale = mainKeys.some(function (key) {
+        return values[key] && values[key].stale;
+      });
+      if (okCount === 0) {
+        statusNode.textContent = 'GitHub data is currently unavailable. The repository links remain accessible.';
+        statusNode.classList.add('github-state-error');
+      } else if (stale) {
+        statusNode.textContent = 'Showing cached GitHub data because the API is currently unavailable.';
+        statusNode.classList.add('github-state-error');
+      } else if (okCount < mainKeys.length) {
+        statusNode.textContent = 'Some GitHub data could not be loaded.';
+        statusNode.classList.add('github-state-error');
+      } else {
+        statusNode.textContent = 'Live public GitHub data from api.github.com (cached for 15 minutes).';
+      }
+    }
+  }
+
   /* ---------- Start ---------- */
 
   if (updatesView) {
@@ -520,12 +686,26 @@
     });
   }
 
-  loadAll().then(function (values) {
-    if (updatesView) {
-      renderUpdates(values);
-    }
-    if (homeView) {
-      renderHome(values);
-    }
+  if (updatesView || homeView) {
+    loadAll().then(function (values) {
+      if (updatesView) {
+        renderUpdates(values);
+      }
+      if (homeView) {
+        renderHome(values);
+      }
+    });
+  }
+
+  projectRepos.forEach(function (repo) {
+    var scopes = projectScopesByRepo[repo];
+    var wantReadme = scopes.some(function (scope) {
+      return Boolean(scope.querySelector('[data-github-field="readme"]'));
+    });
+    loadProject(repo, wantReadme).then(function (values) {
+      scopes.forEach(function (scope) {
+        renderProject(scope, values);
+      });
+    });
   });
 })();

@@ -19,17 +19,30 @@ REQUIRED_PROJECT_FIELDS = {
     "description",
     "label",
     "type",
+    "category",
     "target",
     "status",
     "statusClass",
+    "featured",
     "license",
     "licenseUrl",
     "documentation",
     "documentationUrl",
+    "repository",
     "repositoryUrl",
     "pageUrl",
+    "image",
+    "roadmap",
 }
-ALLOWED_STATUS_CLASSES = {"status-dev", "status-planned", "status-open"}
+ALLOWED_STATUS_CLASSES = {"status-dev", "status-planned", "status-open", "status-progress"}
+ROADMAP_STATUSES = {"Planned", "Research", "In Progress", "Completed", "On Hold"}
+# Verified against the actual GitHub repositories: HellFireOS publishes an
+# Apache-2.0 LICENSE file; the PanaCore repository has no LICENSE file yet
+# (its monorepo copy under projects/panacore/ remains Apache-2.0).
+EXPECTED_LICENSES = {
+    "panacore": ("Not specified yet", None),
+    "hellfireos": ("Apache-2.0", APACHE_URL),
+}
 CARD_FIELDS = ("name", "description", "label", "type", "target", "status", "license", "documentation")
 PAGE_FIELDS = ("name", "description", "type", "target", "status", "license", "documentation")
 
@@ -163,12 +176,35 @@ def validate_projects(errors):
 
         if project["statusClass"] not in ALLOWED_STATUS_CLASSES:
             errors.append(f"projects.json: invalid statusClass for {project_id}")
-        if project["license"] != "Apache-2.0":
-            errors.append(f"projects.json: {project_id} license must be Apache-2.0")
-        if project["licenseUrl"] != APACHE_URL:
+        expected_license, expected_license_url = EXPECTED_LICENSES.get(project_id, (None, None))
+        if expected_license is not None and project["license"] != expected_license:
+            errors.append(f"projects.json: {project_id} license must be {expected_license!r} (verified against its GitHub repository)")
+        if expected_license_url is not None and project["licenseUrl"] != expected_license_url:
             errors.append(f"projects.json: {project_id} licenseUrl must be the official Apache-2.0 URL")
+        if expected_license_url is None and project_id in EXPECTED_LICENSES and project["licenseUrl"] is not None:
+            errors.append(f"projects.json: {project_id} licenseUrl must be null while no license is specified")
         if project["documentation"] != "Available":
             errors.append(f"projects.json: {project_id} documentation must be Available")
+        if not isinstance(project["category"], str) or not project["category"]:
+            errors.append(f"projects.json: {project_id} category must be a non-empty string")
+        if not isinstance(project["featured"], bool):
+            errors.append(f"projects.json: {project_id} featured must be a boolean")
+        repository = project["repository"]
+        if not isinstance(repository, str) or not re.fullmatch(r"[\w.-]+/[\w.-]+", repository):
+            errors.append(f"projects.json: {project_id} repository must be an owner/name string")
+        elif project["repositoryUrl"] != f"https://github.com/{repository}":
+            errors.append(f"projects.json: {project_id} repositoryUrl must match repository ({repository})")
+        image = project["image"]
+        if image is not None and not (isinstance(image, str) and not is_external(image) and (ROOT / image).exists()):
+            errors.append(f"projects.json: {project_id} image must be null or an existing relative path")
+        roadmap = project["roadmap"]
+        if not isinstance(roadmap, list) or not roadmap:
+            errors.append(f"projects.json: {project_id} roadmap must be a non-empty array")
+        else:
+            for item in roadmap:
+                if not isinstance(item, dict) or not item.get("title") or item.get("status") not in ROADMAP_STATUSES:
+                    errors.append(f"projects.json: {project_id} roadmap items need a title and a status in {sorted(ROADMAP_STATUSES)}")
+                    break
 
         for field in ("documentationUrl", "pageUrl"):
             reference = project[field]
@@ -203,6 +239,12 @@ def validate_project_scope(errors, project):
         errors.append(f"index.html: missing project card {project_id}")
     else:
         validate_static_fields(errors, card_match.group(1), project, f"index.html {project_id}", CARD_FIELDS)
+        if f'data-category="{project["category"]}"' not in card_match.group(0):
+            errors.append(f"index.html {project_id}: card data-category does not match projects.json")
+        if f'data-status="{project["status"]}"' not in card_match.group(0):
+            errors.append(f"index.html {project_id}: card data-status does not match projects.json")
+        if f'data-github-project="{project["repository"]}"' not in card_match.group(0):
+            errors.append(f"index.html {project_id}: card data-github-project does not match projects.json")
 
     page = ROOT / project["pageUrl"]
     page_text = page.read_text(encoding="utf-8")
@@ -218,15 +260,22 @@ def validate_project_scope(errors, project):
 
     if f'data-link-field="pageUrl"' not in index_text:
         errors.append("index.html: project page links are missing data-link-field")
-    if f'data-link-field="licenseUrl"' not in page_text:
+    if project.get("licenseUrl") and f'data-link-field="licenseUrl"' not in page_text:
         errors.append(f"{project['pageUrl']}: official license link is missing data-link-field")
 
-    official_link = re.search(
-        r'<a[^>]*href="([^"]+)"[^>]*data-link-field="licenseUrl"',
-        page_text,
-    )
-    if not official_link or official_link.group(1) != APACHE_URL:
-        errors.append(f"{project['pageUrl']}: official Apache-2.0 link is incorrect")
+    if project.get("licenseUrl"):
+        official_link = re.search(
+            r'<a[^>]*href="([^"]+)"[^>]*data-link-field="licenseUrl"',
+            page_text,
+        )
+        if not official_link or official_link.group(1) != project["licenseUrl"]:
+            errors.append(f"{project['pageUrl']}: official license link is incorrect")
+    elif 'data-link-field="licenseUrl"' in page_text:
+        errors.append(f"{project['pageUrl']}: license link present but no licenseUrl is specified")
+
+    for item in project.get("roadmap", []):
+        if isinstance(item, dict) and item.get("title") and item["title"] not in page_text:
+            errors.append(f"{project['pageUrl']}: roadmap item missing from static HTML: {item['title']}")
 
 
 def validate_static_fields(errors, scope, project, label, fields):
