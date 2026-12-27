@@ -63,4 +63,11 @@
   }
 
   input.addEventListener('input', update);
+
+  /* Collapse the on-this-page sidebar on narrow screens. It ships open in the
+     HTML so desktop and no-JavaScript visitors always see the full sidebar. */
+  var sidebarDetails = document.querySelector('.docs-sidebar-details');
+  if (sidebarDetails && window.matchMedia('(max-width: 900px)').matches) {
+    sidebarDetails.open = false;
+  }
 })();
