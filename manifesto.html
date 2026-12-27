@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The OpenFW Manifesto: technology belongs to its users. Fourteen principles for user freedom in firmware, software, repair, preservation, and digital independence.">
+  <meta name="theme-color" content="#0b1220">
+  <title>Manifesto – OpenFW</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenFW">
+  <meta property="og:title" content="Manifesto – OpenFW">
+  <meta property="og:description" content="Technology belongs to its users. Not just to its manufacturers. The principles behind OpenFW.">
+  <meta property="og:url" content="https://open-fw.is-a.software/manifesto.html">
+  <meta property="og:image" content="https://open-fw.is-a.software/assets/social-preview.png">
+  <meta property="og:image:alt" content="OpenFW – Open Source Firmware &amp; Software">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Manifesto – OpenFW">
+  <meta name="twitter:description" content="Technology belongs to its users. Not just to its manufacturers.">
+  <meta name="twitter:image" content="https://open-fw.is-a.software/assets/social-preview.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page-bg" aria-hidden="true">
+    <span class="glow glow-a"></span>
+    <span class="glow glow-b"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="OpenFW home page">
+        <img src="assets/logo.svg" alt="" class="brand-mark" width="38" height="38">
+        <span class="brand-name">Open<span class="brand-accent">FW</span></span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-controls="site-nav">
+      <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
+        <span></span>
+      </label>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="index.html#projects">Projects</a></li>
+          <li><a class="nav-link" href="docs.html">Documentation</a></li>
+          <li><a class="nav-link" href="updates.html">Updates</a></li>
+          <li><a class="nav-link" href="knowledge-base.html">Knowledge Base</a></li>
+          <li><a class="nav-link" href="community.html">Community</a></li>
+          <li><a class="nav-link" href="archive.html">Archive</a></li>
+          <li><a class="nav-link" href="contributing.html">Contributing</a></li>
+          <li><a class="nav-link is-active" href="manifesto.html" aria-current="page">Manifesto</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+          <li>
+            <a class="nav-link nav-link-github" href="https://github.com/baummarder/open-fw" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38l-.01-1.33c-2.23.48-2.7-.95-2.7-.95-.36-.92-.89-1.16-.89-1.16-.73-.5.06-.49.06-.49.8.06 1.22.83 1.22.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2-.82a7.6 7.6 0 0 1 4.01 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li aria-current="page">Manifesto</li>
+        </ol>
+      </nav>
+
+      <header class="page-intro">
+        <p class="eyebrow">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span>OpenFW Manifesto</span>
+        </p>
+        <div class="guide-meta">
+          <span class="availability-badge badge-available">Available</span>
+        </div>
+        <h1 class="guide-title">Technology belongs to its users</h1>
+        <p class="guide-lead">
+          This manifesto states why OpenFW exists: to support the people who use, repair,
+          understand, and build technology&mdash;rather than the restrictive practices that
+          treat users as tenants in their own devices.
+        </p>
+      </header>
+
+      <div class="guide-layout">
+        <div class="statement-block">
+          <p class="statement-text">&ldquo;Technology belongs to its users. Not just to its manufacturers.&rdquo;</p>
+          <p class="statement-sub">Open Firmware. Open Technology. User Freedom.</p>
+        </div>
+
+        <section class="guide-section" aria-labelledby="why-title">
+          <p class="guide-section-label">Why we exist</p>
+          <h2 id="why-title" class="guide-section-title">Users first, by design</h2>
+          <p class="guide-section-text">
+            A device is bought, paid for, and relied upon every day&mdash;yet its software may be
+            sealed, its manuals unavailable, its features switched off by a server, and its lifespan
+            decided elsewhere. OpenFW exists to support users, independent developers, and
+            communities working in the open: people who repair, preserve, document, and improve
+            the technology already in their hands.
+          </p>
+          <p class="guide-section-text">
+            We criticize concrete, restrictive practices&mdash;not entire companies, many of which
+            also publish open options we welcome:
+          </p>
+          <ul class="guide-list">
+            <li><strong>Artificial software restrictions</strong> that block users from running code on hardware they own, without a technical reason.</li>
+            <li><strong>Unnecessary cloud dependencies</strong> that make core device functions fail when a server shuts down or a subscription ends.</li>
+            <li><strong>Planned obsolescence</strong>&mdash;design and update choices that shorten a device&rsquo;s useful life for commercial rather than technical reasons.</li>
+            <li><strong>Non-repairable hardware</strong>: glued, undocumented, and spare-parts-free designs that turn small defects into e-waste.</li>
+            <li><strong>Vendor lock-in</strong> through proprietary formats and interfaces that prevent switching, backing up, or interoperating.</li>
+            <li><strong>Abandoned devices</strong> left without updates, documentation, or recovery paths once a product line moves on.</li>
+            <li><strong>Unnecessarily restricted firmware and interfaces</strong> that keep owners and independent developers from understanding or extending what they own.</li>
+          </ul>
+          <p class="guide-section-text">
+            Against each of these, OpenFW sets open firmware, open documentation, and open
+            development&mdash;work that anyone can read, verify, improve, and preserve.
+          </p>
+        </section>
+
+        <section class="guide-section" aria-labelledby="principles-title">
+          <p class="guide-section-label">Our principles</p>
+          <h2 id="principles-title" class="guide-section-title">Fourteen commitments</h2>
+          <p class="guide-section-text">
+            These principles guide which projects OpenFW takes on, how it documents them, and
+            what it refuses to build. They are stated as commitments to users&mdash;not as
+            complaints, and not as legal claims (see below).
+          </p>
+          <div class="principles-grid">
+            <div class="principle">
+              <h3 class="principle-title">Right to Repair</h3>
+              <p class="principle-text">If you own a device, you should be able to keep it working: service documentation, available spare parts, and software support that does not vanish. Repair is maintenance, not tampering.</p>
+            </div>
+            <div class="principle">
+              <h3 class="principle-title">Right to Own</h3>
+              <p class="principle-text">Purchase should mean ownership. A product key, account, or server decision should not be able to retroactively turn owned hardware into rented access.</p>
+            </div>
+            <div class="principle">
+              <h3 class="principle-title">Right to Modify</h3>
+              <p class="principle-text">Owners should be free to change the software on their hardware&mdash;to experiment, adapt, extend, and fix&mdash;within the law and without breaking third-party rights.</p>
+            </div>
+            <div class="principle">
+              <h3 class="principle-title">Right to Understand</h3>
+              <p class="principle-text">Black boxes teach nothing. Source code, documentation, and open interfaces turn devices from sealed appliances into things people can learn from.</p>
+            </div>
+            <div class="principle">
+              <h3 class="principle-title">Right to Privacy</h3>
+              <p class="principle-text">Your device should serve you, not report on you. Transparent data handling, minimal collection, and user control over personal information are design requirements, not premium features.</p>
+            </div>
+            <div class="principle">
+              <h3 class="principle-title">Right to Preserve</h3>
+              <p class="principle-text">Firmware, manuals, and software are technical heritage. Preserving them&mdash;with provenance and checksums&mdash;keeps devices usable and knowledge alive after vendors move on.</p>
+            </div>
+            <div class="principle">
+              <h3 class="principle-title">Right to Share</h3>
+              <p class="principle-text">Improvements compound when they can be shared. Clear, open licenses let knowledge, tools, and fixes travel from one user to the next.</p>
+            </div>
+            <div class="principle">
+              <h3 class="principle-title">Right to Choose</h3>
+              <p class="principle-text">The choice of what runs on a device belongs to its owner. Defaults are fine; locked-down monopolies over someone else&rsquo;s hardware are not.</p>
+            </div>
+            <div class="principle">
+              <h3 class="principle-title">Right to Offline</h3>
+              <p class="principle-text">Core functionality should work without a network connection or a vendor&rsquo;s permission. Offline capability is resilience&mdash;for users, communities, and emergencies alike.</p>
+            </div>
+            <div class="principle">
+              <h3 class="principle-title">Right to Interoperate</h3>
+              <p class="principle-text">Devices and software should connect through documented, open interfaces instead of proprietary chokepoints designed to keep users in.</p>
+            </div>
+            <div class="principle">
+              <h3 class="principle-title">Right to Accessibility</h3>
+              <p class="principle-text">Open technology must be usable by everyone. Accessibility&mdash;in hardware, software, and documentation&mdash;is part of freedom, not an afterthought.</p>
+            </div>
+            <div class="principle">
+              <h3 class="principle-title">Right to Digital Independence</h3>
+              <p class="principle-text">Knowledge and tools that depend on a single provider decay with that provider. Open, exportable, community-held technology outlives company strategies.</p>
+            </div>
+            <div class="principle">
+              <h3 class="principle-title">Right to Experiment</h3>
+              <p class="principle-text">Curiosity built every platform worth using. Experimenting on owned hardware&mdash;carefully, lawfully, and documented&mdash;should be welcomed, not treated as misuse.</p>
+            </div>
+            <div class="principle">
+              <h3 class="principle-title">Repairability by Design</h3>
+              <p class="principle-text">Products designed to be opened, serviced, and documented last longer, waste less, and respect their owners. Repairability belongs in the specification, not in a workaround.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="guide-section" aria-labelledby="goals-title">
+          <p class="guide-section-label">Honest scope</p>
+          <h2 id="goals-title" class="guide-section-title">Principles and goals&mdash;not legal guarantees</h2>
+          <p class="guide-section-text">
+            These are OpenFW&rsquo;s principles and goals. They are not claims that every right listed
+            here is already legally guaranteed everywhere&mdash;law varies by country and continues
+            to evolve, and OpenFW is not a legal authority. Where the law protects users, we rely
+            on it; where it falls short, we build open alternatives and document what is possible.
+          </p>
+          <p class="guide-section-text">
+            OpenFW works within the law, respects third-party licenses and rights, and publishes
+            only verified technical information. Our criticism is directed at practices&mdash;at
+            artificial restrictions and unnecessary dependencies&mdash;and we welcome the open
+            options that manufacturers and communities already offer.
+          </p>
+        </section>
+
+        <div class="statement-block">
+          <p class="statement-text">User freedom is not a feature toggle. It is the foundation.</p>
+          <p class="statement-sub">Open Firmware. Open Technology. User Freedom.</p>
+          <p class="guide-section-text">
+            Technology that cannot be understood cannot be trusted, repaired, or improved.
+            OpenFW exists so that the people who depend on technology every day can also
+            understand it, change it, and keep it alive&mdash;independently, openly, and together.
+          </p>
+          <div class="guide-actions">
+            <a class="btn btn-primary" href="contributing.html">Become part of OpenFW</a>
+            <a class="btn btn-secondary" href="community.html">Join the community</a>
+            <a class="btn btn-secondary" href="index.html#projects">Explore the projects</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="index.html" aria-label="OpenFW home page">
+          <img src="assets/logo.svg" alt="" class="brand-mark" width="32" height="32">
+          <span class="brand-name">Open<span class="brand-accent">FW</span></span>
+        </a>
+        <p class="footer-tagline">Technology should be open.</p>
+      </div>
+
+      <div class="footer-nav-wrap">
+        <p class="footer-heading">Explore</p>
+        <ul class="footer-nav">
+          <li><a class="footer-link" href="index.html">Home</a></li>
+          <li><a class="footer-link" href="index.html#projects">Projects</a></li>
+          <li><a class="footer-link" href="docs.html">Documentation</a></li>
+          <li><a class="footer-link" href="updates.html">Updates</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-nav-wrap">
+        <p class="footer-heading">Platform</p>
+        <ul class="footer-nav">
+          <li><a class="footer-link" href="knowledge-base.html">Knowledge Base</a></li>
+          <li><a class="footer-link" href="archive.html">OpenFW Archive</a></li>
+          <li><a class="footer-link" href="manifesto.html">Manifesto</a></li>
+          <li><a class="footer-link" href="about.html">About OpenFW</a></li>
+          <li><a class="footer-link" href="index.html#open-source">Open Source &amp; License</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-nav-wrap">
+        <p class="footer-heading">Community</p>
+        <ul class="footer-nav">
+          <li><a class="footer-link" href="community.html">Community</a></li>
+          <li><a class="footer-link" href="contributing.html">Contributing</a></li>
+          <li><a class="footer-link" href="https://github.com/baummarder/open-fw" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a class="footer-link" href="https://github.com/baummarder/open-fw" target="_blank" rel="noopener noreferrer">Website repository</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p class="footer-copy">&copy; 2026 OpenFW. Open-source project.</p>
+      <p class="footer-note">
+        <a class="footer-link" href="https://github.com/baummarder/open-fw/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License in repository</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

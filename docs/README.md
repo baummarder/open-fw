@@ -43,6 +43,7 @@ open-fw/
 ├── docs.html               # Documentation hub (with client-side search)
 ├── index.html              # Static website entry point
 ├── knowledge-base.html     # Knowledge Base index (with client-side search)
+├── manifesto.html          # OpenFW Manifesto (principles and philosophy)
 ├── projects.json           # Single source of truth for website project metadata
 ├── style.css               # Shared website styles
 └── updates.html            # Changelog and GitHub activity

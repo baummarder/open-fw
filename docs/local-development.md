@@ -36,6 +36,7 @@ community.html      Community landing page
 archive.html        Archive preview (Coming Soon, illustrative)
 contributing.html   Contribution areas and roles
 about.html          About OpenFW and principles
+manifesto.html      OpenFW Manifesto
 updates.html        Changelog and GitHub activity
 404.html            Custom not-found page
 style.css           Shared styles
@@ -128,7 +129,7 @@ git diff --check
 For full HTML validation, install or use `html-validate` through `npx`:
 
 ```bash
-npx --yes html-validate@10.10.0 index.html docs.html knowledge-base.html community.html archive.html contributing.html about.html updates.html 404.html projects/*.html
+npx --yes html-validate@10.10.0 index.html docs.html knowledge-base.html community.html archive.html contributing.html manifesto.html about.html updates.html 404.html projects/*.html
 ```
 
 The repository's GitHub Actions quality workflow runs the same lightweight

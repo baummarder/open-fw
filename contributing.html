@@ -50,6 +50,7 @@
           <li><a class="nav-link" href="community.html">Community</a></li>
           <li><a class="nav-link" href="archive.html">Archive</a></li>
           <li><a class="nav-link is-active" href="contributing.html" aria-current="page">Contributing</a></li>
+          <li><a class="nav-link" href="manifesto.html">Manifesto</a></li>
           <li><a class="nav-link" href="about.html">About</a></li>
           <li>
             <a class="nav-link nav-link-github" href="https://github.com/baummarder/open-fw" target="_blank" rel="noopener noreferrer">
@@ -93,6 +94,12 @@
         <section class="guide-section" aria-labelledby="areas-title">
           <p class="guide-section-label">Contribution areas</p>
           <h2 id="areas-title" class="guide-section-title">Where you can help</h2>
+          <p class="guide-section-text">
+            Code contributions are welcome across the firmware, software, operating-system, and
+            web areas below. Just as welcome are: Firmware research, hardware research, reverse
+            engineering documentation, testing, bug reports, documentation and translations,
+            community support, and project ideas.
+          </p>
           <div class="principles-grid">
             <div class="principle">
               <h3 class="principle-title">Firmware Development</h3>
@@ -112,11 +119,11 @@
             </div>
             <div class="principle">
               <h3 class="principle-title">Reverse Engineering</h3>
-              <p class="principle-text">Understanding closed systems lawfully so open alternatives and documentation become possible.</p>
+              <p class="principle-text">Understanding closed systems lawfully&mdash;and documenting how they work&mdash;so open alternatives and shared knowledge become possible.</p>
             </div>
             <div class="principle">
-              <h3 class="principle-title">Documentation</h3>
-              <p class="principle-text">Guides, Knowledge Base entries, and website text kept accurate and synchronized.</p>
+              <h3 class="principle-title">Documentation &amp; Translations</h3>
+              <p class="principle-text">Guides, Knowledge Base entries, and website text kept accurate and synchronized. The website is written in English; translation suggestions are welcome via issues or pull requests.</p>
             </div>
             <div class="principle">
               <h3 class="principle-title">Web Development</h3>
@@ -130,17 +137,32 @@
               <h3 class="principle-title">Community Management</h3>
               <p class="principle-text">Welcoming newcomers, keeping discussions constructive, and helping plan community spaces.</p>
             </div>
+            <div class="principle">
+              <h3 class="principle-title">Bug Reports</h3>
+              <p class="principle-text">Clear, reproducible reports&mdash;what you did, what happened, and what you expected&mdash;are among the most valuable contributions a beginner can make.</p>
+            </div>
+            <div class="principle">
+              <h3 class="principle-title">Project Ideas</h3>
+              <p class="principle-text">Suggest tools, research questions, or documentation topics with a feature-request issue. Ideas are discussed before anyone commits to building them.</p>
+            </div>
           </div>
         </section>
 
         <section class="guide-section" aria-labelledby="steps-title">
           <p class="guide-section-label">How to start</p>
-          <h2 id="steps-title" class="guide-section-title">Four simple steps</h2>
+          <h2 id="steps-title" class="guide-section-title">A suggested contribution process</h2>
+          <p class="guide-section-text">
+            This is OpenFW&rsquo;s suggested process for contributors. The binding details live in each
+            repository&mdash;start with the
+            <a class="inline-link" href="https://github.com/baummarder/open-fw/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">contribution guide</a>
+            and the <a class="inline-link" href="https://github.com/baummarder/open-fw/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">Code of Conduct</a>.
+          </p>
           <ol class="workflow-steps">
-            <li><strong>Read the basics:</strong> the <a class="inline-link" href="https://github.com/baummarder/open-fw/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">Code of Conduct</a> and <a class="inline-link" href="https://github.com/baummarder/open-fw/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">contribution guide</a>.</li>
-            <li><strong>Find or open an issue:</strong> use the bug-report or feature-request templates&mdash;search first to avoid duplicates.</li>
-            <li><strong>Make the change:</strong> keep it focused, describe what changed and why, and update related documentation.</li>
-            <li><strong>Open a pull request:</strong> maintainers review manually; feedback is part of the process, not a judgment.</li>
+            <li><strong>Explore existing projects:</strong> browse the <a class="inline-link" href="index.html#projects">project overview</a> and the repositories below to see what already exists.</li>
+            <li><strong>Read the relevant documentation:</strong> the <a class="inline-link" href="docs.html">documentation hub</a>, <a class="inline-link" href="knowledge-base.html">Knowledge Base</a>, and the target repository&rsquo;s README and status notes.</li>
+            <li><strong>Open an issue or discuss an idea:</strong> report bugs and propose changes with the issue templates&mdash;search first to avoid duplicates.</li>
+            <li><strong>Submit a pull request where appropriate:</strong> keep it focused, describe what changed and why, and update related documentation.</li>
+            <li><strong>Participate in review and testing:</strong> maintainers review manually; feedback is part of the process, not a judgment. Testing the change&mdash;including failures&mdash;helps everyone.</li>
           </ol>
           <div class="guide-actions">
             <a class="btn btn-primary" href="https://github.com/baummarder/open-fw" target="_blank" rel="noopener noreferrer">
@@ -173,6 +195,29 @@
           <p class="guide-section-text">
             OpenFW is currently maintained by the repository owner. Roles grow from sustained,
             constructive contribution&mdash;not from titles invented in advance.
+          </p>
+        </section>
+
+        <section class="guide-section" aria-labelledby="joining-title">
+          <p class="guide-section-label">Joining the project</p>
+          <h2 id="joining-title" class="guide-section-title">Become part of the community</h2>
+          <p class="guide-section-text">
+            There is no registration or account system on this website&mdash;joining OpenFW means
+            showing up where the work happens. Today that is GitHub: open an issue, join a
+            discussion where the repository offers one, or submit a pull request. A Discord
+            server is planned as a future community platform (see
+            <a class="inline-link" href="community.html">Community</a>); no server exists yet and
+            there is no invitation link to share.
+          </p>
+          <ul class="guide-list">
+            <li><a class="inline-link" href="https://github.com/baummarder/open-fw" target="_blank" rel="noopener noreferrer">OpenFW website &amp; organization repository</a> &mdash; website, documentation hub, and coordination.</li>
+            <li><a class="inline-link" href="https://github.com/baummarder/PanaCore" target="_blank" rel="noopener noreferrer">PanaCore repository</a> &mdash; custom firmware research for the Panasonic DMP-BDT310EG.</li>
+            <li><a class="inline-link" href="https://github.com/baummarder/HellFireOS" target="_blank" rel="noopener noreferrer">HellFireOS repository</a> &mdash; planned custom operating system for the Amazon Fire TV Box (bueller).</li>
+          </ul>
+          <p class="guide-section-text">
+            First contribution tip: a clear bug report or documentation fix is a complete,
+            welcome first step&mdash;no account, title, or prior experience required beyond a
+            GitHub account for the repository itself.
           </p>
         </section>
 
@@ -219,6 +264,7 @@
         <ul class="footer-nav">
           <li><a class="footer-link" href="knowledge-base.html">Knowledge Base</a></li>
           <li><a class="footer-link" href="archive.html">OpenFW Archive</a></li>
+          <li><a class="footer-link" href="manifesto.html">Manifesto</a></li>
           <li><a class="footer-link" href="about.html">About OpenFW</a></li>
           <li><a class="footer-link" href="index.html#open-source">Open Source &amp; License</a></li>
         </ul>

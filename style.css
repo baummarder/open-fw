@@ -60,7 +60,7 @@
     "Liberation Mono", monospace;
 
   /* Layout & motion */
-  --container: 1180px;
+  --container: 1240px;
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 24px;
@@ -271,7 +271,7 @@ a {
 .nav-list {
   display: flex;
   align-items: center;
-  gap: clamp(0.6rem, 1.4vw, 1rem);
+  gap: clamp(0.6rem, 1.3vw, 0.85rem);
 }
 
 .nav-link {
@@ -2369,9 +2369,9 @@ a {
   }
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1240px) {
   /* Mobile navigation via CSS-only checkbox toggle.
-     Breakpoint is content-based: below ~1180px the full nav plus brand
+     Breakpoint is content-based: below ~1240px the full nav plus brand
      no longer fits the container without squeezing or wrapping. */
   .nav-toggle {
     position: absolute;
