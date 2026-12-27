@@ -6,7 +6,7 @@ OpenFW hosts independent research and development efforts in open software, cust
 
 | Project | Status | Target | Repository | Documentation | License |
 | --- | --- | --- | --- | --- | --- |
-| [PanaCore](../projects/panacore/README.md) | In Development | Panasonic DMP-BDT310EG | [baummarder/PanaCore](https://github.com/baummarder/PanaCore) | [README](../projects/panacore/README.md), [docs](../projects/panacore/docs/README.md) | Not specified yet in the GitHub repository (no LICENSE file there yet; the copy in this website repository is [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0)) |
+| [PanaCore](../projects/panacore/README.md) | In Development | Panasonic DMP-BDT310EG | [baummarder/PanaCore](https://github.com/baummarder/PanaCore) | [README](../projects/panacore/README.md), [docs](../projects/panacore/docs/README.md) | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | [HellFireOS](../projects/hellfireos/README.md) | Planned | Amazon Fire TV Box (Bueller) | [baummarder/HellFireOS](https://github.com/baummarder/HellFireOS) | [README](../projects/hellfireos/README.md), [docs](../projects/hellfireos/docs/README.md) | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 
 The website at [open-fw.is-a.software](https://open-fw.is-a.software/) reflects these projects and statuses. Status must stay consistent across the website and documentation.

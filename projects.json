@@ -11,8 +11,8 @@
       "status": "In Development",
       "statusClass": "status-dev",
       "featured": true,
-      "license": "Not specified yet",
-      "licenseUrl": null,
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
       "documentation": "Available",
       "documentationUrl": "projects/panacore.html",
       "repository": "baummarder/PanaCore",
@@ -20,11 +20,26 @@
       "pageUrl": "projects/panacore.html",
       "image": null,
       "roadmap": [
-        { "title": "Investigate Panasonic Blu-ray hardware and firmware architecture", "status": "Research" },
-        { "title": "Explore UART interfaces and diagnostic functionality", "status": "Research" },
-        { "title": "Develop hardware research and diagnostic tools", "status": "Planned" },
-        { "title": "Create a modular alternative firmware platform", "status": "Planned" },
-        { "title": "Document discoveries and preserve legacy hardware", "status": "Planned" }
+        {
+          "title": "Investigate Panasonic Blu-ray hardware and firmware architecture",
+          "status": "Research"
+        },
+        {
+          "title": "Explore UART interfaces and diagnostic functionality",
+          "status": "Research"
+        },
+        {
+          "title": "Develop hardware research and diagnostic tools",
+          "status": "Planned"
+        },
+        {
+          "title": "Create a modular alternative firmware platform",
+          "status": "Planned"
+        },
+        {
+          "title": "Document discoveries and preserve legacy hardware",
+          "status": "Planned"
+        }
       ]
     },
     {
@@ -47,9 +62,18 @@
       "pageUrl": "projects/hellfireos.html",
       "image": null,
       "roadmap": [
-        { "title": "Define the direction and boundaries of a custom OS for the Amazon Fire TV Box (bueller)", "status": "Planned" },
-        { "title": "Investigate the target platform when project work begins", "status": "Planned" },
-        { "title": "Publish development details and build instructions as the project progresses", "status": "Planned" }
+        {
+          "title": "Define the direction and boundaries of a custom OS for the Amazon Fire TV Box (bueller)",
+          "status": "Planned"
+        },
+        {
+          "title": "Investigate the target platform when project work begins",
+          "status": "Planned"
+        },
+        {
+          "title": "Publish development details and build instructions as the project progresses",
+          "status": "Planned"
+        }
       ]
     }
   ]

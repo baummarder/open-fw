@@ -36,11 +36,10 @@ REQUIRED_PROJECT_FIELDS = {
 }
 ALLOWED_STATUS_CLASSES = {"status-dev", "status-planned", "status-open", "status-progress"}
 ROADMAP_STATUSES = {"Planned", "Research", "In Progress", "Completed", "On Hold"}
-# Verified against the actual GitHub repositories: HellFireOS publishes an
-# Apache-2.0 LICENSE file; the PanaCore repository has no LICENSE file yet
-# (its monorepo copy under projects/panacore/ remains Apache-2.0).
+# Verified against the actual GitHub repositories: both publish an
+# Apache-2.0 LICENSE file (project owner's decision, applied uniformly).
 EXPECTED_LICENSES = {
-    "panacore": ("Not specified yet", None),
+    "panacore": ("Apache-2.0", APACHE_URL),
     "hellfireos": ("Apache-2.0", APACHE_URL),
 }
 KNOWLEDGE_CATEGORY_IDS = [

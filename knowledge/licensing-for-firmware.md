@@ -16,10 +16,9 @@ The three licenses OpenFW uses most, in brief:
 - **GNU AGPL-3.0** — strong copyleft, including a network-use clause. It covers this website
   repository.
 - **GNU GPL-3.0** — strong copyleft for conveyed software, without the network clause.
-- **Apache-2.0** — permissive, with an explicit patent grant. The HellFireOS GitHub
-  repository publishes an Apache-2.0 `LICENSE`; the PanaCore GitHub repository does not
-  contain a license file yet, so the website lists its license as not specified until one is
-  published there.
+- **Apache-2.0** — permissive, with an explicit patent grant. Both OpenFW project
+  repositories, PanaCore and HellFireOS, publish Apache-2.0 `LICENSE` files for their
+  project-owned material.
 
 Three rules apply across all OpenFW projects: each project states its own license; third-party
 material is never automatically relicensed; and compatibility is verified before code is

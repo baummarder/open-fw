@@ -16,8 +16,9 @@ its repositories carries an evidence level, so readers never have to guess how s
   independently reproduced. Treat it as a promising report, not a fact.
 - **Hypothesis** — a plausible explanation or goal that has not been tested yet. Hypotheses are
   labelled as such and are never presented as findings.
-- **Community contribution** — information supplied by community members. It is credited as a
-  contribution and marked unverified until maintainers can check it against repository material.
+- **Community-reported** — information supplied by community members. It is credited as a
+  contribution and never labelled as independently verified project results until maintainers
+  can check it against repository material.
 
 Project descriptions may state intent and targets, but they must not imply that a capability
 works, that a release exists, or that progress has been made without verifiable material
