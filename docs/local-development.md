@@ -37,6 +37,11 @@ archive.html        Archive preview (Coming Soon, illustrative)
 contributing.html   Contribution areas and roles
 about.html          About OpenFW and principles
 manifesto.html      OpenFW Manifesto
+devices.html        Device Database catalog
+devices/            Device profile pages
+knowledge/          Knowledge Base article Markdown files
+knowledge.json      Knowledge Base metadata
+devices.json        Device Database metadata
 updates.html        Changelog and GitHub activity
 404.html            Custom not-found page
 style.css           Shared styles
@@ -121,6 +126,8 @@ python3 scripts/check-site.py
 node --check assets/projects.js
 node --check assets/explorer.js
 node --check assets/docs.js
+node --check assets/knowledge.js
+node --check assets/devices.js
 node --check assets/github.js
 python3 -m json.tool projects.json >/dev/null
 git diff --check

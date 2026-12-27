@@ -1,0 +1,113 @@
+{
+  "categories": [
+    { "id": "firmware-architecture", "label": "Firmware Architecture" },
+    { "id": "hardware-research", "label": "Hardware Research" },
+    { "id": "reverse-engineering", "label": "Reverse Engineering" },
+    { "id": "bootloaders", "label": "Bootloaders" },
+    { "id": "linux-embedded", "label": "Linux & Embedded Systems" },
+    { "id": "custom-firmware", "label": "Custom Firmware" },
+    { "id": "hardware-repair", "label": "Hardware Repair" },
+    { "id": "open-source-licensing", "label": "Open Source & Licensing" },
+    { "id": "digital-preservation", "label": "Digital Preservation" },
+    { "id": "security-research", "label": "Security Research" }
+  ],
+  "articles": [
+    {
+      "id": "evidence-levels",
+      "title": "Evidence Levels in OpenFW Research",
+      "description": "How OpenFW distinguishes verified information, experimental findings, hypotheses, and community contributions in everything it publishes.",
+      "category": "hardware-research",
+      "date": "2026-12-27",
+      "updated": "2026-12-27",
+      "author": "OpenFW contributors",
+      "evidence": "Verified",
+      "status": "Published",
+      "featured": true,
+      "tags": ["methodology", "documentation", "research"],
+      "devices": ["panasonic-dmp-bdt310eg"],
+      "projects": ["panacore", "hellfireos"],
+      "references": [
+        { "label": "Project index and status vocabulary", "url": "https://github.com/baummarder/open-fw/blob/main/docs/projects.md" }
+      ],
+      "file": "knowledge/evidence-levels.md"
+    },
+    {
+      "id": "getting-started-custom-firmware",
+      "title": "Getting Started with Custom Firmware Research",
+      "description": "An introductory, safety-first method for custom firmware research: verify the target, preserve the original firmware, record evidence levels, and publish only verified results.",
+      "category": "custom-firmware",
+      "date": "2026-12-27",
+      "updated": "2026-12-27",
+      "author": "OpenFW contributors",
+      "evidence": "Verified",
+      "status": "Published",
+      "featured": true,
+      "tags": ["custom firmware", "research", "safety", "getting started"],
+      "devices": ["panasonic-dmp-bdt310eg"],
+      "projects": ["panacore"],
+      "references": [
+        { "label": "PanaCore README", "url": "https://github.com/baummarder/PanaCore/blob/main/README.md" }
+      ],
+      "file": "knowledge/getting-started-custom-firmware.md"
+    },
+    {
+      "id": "licensing-for-firmware",
+      "title": "Open-Source Licenses for Firmware Projects",
+      "description": "AGPL-3.0, GPL-3.0, and Apache-2.0 in brief, third-party rights in firmware work, and how OpenFW verifies licenses before combining material.",
+      "category": "open-source-licensing",
+      "date": "2026-12-27",
+      "updated": "2026-12-27",
+      "author": "OpenFW contributors",
+      "evidence": "Verified",
+      "status": "Published",
+      "featured": false,
+      "tags": ["licensing", "AGPL-3.0", "GPL-3.0", "Apache-2.0"],
+      "devices": [],
+      "projects": ["panacore", "hellfireos"],
+      "references": [
+        { "label": "OpenFW licensing guide", "url": "https://github.com/baummarder/open-fw/blob/main/docs/licensing.md" },
+        { "label": "GNU licenses", "url": "https://www.gnu.org/licenses/" },
+        { "label": "Apache License 2.0", "url": "https://www.apache.org/licenses/LICENSE-2.0" }
+      ],
+      "file": "knowledge/licensing-for-firmware.md"
+    },
+    {
+      "id": "documenting-devices",
+      "title": "Documenting a Device for the Long Term",
+      "description": "How OpenFW device records separate verified facts from unknowns, carry sources and provenance, and keep research status distinct from firmware compatibility.",
+      "category": "digital-preservation",
+      "date": "2026-12-27",
+      "updated": "2026-12-27",
+      "author": "OpenFW contributors",
+      "evidence": "Verified",
+      "status": "Published",
+      "featured": false,
+      "tags": ["preservation", "documentation", "metadata", "provenance"],
+      "devices": ["panasonic-dmp-bdt310eg"],
+      "projects": ["panacore"],
+      "references": [
+        { "label": "Platform and Archive concept", "url": "https://github.com/baummarder/open-fw/blob/main/docs/platform.md" }
+      ],
+      "file": "knowledge/documenting-devices.md"
+    },
+    {
+      "id": "security-research-boundaries",
+      "title": "Security Research Boundaries",
+      "description": "Responsible disclosure, private reporting, and safe-research boundaries for OpenFW security work, summarized from the published security policy.",
+      "category": "security-research",
+      "date": "2026-12-27",
+      "updated": "2026-12-27",
+      "author": "OpenFW contributors",
+      "evidence": "Verified",
+      "status": "Published",
+      "featured": false,
+      "tags": ["security", "responsible disclosure", "reporting"],
+      "devices": [],
+      "projects": ["panacore", "hellfireos"],
+      "references": [
+        { "label": "OpenFW security policy", "url": "https://github.com/baummarder/open-fw/blob/main/SECURITY.md" }
+      ],
+      "file": "knowledge/security-research-boundaries.md"
+    }
+  ]
+}

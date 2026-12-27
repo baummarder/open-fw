@@ -271,7 +271,7 @@ a {
 .nav-list {
   display: flex;
   align-items: center;
-  gap: clamp(0.6rem, 1.3vw, 0.85rem);
+  gap: clamp(0.55rem, 1.2vw, 0.75rem);
 }
 
 .nav-link {
@@ -281,7 +281,7 @@ a {
   gap: 0.5rem;
   padding-block: 0.5rem;
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 500;
   white-space: nowrap;
   transition: color var(--transition);
@@ -2212,6 +2212,39 @@ a {
   .card-github {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* --------------------------------------------------------------------------
+   13h. Knowledge Base & Device Database
+   -------------------------------------------------------------------------- */
+.duo-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.kb-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  margin-top: 0.45rem;
+  color: var(--text-subtle);
+  font-size: 0.8rem;
+}
+
+.tag-chip {
+  padding: 0.12rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.kb-related {
+  margin-top: 0.35rem;
+  color: var(--text-subtle);
+  font-size: 0.82rem;
 }
 
 /* --------------------------------------------------------------------------

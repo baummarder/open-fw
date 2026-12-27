@@ -18,7 +18,8 @@ Website pages: [Community](https://open-fw.is-a.software/community.html) ·
 | Website pages (Community, Archive preview, Knowledge Base, Contributing, About) | Implemented | Static pages with honest availability labels; navigation integrated site-wide |
 | Projects, Documentation hub, Updates, 404 | Implemented | Existing pages, unchanged in purpose |
 | Community via GitHub (issues, pull requests) | Implemented | Current collaboration channel |
-| Knowledge Base | Implemented (growing) | Index of published documentation; new topics marked "In Preparation" until published |
+| Knowledge Base | Implemented (growing) | Category index with search/filtering and introductory Markdown articles (`knowledge/` + `knowledge.json`); empty categories marked "In Preparation" until published |
+| Device Database | Implemented (initial) | Searchable catalog (`devices.html`, `devices.json`, profiles under `devices/`); starts with the Panasonic DMP-BDT310EG, specifications marked unverified where unknown |
 | Discord community server | Planned | No server exists yet; no invite link is published |
 | Archive file hosting, search, downloads | Planned ("Coming Soon") | `archive.html` is an illustrative layout only; it hosts no files |
 | Archive uploads, accounts, moderation backend | Planned | No backend, no user accounts, no uploads in this phase |

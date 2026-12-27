@@ -43,6 +43,46 @@ EXPECTED_LICENSES = {
     "panacore": ("Not specified yet", None),
     "hellfireos": ("Apache-2.0", APACHE_URL),
 }
+KNOWLEDGE_CATEGORY_IDS = [
+    "firmware-architecture",
+    "hardware-research",
+    "reverse-engineering",
+    "bootloaders",
+    "linux-embedded",
+    "custom-firmware",
+    "hardware-repair",
+    "open-source-licensing",
+    "digital-preservation",
+    "security-research",
+]
+EVIDENCE_LEVELS = {"Verified", "Experimental", "Hypothesis", "Community contribution"}
+DEVICE_CATEGORIES = [
+    "Blu-ray & DVD Players",
+    "Streaming Devices",
+    "Routers & Networking",
+    "Computers",
+    "Embedded Systems",
+    "Game Consoles",
+    "Other Consumer Electronics",
+]
+RESEARCH_STATUSES = [
+    "Undocumented",
+    "Not Yet Researched",
+    "Research in Progress",
+    "Partially Documented",
+    "Documented",
+    "Supported by an OpenFW Project",
+]
+DEVICE_SPEC_FIELDS = [
+    "releaseYear",
+    "hardwareRevision",
+    "processor",
+    "ram",
+    "storage",
+    "originalOs",
+    "bootloader",
+    "repairability",
+]
 CARD_FIELDS = ("name", "description", "label", "type", "target", "status", "license", "documentation")
 PAGE_FIELDS = ("name", "description", "type", "target", "status", "license", "documentation")
 
@@ -87,7 +127,11 @@ def is_external(reference):
 
 
 def html_files():
-    return sorted(ROOT.glob("*.html")) + sorted((ROOT / "projects").glob("*.html"))
+    return (
+        sorted(ROOT.glob("*.html"))
+        + sorted((ROOT / "projects").glob("*.html"))
+        + sorted((ROOT / "devices").glob("*.html"))
+    )
 
 
 def validate_html(errors):
@@ -295,6 +339,99 @@ def validate_static_fields(errors, scope, project, label, fields):
                 errors.append(f"{label}: {field} is '{actual}', expected '{expected}'")
 
 
+def _load_json(errors, name):
+    try:
+        return json.loads((ROOT / name).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        errors.append(f"{name}: {error}")
+        return None
+
+
+def validate_knowledge_and_devices(errors):
+    knowledge = _load_json(errors, "knowledge.json")
+    devices_data = _load_json(errors, "devices.json")
+    projects_data = _load_json(errors, "projects.json")
+    if knowledge is None or devices_data is None or projects_data is None:
+        return
+    project_ids = {p.get("id") for p in projects_data.get("projects", []) if isinstance(p, dict)}
+
+    category_ids = [c.get("id") for c in knowledge.get("categories", []) if isinstance(c, dict)]
+    if category_ids != KNOWLEDGE_CATEGORY_IDS:
+        errors.append("knowledge.json: category ids must match the Knowledge Base category list")
+
+    device_ids = {d.get("id") for d in devices_data.get("devices", []) if isinstance(d, dict)}
+    article_ids = set()
+    kb_text = (ROOT / "knowledge-base.html").read_text(encoding="utf-8") if (ROOT / "knowledge-base.html").exists() else ""
+    required_article = {"id", "title", "description", "category", "date", "updated", "author",
+                        "evidence", "status", "featured", "tags", "devices", "projects", "references", "file"}
+    for article in knowledge.get("articles", []):
+        if not isinstance(article, dict) or required_article - set(article):
+            errors.append(f"knowledge.json: article missing fields: {article.get('id') if isinstance(article, dict) else article}")
+            continue
+        article_ids.add(article["id"])
+        if article["category"] not in KNOWLEDGE_CATEGORY_IDS:
+            errors.append(f"knowledge.json: {article['id']} has unknown category {article['category']}")
+        if article["evidence"] not in EVIDENCE_LEVELS:
+            errors.append(f"knowledge.json: {article['id']} has unknown evidence level {article['evidence']}")
+        if article["status"] != "Published":
+            errors.append(f"knowledge.json: {article['id']} status must be Published")
+        if not isinstance(article["featured"], bool):
+            errors.append(f"knowledge.json: {article['id']} featured must be a boolean")
+        for field in ("date", "updated"):
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(article[field])):
+                errors.append(f"knowledge.json: {article['id']} {field} must be YYYY-MM-DD")
+        if not (ROOT / article["file"]).exists():
+            errors.append(f"knowledge.json: {article['id']} file does not exist: {article['file']}")
+        for device_ref in article["devices"]:
+            if device_ref not in device_ids:
+                errors.append(f"knowledge.json: {article['id']} references unknown device {device_ref}")
+        for project_ref in article["projects"]:
+            if project_ref not in project_ids:
+                errors.append(f"knowledge.json: {article['id']} references unknown project {project_ref}")
+        if article["title"] not in kb_text:
+            errors.append(f"knowledge-base.html: article title missing from static page: {article['title']}")
+        if f'data-category="{article["category"]}"' not in kb_text:
+            errors.append(f"knowledge-base.html: no article card for category {article['category']}")
+
+    if devices_data.get("categories") != DEVICE_CATEGORIES:
+        errors.append("devices.json: categories must match the Device Database category list")
+    if devices_data.get("researchStatuses") != RESEARCH_STATUSES:
+        errors.append("devices.json: researchStatuses must match the allowed status list")
+    devices_text = (ROOT / "devices.html").read_text(encoding="utf-8") if (ROOT / "devices.html").exists() else ""
+    required_device = {"id", "manufacturer", "model", "category", "openFirmwareCompatibility",
+                       "researchStatus", "projects", "relatedArticles", "documentation", "sources"} | set(DEVICE_SPEC_FIELDS)
+    for device in devices_data.get("devices", []):
+        if not isinstance(device, dict) or required_device - set(device):
+            errors.append(f"devices.json: device missing fields: {device.get('id') if isinstance(device, dict) else device}")
+            continue
+        label = device["id"]
+        if device["category"] not in DEVICE_CATEGORIES:
+            errors.append(f"devices.json: {label} has unknown category {device['category']}")
+        if device["researchStatus"] not in RESEARCH_STATUSES:
+            errors.append(f"devices.json: {label} has unknown research status {device['researchStatus']}")
+        for field in DEVICE_SPEC_FIELDS:
+            value = device[field]
+            if value is not None and not isinstance(value, (str, int)):
+                errors.append(f"devices.json: {label} {field} must be a string, number, or null")
+        for project_ref in device["projects"]:
+            if project_ref not in project_ids:
+                errors.append(f"devices.json: {label} references unknown project {project_ref}")
+        for article_ref in device["relatedArticles"]:
+            if article_ref not in article_ids:
+                errors.append(f"devices.json: {label} references unknown article {article_ref}")
+        for doc in device["documentation"]:
+            url = doc.get("url", "") if isinstance(doc, dict) else ""
+            if url and not is_external(url) and not (ROOT / url).exists():
+                errors.append(f"devices.json: {label} documentation target does not exist: {url}")
+        if device["manufacturer"] not in devices_text or device["model"] not in devices_text:
+            errors.append(f"devices.html: device missing from static page: {device['manufacturer']} {device['model']}")
+        profile = ROOT / "devices" / f"{device['id']}.html"
+        if not profile.exists():
+            errors.append(f"devices.json: {label} profile page missing: devices/{device['id']}.html")
+        elif device["model"] not in profile.read_text(encoding="utf-8"):
+            errors.append(f"devices/{device['id']}.html: model missing from profile page")
+
+
 def validate_license_files(errors):
     for project_id in ("panacore", "hellfireos"):
         license_file = ROOT / "projects" / project_id / "LICENSE"
@@ -316,6 +453,7 @@ def main():
     validate_html(errors)
     validate_markdown_links(errors)
     validate_projects(errors)
+    validate_knowledge_and_devices(errors)
     validate_license_files(errors)
 
     if errors:

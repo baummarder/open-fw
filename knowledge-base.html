@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The OpenFW Knowledge Base indexes verified technical documentation: licensing, development, project research, preservation, security, and contributing. Planned topics are clearly marked.">
+  <meta name="description" content="The OpenFW Knowledge Base: structured documentation and introductory articles on firmware architecture, hardware research, custom firmware, licensing, preservation, and security research.">
   <meta name="theme-color" content="#0b1220">
   <title>Knowledge Base – OpenFW</title>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OpenFW">
   <meta property="og:title" content="Knowledge Base – OpenFW">
-  <meta property="og:description" content="Verified OpenFW knowledge: licensing, development, project research, preservation, and security&mdash;with planned topics clearly marked.">
+  <meta property="og:description" content="Verified OpenFW knowledge: firmware, hardware research, licensing, preservation, and security&mdash;with planned categories clearly marked.">
   <meta property="og:url" content="https://open-fw.is-a.software/knowledge-base.html">
   <meta property="og:image" content="https://open-fw.is-a.software/assets/social-preview.png">
   <meta property="og:image:alt" content="OpenFW – Open Source Firmware &amp; Software">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Knowledge Base – OpenFW">
-  <meta name="twitter:description" content="Verified technical knowledge for open firmware, preservation, and repairability.">
+  <meta name="twitter:description" content="Structured, verified technical knowledge for open firmware research and preservation.">
   <meta name="twitter:image" content="https://open-fw.is-a.software/assets/social-preview.png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -47,6 +47,7 @@
           <li><a class="nav-link" href="docs.html">Documentation</a></li>
           <li><a class="nav-link" href="updates.html">Updates</a></li>
           <li><a class="nav-link is-active" href="knowledge-base.html" aria-current="page">Knowledge Base</a></li>
+          <li><a class="nav-link" href="devices.html">Devices</a></li>
           <li><a class="nav-link" href="community.html">Community</a></li>
           <li><a class="nav-link" href="archive.html">Archive</a></li>
           <li><a class="nav-link" href="contributing.html">Contributing</a></li>
@@ -80,16 +81,23 @@
           <summary class="docs-sidebar-label">On this page</summary>
           <nav class="docs-sidebar-nav" aria-label="Knowledge Base sections">
             <ul class="docs-nav">
-              <li><a class="docs-nav-link" href="#getting-started">Getting Started</a></li>
-              <li><a class="docs-nav-link" href="#licensing-rights">Licensing &amp; Rights</a></li>
-              <li><a class="docs-nav-link" href="#development">Development</a></li>
-              <li><a class="docs-nav-link" href="#projects-research">Projects &amp; Research</a></li>
-              <li><a class="docs-nav-link" href="#preservation">Preservation</a></li>
-              <li><a class="docs-nav-link" href="#security-contributing">Security &amp; Contributing</a></li>
+              <li><a class="docs-nav-link" href="#categories">Category Overview</a></li>
+              <li><a class="docs-nav-link" href="#featured">Featured Articles</a></li>
+              <li><a class="docs-nav-link" href="#recent">Recently Added</a></li>
+              <li><a class="docs-nav-link" href="#cat-firmware-architecture">Firmware Architecture</a></li>
+              <li><a class="docs-nav-link" href="#cat-hardware-research">Hardware Research</a></li>
+              <li><a class="docs-nav-link" href="#cat-reverse-engineering">Reverse Engineering</a></li>
+              <li><a class="docs-nav-link" href="#cat-bootloaders">Bootloaders</a></li>
+              <li><a class="docs-nav-link" href="#cat-linux-embedded">Linux &amp; Embedded Systems</a></li>
+              <li><a class="docs-nav-link" href="#cat-custom-firmware">Custom Firmware</a></li>
+              <li><a class="docs-nav-link" href="#cat-hardware-repair">Hardware Repair</a></li>
+              <li><a class="docs-nav-link" href="#cat-open-source-licensing">Open Source &amp; Licensing</a></li>
+              <li><a class="docs-nav-link" href="#cat-digital-preservation">Digital Preservation</a></li>
+              <li><a class="docs-nav-link" href="#cat-security-research">Security Research</a></li>
             </ul>
           </nav>
           <div class="docs-sidebar-note">
-            <p>Entries marked <span class="availability-badge badge-available">Available</span> link to published material. <span class="availability-badge badge-prepared">In Preparation</span> topics are planned, not published.</p>
+            <p>Evidence labels distinguish <span class="availability-badge badge-available">Verified</span> material from experimental findings, hypotheses, and community contributions. Categories without articles are marked In Preparation.</p>
           </div>
           </details>
         </aside>
@@ -102,204 +110,274 @@
             </p>
             <h1 class="guide-title">Verified knowledge, openly indexed</h1>
             <p class="guide-lead">
-              The Knowledge Base collects the technical knowledge behind OpenFW&mdash;licensing,
-              development workflows, project research, preservation, and security&mdash;and marks
-              clearly what is published today versus what is still in preparation.
+              Structured documentation and introductory articles on open firmware, hardware
+              research, repair, and preservation. Articles are Markdown files in the repository;
+              every entry shows its category, dates, evidence level, tags, and related devices
+              and projects. Browse the <a class="inline-link" href="devices.html">Device Database</a>
+              for hardware profiles.
             </p>
           </header>
 
-          <div class="docs-search" data-docs-search role="search" hidden>
-            <label class="docs-search-label" for="kb-search-input">Search knowledge entries</label>
-            <input
-              id="kb-search-input"
-              class="docs-search-input"
-              type="search"
-              placeholder="Filter by title, file name, or topic&hellip;"
-              autocomplete="off"
-            >
-            <p class="docs-search-status" data-docs-search-status role="status" aria-live="polite"></p>
-            <p class="docs-search-empty" data-docs-search-empty hidden>
-              No knowledge entries match your search. Try a different term or browse the sections below.
-            </p>
-          </div>
+          <form class="docs-search" data-kb-search role="search" hidden>
+            <div class="explorer-fields">
+              <div class="explorer-field">
+                <label class="docs-search-label" for="kb-query">Search articles</label>
+                <input id="kb-query" class="docs-search-input" type="search" placeholder="Title, description, or tag&hellip;" autocomplete="off" data-kb-query>
+              </div>
+              <div class="explorer-field">
+                <label class="docs-search-label" for="kb-category">Category</label>
+                <select id="kb-category" class="docs-search-input" data-kb-category>
+                  <option value="">All categories</option>
+                  <option value="firmware-architecture">Firmware Architecture</option>
+                  <option value="hardware-research">Hardware Research</option>
+                  <option value="reverse-engineering">Reverse Engineering</option>
+                  <option value="bootloaders">Bootloaders</option>
+                  <option value="linux-embedded">Linux &amp; Embedded Systems</option>
+                  <option value="custom-firmware">Custom Firmware</option>
+                  <option value="hardware-repair">Hardware Repair</option>
+                  <option value="open-source-licensing">Open Source &amp; Licensing</option>
+                  <option value="digital-preservation">Digital Preservation</option>
+                  <option value="security-research">Security Research</option>
+                </select>
+              </div>
+              <button class="btn btn-secondary explorer-clear" type="button" data-kb-clear hidden>Clear filters</button>
+            </div>
+            <p class="docs-search-status" data-kb-status role="status" aria-live="polite"></p>
+          </form>
+          <p class="docs-search-empty" data-kb-empty hidden>No articles match your filters. Try clearing them to see all articles.</p>
 
-          <section class="docs-section" id="getting-started" aria-labelledby="getting-started-title">
+          <section class="docs-section" id="categories" aria-labelledby="categories-title">
+            <p class="guide-section-label">Overview</p>
+            <h2 id="categories-title" class="guide-section-title">Categories</h2>
+            <p class="guide-section-text">Ten categories structure the Knowledge Base. Categories marked In Preparation have no published articles yet&mdash;they will appear here once verified content exists.</p>
+            <div class="principles-grid">
+              <div class="principle">
+                <h3 class="principle-title"><a class="inline-link" href="#cat-firmware-architecture">Firmware Architecture</a></h3>
+                <p class="principle-text">How firmware is structured, loaded, and updated. <span class="availability-badge badge-prepared">In Preparation</span></p>
+              </div>
+              <div class="principle">
+                <h3 class="principle-title"><a class="inline-link" href="#cat-hardware-research">Hardware Research</a></h3>
+                <p class="principle-text">Methods and evidence standards for investigating hardware. 1 article.</p>
+              </div>
+              <div class="principle">
+                <h3 class="principle-title"><a class="inline-link" href="#cat-reverse-engineering">Reverse Engineering</a></h3>
+                <p class="principle-text">Understanding closed systems lawfully and documenting how they work. <span class="availability-badge badge-prepared">In Preparation</span></p>
+              </div>
+              <div class="principle">
+                <h3 class="principle-title"><a class="inline-link" href="#cat-bootloaders">Bootloaders</a></h3>
+                <p class="principle-text">The first code that runs&mdash;and how it decides what runs next. <span class="availability-badge badge-prepared">In Preparation</span></p>
+              </div>
+              <div class="principle">
+                <h3 class="principle-title"><a class="inline-link" href="#cat-linux-embedded">Linux &amp; Embedded Systems</a></h3>
+                <p class="principle-text">Embedded Linux, kernels, and userspace on constrained hardware. <span class="availability-badge badge-prepared">In Preparation</span></p>
+              </div>
+              <div class="principle">
+                <h3 class="principle-title"><a class="inline-link" href="#cat-custom-firmware">Custom Firmware</a></h3>
+                <p class="principle-text">Researching and building alternative firmware responsibly. 1 article.</p>
+              </div>
+              <div class="principle">
+                <h3 class="principle-title"><a class="inline-link" href="#cat-hardware-repair">Hardware Repair</a></h3>
+                <p class="principle-text">Diagnosing and repairing devices, from documentation to spare parts. <span class="availability-badge badge-prepared">In Preparation</span></p>
+              </div>
+              <div class="principle">
+                <h3 class="principle-title"><a class="inline-link" href="#cat-open-source-licensing">Open Source &amp; Licensing</a></h3>
+                <p class="principle-text">Licenses, third-party rights, and compliant redistribution. 1 article.</p>
+              </div>
+              <div class="principle">
+                <h3 class="principle-title"><a class="inline-link" href="#cat-digital-preservation">Digital Preservation</a></h3>
+                <p class="principle-text">Keeping firmware, manuals, and knowledge alive with provenance. 1 article.</p>
+              </div>
+              <div class="principle">
+                <h3 class="principle-title"><a class="inline-link" href="#cat-security-research">Security Research</a></h3>
+                <p class="principle-text">Responsible disclosure and safe research boundaries. 1 article.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="docs-section" id="featured" data-kb-curated aria-labelledby="featured-title">
+            <p class="guide-section-label">Featured</p>
+            <h2 id="featured-title" class="guide-section-title">Featured Articles</h2>
+            <p class="guide-section-text">Start here: the method behind OpenFW research, and a safe working method for custom firmware research.</p>
+            <ul class="doc-list">
+              <li class="doc-item">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">Evidence Levels in OpenFW Research</p>
+                  <p class="doc-item-desc">How OpenFW distinguishes verified information, experimental findings, hypotheses, and community contributions in everything it publishes.</p>
+                  <p class="kb-meta"><time datetime="2026-12-27">27 Dec 2026</time> <span class="availability-badge badge-available">Verified</span> <span class="tag-chip">methodology</span> <span class="tag-chip">documentation</span> <span class="tag-chip">research</span></p>
+                  <p class="kb-related">Related: <a class="inline-link" href="devices/panasonic-dmp-bdt310eg.html">Panasonic DMP-BDT310EG</a> · <a class="inline-link" href="projects/panacore.html">PanaCore</a> · <a class="inline-link" href="projects/hellfireos.html">HellFireOS</a></p>
+                </div>
+                <span class="availability-badge badge-available">Available</span>
+                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/knowledge/evidence-levels.md" target="_blank" rel="noopener noreferrer" aria-label="Read Evidence Levels in OpenFW Research on GitHub">Read article</a>
+              </li>
+              <li class="doc-item">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">Getting Started with Custom Firmware Research</p>
+                  <p class="doc-item-desc">An introductory, safety-first method for custom firmware research: verify the target, preserve the original firmware, record evidence levels, and publish only verified results.</p>
+                  <p class="kb-meta"><time datetime="2026-12-27">27 Dec 2026</time> <span class="availability-badge badge-available">Verified</span> <span class="tag-chip">custom firmware</span> <span class="tag-chip">research</span> <span class="tag-chip">safety</span> <span class="tag-chip">getting started</span></p>
+                  <p class="kb-related">Related: <a class="inline-link" href="devices/panasonic-dmp-bdt310eg.html">Panasonic DMP-BDT310EG</a> · <a class="inline-link" href="projects/panacore.html">PanaCore</a></p>
+                </div>
+                <span class="availability-badge badge-available">Available</span>
+                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/knowledge/getting-started-custom-firmware.md" target="_blank" rel="noopener noreferrer" aria-label="Read Getting Started with Custom Firmware Research on GitHub">Read article</a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="docs-section" id="recent" data-kb-curated aria-labelledby="recent-title">
+            <p class="guide-section-label">Recently added</p>
+            <h2 id="recent-title" class="guide-section-title">Recently Added Articles</h2>
+            <p class="guide-section-text">The newest Knowledge Base articles, newest first.</p>
+            <ul class="doc-list">
+              <li class="doc-item">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">Evidence Levels in OpenFW Research</p>
+                  <p class="doc-item-desc">How OpenFW distinguishes verified information, experimental findings, hypotheses, and community contributions in everything it publishes.</p>
+                  <p class="kb-meta"><time datetime="2026-12-27">27 Dec 2026</time> <span class="availability-badge badge-available">Verified</span></p>
+                </div>
+                <span class="availability-badge badge-available">Available</span>
+                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/knowledge/evidence-levels.md" target="_blank" rel="noopener noreferrer">Read article</a>
+              </li>
+              <li class="doc-item">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">Getting Started with Custom Firmware Research</p>
+                  <p class="doc-item-desc">An introductory, safety-first method for custom firmware research: verify the target, preserve the original firmware, record evidence levels, and publish only verified results.</p>
+                  <p class="kb-meta"><time datetime="2026-12-27">27 Dec 2026</time> <span class="availability-badge badge-available">Verified</span></p>
+                </div>
+                <span class="availability-badge badge-available">Available</span>
+                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/knowledge/getting-started-custom-firmware.md" target="_blank" rel="noopener noreferrer">Read article</a>
+              </li>
+              <li class="doc-item">
+                <div class="doc-item-main">
+                  <p class="doc-item-title">Open-Source Licenses for Firmware Projects</p>
+                  <p class="doc-item-desc">AGPL-3.0, GPL-3.0, and Apache-2.0 in brief, third-party rights in firmware work, and how OpenFW verifies licenses before combining material.</p>
+                  <p class="kb-meta"><time datetime="2026-12-27">27 Dec 2026</time> <span class="availability-badge badge-available">Verified</span></p>
+                </div>
+                <span class="availability-badge badge-available">Available</span>
+                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/knowledge/licensing-for-firmware.md" target="_blank" rel="noopener noreferrer">Read article</a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="docs-section" id="cat-firmware-architecture" data-kb-section aria-labelledby="cat-firmware-architecture-title">
             <p class="guide-section-label">01</p>
-            <h2 id="getting-started-title" class="guide-section-title">Getting Started</h2>
-            <p class="guide-section-text">Orient yourself in the project, its documentation, and its principles.</p>
-            <ul class="doc-list">
-              <li class="doc-item">
-                <div class="doc-item-main">
-                  <p class="doc-item-title">About OpenFW &amp; principles</p>
-                  <p class="doc-item-desc">Independence, the rights-based principles, and current platform availability.</p>
-                </div>
-                <span class="availability-badge badge-available">Available</span>
-                <a class="doc-item-link" href="about.html">About page</a>
-              </li>
-              <li class="doc-item">
-                <div class="doc-item-main">
-                  <p class="doc-item-title">Documentation index</p>
-                  <p class="doc-item-desc">Repository structure and links to all core documents.</p>
-                </div>
-                <span class="availability-badge badge-available">Available</span>
-                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/docs/README.md" target="_blank" rel="noopener noreferrer" aria-label="Read docs/README.md on GitHub">docs/README.md</a>
-              </li>
-              <li class="doc-item">
-                <div class="doc-item-main">
-                  <p class="doc-item-title">Local development setup</p>
-                  <p class="doc-item-desc">Preview the website locally and run validation checks.</p>
-                </div>
-                <span class="availability-badge badge-available">Available</span>
-                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/docs/local-development.md" target="_blank" rel="noopener noreferrer" aria-label="Read local development guide on GitHub">docs/local-development.md</a>
-              </li>
-            </ul>
+            <h2 id="cat-firmware-architecture-title" class="guide-section-title">Firmware Architecture</h2>
+            <p class="guide-section-text">How firmware is structured, loaded, and updated on a device.</p>
+            <p class="guide-section-text"><span class="availability-badge badge-prepared">In Preparation</span> No articles are published in this category yet. Planned topics will appear here once their content is verified.</p>
           </section>
 
-          <section class="docs-section" id="licensing-rights" aria-labelledby="licensing-title">
+          <section class="docs-section" id="cat-hardware-research" data-kb-section aria-labelledby="cat-hardware-research-title">
             <p class="guide-section-label">02</p>
-            <h2 id="licensing-title" class="guide-section-title">Licensing &amp; Rights</h2>
-            <p class="guide-section-text">Why licenses matter for firmware freedom&mdash;and how OpenFW applies them.</p>
+            <h2 id="cat-hardware-research-title" class="guide-section-title">Hardware Research</h2>
+            <p class="guide-section-text">Methods and evidence standards for investigating hardware.</p>
             <ul class="doc-list">
-              <li class="doc-item">
+              <li class="doc-item" data-article data-category="hardware-research" data-tags="methodology documentation research">
                 <div class="doc-item-main">
-                  <p class="doc-item-title">License guide</p>
-                  <p class="doc-item-desc">AGPL-3.0, GPL-3.0, and Apache-2.0 compared, with OpenFW&rsquo;s intended use.</p>
+                  <p class="doc-item-title">Evidence Levels in OpenFW Research</p>
+                  <p class="doc-item-desc">How OpenFW distinguishes verified information, experimental findings, hypotheses, and community contributions in everything it publishes.</p>
+                  <p class="kb-meta"><time datetime="2026-12-27">27 Dec 2026</time> <span class="availability-badge badge-available">Verified</span> <span class="tag-chip">methodology</span> <span class="tag-chip">documentation</span> <span class="tag-chip">research</span></p>
+                  <p class="kb-related">Related: <a class="inline-link" href="devices/panasonic-dmp-bdt310eg.html">Panasonic DMP-BDT310EG</a> · <a class="inline-link" href="projects/panacore.html">PanaCore</a> · <a class="inline-link" href="projects/hellfireos.html">HellFireOS</a></p>
                 </div>
                 <span class="availability-badge badge-available">Available</span>
-                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/docs/licensing.md" target="_blank" rel="noopener noreferrer" aria-label="Read licensing guide on GitHub">docs/licensing.md</a>
-              </li>
-              <li class="doc-item">
-                <div class="doc-item-main">
-                  <p class="doc-item-title">Website license (AGPL-3.0)</p>
-                  <p class="doc-item-desc">Full license text of the website repository.</p>
-                </div>
-                <span class="availability-badge badge-available">Available</span>
-                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" aria-label="Read LICENSE on GitHub">LICENSE</a>
-              </li>
-              <li class="doc-item doc-item-prepared">
-                <div class="doc-item-main">
-                  <p class="doc-item-title">Preservation &amp; licensing FAQ</p>
-                  <p class="doc-item-desc">How redistribution rights affect archiving old firmware and manuals. Planned with the Archive.</p>
-                </div>
-                <span class="availability-badge badge-prepared">In Preparation</span>
+                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/knowledge/evidence-levels.md" target="_blank" rel="noopener noreferrer">Read article</a>
               </li>
             </ul>
           </section>
 
-          <section class="docs-section" id="development" aria-labelledby="development-title">
+          <section class="docs-section" id="cat-reverse-engineering" data-kb-section aria-labelledby="cat-reverse-engineering-title">
             <p class="guide-section-label">03</p>
-            <h2 id="development-title" class="guide-section-title">Development</h2>
-            <p class="guide-section-text">Website conventions, contribution workflow, and the platform concept.</p>
-            <ul class="doc-list">
-              <li class="doc-item">
-                <div class="doc-item-main">
-                  <p class="doc-item-title">Platform, Archive &amp; upload concept</p>
-                  <p class="doc-item-desc">Planned community structure, archive concept, upload/moderation design, and Discord plan.</p>
-                </div>
-                <span class="availability-badge badge-available">Available</span>
-                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/docs/platform.md" target="_blank" rel="noopener noreferrer" aria-label="Read platform concept on GitHub">docs/platform.md</a>
-              </li>
-              <li class="doc-item">
-                <div class="doc-item-main">
-                  <p class="doc-item-title">Contribution workflow</p>
-                  <p class="doc-item-desc">Issues, pull requests, templates, and labels.</p>
-                </div>
-                <span class="availability-badge badge-available">Available</span>
-                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" aria-label="Read CONTRIBUTING.md on GitHub">CONTRIBUTING.md</a>
-              </li>
-              <li class="doc-item doc-item-prepared">
-                <div class="doc-item-main">
-                  <p class="doc-item-title">Firmware development basics</p>
-                  <p class="doc-item-desc">General background on firmware research methods. Planned once project material exists to reference.</p>
-                </div>
-                <span class="availability-badge badge-prepared">In Preparation</span>
-              </li>
-            </ul>
+            <h2 id="cat-reverse-engineering-title" class="guide-section-title">Reverse Engineering</h2>
+            <p class="guide-section-text">Understanding closed systems lawfully and documenting how they work.</p>
+            <p class="guide-section-text"><span class="availability-badge badge-prepared">In Preparation</span> No articles are published in this category yet. Planned topics will appear here once their content is verified.</p>
           </section>
 
-          <section class="docs-section" id="projects-research" aria-labelledby="projects-title">
+          <section class="docs-section" id="cat-bootloaders" data-kb-section aria-labelledby="cat-bootloaders-title">
             <p class="guide-section-label">04</p>
-            <h2 id="projects-title" class="guide-section-title">Projects &amp; Research</h2>
-            <p class="guide-section-text">Project guides and the evidence each one publishes.</p>
-            <ul class="doc-list">
-              <li class="doc-item">
-                <div class="doc-item-main">
-                  <p class="doc-item-title">Project index &amp; status vocabulary</p>
-                  <p class="doc-item-desc">Authoritative project list and the meaning of each status label.</p>
-                </div>
-                <span class="availability-badge badge-available">Available</span>
-                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/docs/projects.md" target="_blank" rel="noopener noreferrer" aria-label="Read project index on GitHub">docs/projects.md</a>
-              </li>
-              <li class="doc-item">
-                <div class="doc-item-main">
-                  <p class="doc-item-title">PanaCore guide</p>
-                  <p class="doc-item-desc">Custom firmware research for the Panasonic DMP-BDT310EG&mdash;verified scope and unknowns.</p>
-                </div>
-                <span class="availability-badge badge-available">Available</span>
-                <a class="doc-item-link" href="projects/panacore.html">Guide page</a>
-              </li>
-              <li class="doc-item">
-                <div class="doc-item-main">
-                  <p class="doc-item-title">HellFireOS guide</p>
-                  <p class="doc-item-desc">Planned custom OS project for the Amazon Fire TV Box (Bueller).</p>
-                </div>
-                <span class="availability-badge badge-available">Available</span>
-                <a class="doc-item-link" href="projects/hellfireos.html">Guide page</a>
-              </li>
-            </ul>
+            <h2 id="cat-bootloaders-title" class="guide-section-title">Bootloaders</h2>
+            <p class="guide-section-text">The first code that runs&mdash;and how it decides what runs next.</p>
+            <p class="guide-section-text"><span class="availability-badge badge-prepared">In Preparation</span> No articles are published in this category yet. Planned topics will appear here once their content is verified.</p>
           </section>
 
-          <section class="docs-section" id="preservation" aria-labelledby="preservation-title">
+          <section class="docs-section" id="cat-linux-embedded" data-kb-section aria-labelledby="cat-linux-embedded-title">
             <p class="guide-section-label">05</p>
-            <h2 id="preservation-title" class="guide-section-title">Preservation</h2>
-            <p class="guide-section-text">Keeping firmware, manuals, and research alive&mdash;the Archive&rsquo;s foundation.</p>
+            <h2 id="cat-linux-embedded-title" class="guide-section-title">Linux &amp; Embedded Systems</h2>
+            <p class="guide-section-text">Embedded Linux, kernels, and userspace on constrained hardware.</p>
+            <p class="guide-section-text"><span class="availability-badge badge-prepared">In Preparation</span> No articles are published in this category yet. Planned topics will appear here once their content is verified.</p>
+          </section>
+
+          <section class="docs-section" id="cat-custom-firmware" data-kb-section aria-labelledby="cat-custom-firmware-title">
+            <p class="guide-section-label">06</p>
+            <h2 id="cat-custom-firmware-title" class="guide-section-title">Custom Firmware</h2>
+            <p class="guide-section-text">Researching and building alternative firmware responsibly.</p>
             <ul class="doc-list">
-              <li class="doc-item">
+              <li class="doc-item" data-article data-category="custom-firmware" data-tags="custom firmware research safety getting started">
                 <div class="doc-item-main">
-                  <p class="doc-item-title">OpenFW Archive concept</p>
-                  <p class="doc-item-desc">Planned categories, metadata, checksums, and moderation. No files hosted yet.</p>
+                  <p class="doc-item-title">Getting Started with Custom Firmware Research</p>
+                  <p class="doc-item-desc">An introductory, safety-first method for custom firmware research: verify the target, preserve the original firmware, record evidence levels, and publish only verified results.</p>
+                  <p class="kb-meta"><time datetime="2026-12-27">27 Dec 2026</time> <span class="availability-badge badge-available">Verified</span> <span class="tag-chip">custom firmware</span> <span class="tag-chip">research</span> <span class="tag-chip">safety</span> <span class="tag-chip">getting started</span></p>
+                  <p class="kb-related">Related: <a class="inline-link" href="devices/panasonic-dmp-bdt310eg.html">Panasonic DMP-BDT310EG</a> · <a class="inline-link" href="projects/panacore.html">PanaCore</a></p>
                 </div>
                 <span class="availability-badge badge-available">Available</span>
-                <a class="doc-item-link" href="archive.html">Archive page</a>
-              </li>
-              <li class="doc-item doc-item-prepared">
-                <div class="doc-item-main">
-                  <p class="doc-item-title">Documenting hardware for the long term</p>
-                  <p class="doc-item-desc">Guidance for recording hardware knowledge so it outlives products. Planned.</p>
-                </div>
-                <span class="availability-badge badge-prepared">In Preparation</span>
+                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/knowledge/getting-started-custom-firmware.md" target="_blank" rel="noopener noreferrer">Read article</a>
               </li>
             </ul>
           </section>
 
-          <section class="docs-section" id="security-contributing" aria-labelledby="security-title">
-            <p class="guide-section-label">06</p>
-            <h2 id="security-title" class="guide-section-title">Security &amp; Contributing</h2>
-            <p class="guide-section-text">Report problems safely and contribute code, research, or documentation.</p>
+          <section class="docs-section" id="cat-hardware-repair" data-kb-section aria-labelledby="cat-hardware-repair-title">
+            <p class="guide-section-label">07</p>
+            <h2 id="cat-hardware-repair-title" class="guide-section-title">Hardware Repair</h2>
+            <p class="guide-section-text">Diagnosing and repairing devices, from documentation to spare parts.</p>
+            <p class="guide-section-text"><span class="availability-badge badge-prepared">In Preparation</span> No articles are published in this category yet. Planned topics will appear here once their content is verified.</p>
+          </section>
+
+          <section class="docs-section" id="cat-open-source-licensing" data-kb-section aria-labelledby="cat-open-source-licensing-title">
+            <p class="guide-section-label">08</p>
+            <h2 id="cat-open-source-licensing-title" class="guide-section-title">Open Source &amp; Licensing</h2>
+            <p class="guide-section-text">Licenses, third-party rights, and compliant redistribution.</p>
             <ul class="doc-list">
-              <li class="doc-item">
+              <li class="doc-item" data-article data-category="open-source-licensing" data-tags="licensing AGPL-3.0 GPL-3.0 Apache-2.0">
                 <div class="doc-item-main">
-                  <p class="doc-item-title">Security policy</p>
-                  <p class="doc-item-desc">How to report vulnerabilities privately.</p>
+                  <p class="doc-item-title">Open-Source Licenses for Firmware Projects</p>
+                  <p class="doc-item-desc">AGPL-3.0, GPL-3.0, and Apache-2.0 in brief, third-party rights in firmware work, and how OpenFW verifies licenses before combining material.</p>
+                  <p class="kb-meta"><time datetime="2026-12-27">27 Dec 2026</time> <span class="availability-badge badge-available">Verified</span> <span class="tag-chip">licensing</span> <span class="tag-chip">AGPL-3.0</span> <span class="tag-chip">GPL-3.0</span> <span class="tag-chip">Apache-2.0</span></p>
+                  <p class="kb-related">Related: <a class="inline-link" href="projects/panacore.html">PanaCore</a> · <a class="inline-link" href="projects/hellfireos.html">HellFireOS</a></p>
                 </div>
                 <span class="availability-badge badge-available">Available</span>
-                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" aria-label="Read security policy on GitHub">SECURITY.md</a>
+                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/knowledge/licensing-for-firmware.md" target="_blank" rel="noopener noreferrer">Read article</a>
               </li>
-              <li class="doc-item">
+            </ul>
+          </section>
+
+          <section class="docs-section" id="cat-digital-preservation" data-kb-section aria-labelledby="cat-digital-preservation-title">
+            <p class="guide-section-label">09</p>
+            <h2 id="cat-digital-preservation-title" class="guide-section-title">Digital Preservation</h2>
+            <p class="guide-section-text">Keeping firmware, manuals, and knowledge alive with provenance.</p>
+            <ul class="doc-list">
+              <li class="doc-item" data-article data-category="digital-preservation" data-tags="preservation documentation metadata provenance">
                 <div class="doc-item-main">
-                  <p class="doc-item-title">Become a contributor</p>
-                  <p class="doc-item-desc">Contribution areas for beginners and experienced contributors alike.</p>
+                  <p class="doc-item-title">Documenting a Device for the Long Term</p>
+                  <p class="doc-item-desc">How OpenFW device records separate verified facts from unknowns, carry sources and provenance, and keep research status distinct from firmware compatibility.</p>
+                  <p class="kb-meta"><time datetime="2026-12-27">27 Dec 2026</time> <span class="availability-badge badge-available">Verified</span> <span class="tag-chip">preservation</span> <span class="tag-chip">documentation</span> <span class="tag-chip">metadata</span> <span class="tag-chip">provenance</span></p>
+                  <p class="kb-related">Related: <a class="inline-link" href="devices/panasonic-dmp-bdt310eg.html">Panasonic DMP-BDT310EG</a> · <a class="inline-link" href="projects/panacore.html">PanaCore</a></p>
                 </div>
                 <span class="availability-badge badge-available">Available</span>
-                <a class="doc-item-link" href="contributing.html">Contributing page</a>
+                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/knowledge/documenting-devices.md" target="_blank" rel="noopener noreferrer">Read article</a>
               </li>
-              <li class="doc-item">
+            </ul>
+          </section>
+
+          <section class="docs-section" id="cat-security-research" data-kb-section aria-labelledby="cat-security-research-title">
+            <p class="guide-section-label">10</p>
+            <h2 id="cat-security-research-title" class="guide-section-title">Security Research</h2>
+            <p class="guide-section-text">Responsible disclosure and safe research boundaries.</p>
+            <ul class="doc-list">
+              <li class="doc-item" data-article data-category="security-research" data-tags="security responsible disclosure reporting">
                 <div class="doc-item-main">
-                  <p class="doc-item-title">Code of Conduct</p>
-                  <p class="doc-item-desc">Community expectations and private reporting.</p>
+                  <p class="doc-item-title">Security Research Boundaries</p>
+                  <p class="doc-item-desc">Responsible disclosure, private reporting, and safe-research boundaries for OpenFW security work, summarized from the published security policy.</p>
+                  <p class="kb-meta"><time datetime="2026-12-27">27 Dec 2026</time> <span class="availability-badge badge-available">Verified</span> <span class="tag-chip">security</span> <span class="tag-chip">responsible disclosure</span> <span class="tag-chip">reporting</span></p>
+                  <p class="kb-related">Related: <a class="inline-link" href="projects/panacore.html">PanaCore</a> · <a class="inline-link" href="projects/hellfireos.html">HellFireOS</a></p>
                 </div>
                 <span class="availability-badge badge-available">Available</span>
-                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer" aria-label="Read Code of Conduct on GitHub">CODE_OF_CONDUCT.md</a>
+                <a class="doc-item-link" href="https://github.com/baummarder/open-fw/blob/main/knowledge/security-research-boundaries.md" target="_blank" rel="noopener noreferrer">Read article</a>
               </li>
             </ul>
           </section>
@@ -332,6 +410,7 @@
         <p class="footer-heading">Platform</p>
         <ul class="footer-nav">
           <li><a class="footer-link" href="knowledge-base.html">Knowledge Base</a></li>
+          <li><a class="footer-link" href="devices.html">Device Database</a></li>
           <li><a class="footer-link" href="archive.html">OpenFW Archive</a></li>
           <li><a class="footer-link" href="manifesto.html">Manifesto</a></li>
           <li><a class="footer-link" href="about.html">About OpenFW</a></li>
@@ -358,6 +437,6 @@
     </div>
   </footer>
 
-  <script src="assets/docs.js" defer></script>
+  <script src="assets/knowledge.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,47 @@
+{
+  "categories": [
+    "Blu-ray & DVD Players",
+    "Streaming Devices",
+    "Routers & Networking",
+    "Computers",
+    "Embedded Systems",
+    "Game Consoles",
+    "Other Consumer Electronics"
+  ],
+  "researchStatuses": [
+    "Undocumented",
+    "Not Yet Researched",
+    "Research in Progress",
+    "Partially Documented",
+    "Documented",
+    "Supported by an OpenFW Project"
+  ],
+  "devices": [
+    {
+      "id": "panasonic-dmp-bdt310eg",
+      "manufacturer": "Panasonic",
+      "model": "DMP-BDT310EG",
+      "category": "Blu-ray & DVD Players",
+      "releaseYear": null,
+      "hardwareRevision": null,
+      "processor": null,
+      "ram": null,
+      "storage": null,
+      "originalOs": null,
+      "bootloader": null,
+      "repairability": null,
+      "openFirmwareCompatibility": "No custom firmware published; research in progress",
+      "researchStatus": "Research in Progress",
+      "projects": ["panacore"],
+      "relatedArticles": ["getting-started-custom-firmware", "documenting-devices", "evidence-levels"],
+      "documentation": [
+        { "label": "PanaCore project guide", "url": "projects/panacore.html" },
+        { "label": "PanaCore repository README", "url": "https://github.com/baummarder/PanaCore/blob/main/README.md" }
+      ],
+      "sources": [
+        { "label": "PanaCore GitHub repository", "url": "https://github.com/baummarder/PanaCore" },
+        { "label": "PanaCore status note (website repository)", "url": "https://github.com/baummarder/open-fw/blob/main/projects/panacore/docs/status.md" }
+      ]
+    }
+  ]
+}
