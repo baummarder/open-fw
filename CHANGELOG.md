@@ -7,6 +7,11 @@ It is separate from live GitHub activity on the Updates page.
 
 ### 2026-12-28
 
+- **Identity:** The website landing page and repository overview now introduce the Open Firmware Collective (OpenFW) name.
+- **Projects:** Added HellFireWirelessBridge to the project index with a dedicated guide. Its current USB discovery and read-only telemetry scope is stated explicitly; USB/IP and ADB forwarding are not presented as implemented.
+
+### 2026-12-28
+
 - **Projects:** HellFireOS is now listed as In Development. Its roadmap was synced with the
   project's [ROADMAP.md](https://github.com/baummarder/HellFireOS/blob/main/ROADMAP.md).
   No working OS exists yet; the current stages are device research, firmware analysis and kernel bring-up.
