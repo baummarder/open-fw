@@ -1,6 +1,6 @@
 # Projects
 
-OpenFW hosts independent research and development efforts in open software, custom firmware, operating-system components, and technical tooling. This document is the authoritative index of projects and their status.
+The Open Firmware Collective (OpenFW) hosts independent research and development efforts in open software, custom firmware, operating-system components, and technical tooling. This document is the authoritative index of projects and their status.
 
 ## Project index
 
@@ -8,6 +8,7 @@ OpenFW hosts independent research and development efforts in open software, cust
 | --- | --- | --- | --- | --- | --- |
 | [PanaCore](../projects/panacore/README.md) | In Development | Panasonic DMP-BDT310EG | [baummarder/PanaCore](https://github.com/baummarder/PanaCore) | [README](../projects/panacore/README.md), [docs](../projects/panacore/docs/README.md) | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | [HellFireOS](../projects/hellfireos/README.md) | Planned | Amazon Fire TV Box (Bueller) | [baummarder/HellFireOS](https://github.com/baummarder/HellFireOS) | [README](../projects/hellfireos/README.md), [docs](../projects/hellfireos/docs/README.md) | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| [HellFireWirelessBridge](../projects/hellfirewirelessbridge/README.md) | In Development | ESP32-S3 DevKit | [baummarder/HellFireWirelessBridge](https://github.com/baummarder/HellFireWirelessBridge) | [README](../projects/hellfirewirelessbridge/README.md) | Not yet declared |
 
 The website at [open-fw.is-a.software](https://open-fw.is-a.software/) reflects these projects and statuses. Status must stay consistent across the website and documentation.
 
