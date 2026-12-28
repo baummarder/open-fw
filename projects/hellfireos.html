@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="HellFireOS project overview by OpenFW. A planned custom operating system project for the Amazon Fire TV Box (Bueller).">
+  <meta name="description" content="HellFireOS project guide by OpenFW. An in-development open-source operating system project for the Amazon Fire TV Box (Bueller).">
   <meta name="theme-color" content="#0b1220">
   <title>HellFireOS – OpenFW Project Guide</title>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OpenFW">
   <meta property="og:title" content="HellFireOS – OpenFW Project Guide">
-  <meta property="og:description" content="Planned custom operating system project for the Amazon Fire TV Box (Bueller).">
+  <meta property="og:description" content="In-development open-source operating system project for the Amazon Fire TV Box (Bueller).">
   <meta property="og:url" content="https://open-fw.is-a.software/projects/hellfireos.html">
   <meta property="og:image" content="https://open-fw.is-a.software/assets/social-preview.png">
   <meta property="og:image:alt" content="OpenFW – Open Source Firmware &amp; Software">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="HellFireOS – OpenFW Project Guide">
-  <meta name="twitter:description" content="Planned custom operating system project for the Amazon Fire TV Box (Bueller).">
+  <meta name="twitter:description" content="In-development open-source operating system project for the Amazon Fire TV Box (Bueller).">
   <meta name="twitter:image" content="https://open-fw.is-a.software/assets/social-preview.png">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
@@ -81,15 +81,15 @@
           <span>Project Guide</span>
         </p>
         <div class="guide-meta">
-          <span class="status-badge status-planned" data-status-badge>
+          <span class="status-badge status-dev" data-status-badge>
             <span class="status-dot" aria-hidden="true"></span>
-            <span data-field="status">Planned</span>
+            <span data-field="status">In Development</span>
           </span>
           <p class="guide-device"><span class="guide-device-label">Target device:</span> <span data-field="target">Amazon Fire TV Box (Bueller)</span></p>
         </div>
         <h1 class="guide-title" data-field="name">HellFireOS</h1>
         <p class="guide-lead" data-field="description">
-          Open-source project to create a custom operating system for the first-generation Amazon Fire TV Box (bueller), giving device owners more control over their hardware.
+          Open-source project to create a custom operating system for the first-generation Amazon Fire TV Box (bueller). Currently in device research, firmware analysis and kernel bring-up; no working OS exists yet.
         </p>
       </header>
 
@@ -100,7 +100,7 @@
           <dl class="guide-details">
             <div class="guide-detail">
               <dt>Status</dt>
-              <dd data-field="status">Planned</dd>
+              <dd data-field="status">In Development</dd>
             </div>
             <div class="guide-detail">
               <dt>Type</dt>
@@ -129,11 +129,11 @@
             </div>
           </dl>
           <p class="guide-section-text">
-            HellFireOS is an early-stage OpenFW project to create an open-source custom
-            operating system for the first-generation Amazon Fire TV Box (bueller). Its
-            GitHub repository currently contains the project information and the Apache-2.0
-            license; development details and build instructions will be added as the project
-            progresses. No completed features are claimed.
+            HellFireOS is an OpenFW project to create an open-source custom operating system for
+            the first-generation Amazon Fire TV Box (bueller). The project is In Development: the
+            repository documents device research, the boot process, the Linux kernel bring-up for
+            the device, and the gates that must be passed before any experiment on real hardware.
+            No working custom OS, firmware image, or installable system exists yet.
           </p>
           <div class="guide-actions">
             <a class="btn btn-primary" href="../hellfireos-guide.html">Read the HellFireOS user guide</a>
@@ -144,30 +144,35 @@
           <p class="guide-section-label">Target hardware</p>
           <h2 id="target-title" class="guide-section-title">Amazon Fire TV Box (Bueller)</h2>
           <p class="guide-section-text">
-            The verified target is the Amazon Fire TV Box (Bueller). The repository does
-            not currently publish verified platform capabilities, supported hardware
-            features, architecture decisions, or implementation details.
+            The target is the first-generation Amazon Fire TV Box, codename bueller, built around
+            the Qualcomm APQ8064 platform. The device profile in the repository lists sourced
+            hardware specifications. Where sources disagree, for example on the Bluetooth version
+            or the eFuse downgrade barrier, the project documents the conflict instead of picking
+            a side.
           </p>
         </section>
 
         <section class="guide-section" aria-labelledby="status-title">
           <p class="guide-section-label">Current status</p>
-          <h2 id="status-title" class="guide-section-title">Planned, with no documented implementation</h2>
+          <h2 id="status-title" class="guide-section-title">In Development, still in research stages</h2>
           <p class="guide-section-text">
-            HellFireOS remains Planned. Work has not yet been documented in this repository.
-            Its purpose is to explore the possibility of an open operating system for the
-            target device when project work begins.
+            Stages 1 to 4 of the roadmap are in progress: device research, boot and firmware
+            analysis, a reproducible development environment, and kernel and driver research. A
+            reproducible host kernel build for generic and Bueller-targeted v6.6 kernels has been
+            reproduced, and a Bueller config fragment and device tree skeleton compile. Stage 2 exit
+            criteria are not yet met. The boot safety gates G1, G2 and G3 are all not passed, so
+            no boot experiments on the device have started.
           </p>
         </section>
 
         <section class="guide-section" aria-labelledby="planning-title">
-          <p class="guide-section-label">Planning boundaries</p>
+          <p class="guide-section-label">Project boundaries</p>
           <h2 id="planning-title" class="guide-section-title">What this page does not claim</h2>
           <ul class="guide-list">
-            <li>No operating-system components are implemented or documented.</li>
-            <li>No architecture, boot process, kernel, userspace, or build decision is published.</li>
-            <li>No hardware feature or capability is described as supported.</li>
-            <li>No release, milestone, or technical finding is claimed.</li>
+            <li>No working custom OS, firmware image, or installable system exists.</li>
+            <li>No boot experiment on the device is documented as complete.</li>
+            <li>No hardware feature, such as display, input, networking or audio, is described as working.</li>
+            <li>No release or milestone beyond the research stages is claimed.</li>
           </ul>
         </section>
 
@@ -226,15 +231,20 @@
 
         <section class="guide-section" aria-labelledby="roadmap-title">
           <p class="guide-section-label">Roadmap</p>
-          <h2 id="roadmap-title" class="guide-section-title">Planned direction</h2>
+          <h2 id="roadmap-title" class="guide-section-title">Stages from research to a usable system</h2>
           <p class="guide-section-text">
-            Items come from the project README&rsquo;s stated direction. HellFireOS is Planned:
-            none of these items are completed. Managed in <code>projects.json</code>.
+            The stages follow the project&rsquo;s <a class="inline-link" href="https://github.com/baummarder/HellFireOS/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">ROADMAP.md</a>.
+            Stages move only when their exit questions are answered from verifiable sources. Managed in <code>projects.json</code>.
           </p>
           <ul class="roadmap-list" data-roadmap-list>
-            <li class="roadmap-item"><span class="roadmap-item-title">Define the direction and boundaries of a custom OS for the Amazon Fire TV Box (bueller)</span><span class="status-badge status-planned"><span class="status-dot" aria-hidden="true"></span>Planned</span></li>
-            <li class="roadmap-item"><span class="roadmap-item-title">Investigate the target platform when project work begins</span><span class="status-badge status-planned"><span class="status-dot" aria-hidden="true"></span>Planned</span></li>
-            <li class="roadmap-item"><span class="roadmap-item-title">Publish development details and build instructions as the project progresses</span><span class="status-badge status-planned"><span class="status-dot" aria-hidden="true"></span>Planned</span></li>
+            <li class="roadmap-item"><span class="roadmap-item-title">Device research and documentation</span><span class="status-badge status-dev"><span class="status-dot" aria-hidden="true"></span>In progress</span></li>
+            <li class="roadmap-item"><span class="roadmap-item-title">Boot process and firmware analysis (exit criteria not yet met)</span><span class="status-badge status-dev"><span class="status-dot" aria-hidden="true"></span>In progress</span></li>
+            <li class="roadmap-item"><span class="roadmap-item-title">Reproducible development environment (host kernel build reproduced)</span><span class="status-badge status-dev"><span class="status-dot" aria-hidden="true"></span>In progress</span></li>
+            <li class="roadmap-item"><span class="roadmap-item-title">Kernel and driver research (Bueller config and DTS skeleton compile)</span><span class="status-badge status-dev"><span class="status-dot" aria-hidden="true"></span>In progress</span></li>
+            <li class="roadmap-item"><span class="roadmap-item-title">Initial boot experiments, blocked until safety gates G1–G3 pass</span><span class="status-badge status-planned"><span class="status-dot" aria-hidden="true"></span>Planned</span></li>
+            <li class="roadmap-item"><span class="roadmap-item-title">Hardware support: display, input, networking, audio</span><span class="status-badge status-planned"><span class="status-dot" aria-hidden="true"></span>Planned</span></li>
+            <li class="roadmap-item"><span class="roadmap-item-title">First usable system on a sacrificial test unit</span><span class="status-badge status-planned"><span class="status-dot" aria-hidden="true"></span>Planned</span></li>
+            <li class="roadmap-item"><span class="roadmap-item-title">Long-term development, updates and community maintenance</span><span class="status-badge status-planned"><span class="status-dot" aria-hidden="true"></span>Planned</span></li>
           </ul>
         </section>
 
@@ -244,13 +254,12 @@
           <ul class="guide-list">
             <li><a class="inline-link" href="../hellfireos-guide.html">HellFireOS user guide (this website)</a></li>
             <li><a class="inline-link" href="https://github.com/baummarder/HellFireOS/blob/main/README.md" target="_blank" rel="noopener noreferrer">HellFireOS repository README (GitHub)</a></li>
-            <li><a class="inline-link" href="https://github.com/baummarder/HellFireOS/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">HellFireOS Apache-2.0 license (GitHub repository)</a></li>
-            <li><a class="inline-link" href="https://github.com/baummarder/HellFireOS/blob/main/USED_PROJECTS.md" target="_blank" rel="noopener noreferrer">HellFireOS used external projects (GitHub)</a></li>
+            <li><a class="inline-link" href="https://github.com/baummarder/HellFireOS/blob/main/docs/research/DEVELOPMENT_STATUS.md" target="_blank" rel="noopener noreferrer">Development status audit (GitHub)</a></li>
+            <li><a class="inline-link" href="https://github.com/baummarder/HellFireOS/blob/main/docs/research/BOOT_SAFETY_GATES.md" target="_blank" rel="noopener noreferrer">Boot safety gates (GitHub)</a></li>
+            <li><a class="inline-link" href="https://github.com/baummarder/HellFireOS/blob/main/docs/architecture/system-overview.md" target="_blank" rel="noopener noreferrer">System overview: Android and Linux paths (GitHub)</a></li>
             <li><a class="inline-link" href="https://github.com/baummarder/HellFireOS/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">HellFireOS roadmap (GitHub)</a></li>
-            <li><a class="inline-link" href="https://github.com/baummarder/open-fw/blob/main/projects/hellfireos/README.md" target="_blank" rel="noopener noreferrer">HellFireOS project README (this website repository)</a></li>
-            <li><a class="inline-link" href="https://github.com/baummarder/open-fw/blob/main/projects/hellfireos/docs/README.md" target="_blank" rel="noopener noreferrer">HellFireOS documentation index</a></li>
-            <li><a class="inline-link" href="https://github.com/baummarder/open-fw/blob/main/projects/hellfireos/docs/status.md" target="_blank" rel="noopener noreferrer">HellFireOS status statement</a></li>
-            <li><a class="inline-link" href="https://github.com/baummarder/open-fw/blob/main/projects/hellfireos/LICENSE" target="_blank" rel="noopener noreferrer">HellFireOS Apache-2.0 license</a></li>
+            <li><a class="inline-link" href="https://github.com/baummarder/HellFireOS/blob/main/USED_PROJECTS.md" target="_blank" rel="noopener noreferrer">HellFireOS used external projects (GitHub)</a></li>
+            <li><a class="inline-link" href="https://github.com/baummarder/HellFireOS/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">HellFireOS Apache-2.0 license (GitHub)</a></li>
           </ul>
         </section>
 
@@ -258,9 +267,9 @@
           <p class="guide-section-label">Documentation navigation</p>
           <h2 id="navigation-title" class="guide-section-title">Continue with the project repository</h2>
           <p class="guide-section-text">
-            The project folder is the source for its current README, status statement,
-            documentation index and license. Future technical documents should be added
-            only when verified material exists.
+            The HellFireOS repository is the source for the current README, roadmap, research notes
+            and architecture documents. New technical pages are added here only when verified
+            material exists.
           </p>
           <div class="guide-actions">
             <a class="btn btn-secondary" href="../index.html#projects">Back to all projects</a>
