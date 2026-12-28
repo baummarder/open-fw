@@ -5,7 +5,14 @@ It is separate from live GitHub activity on the Updates page.
 
 ## Published updates
 
-No verified curated updates have been published yet.
+### 2026-12-28
+
+- **Projects:** HellFireOS is now listed as In Development. Its roadmap was synced with the
+  project's [ROADMAP.md](https://github.com/baummarder/HellFireOS/blob/main/ROADMAP.md).
+  No working OS exists yet; the current stages are device research, firmware analysis and kernel bring-up.
+- **Documentation:** The HellFireOS project guide was updated with the current status,
+  project boundaries, roadmap stages and links to the research notes in the HellFireOS repository.
+- **Releases:** No release has been published for HellFireOS or PanaCore.
 
 ## Entry format
 
