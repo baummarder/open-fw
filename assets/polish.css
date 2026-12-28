@@ -1,0 +1,112 @@
+/* OpenFW visual polish layer.
+   Loaded after style.css. Only refines existing tokens and components;
+   it does not change markup, hooks or data attributes. */
+
+/* Hero: a soft accent glow behind the title for depth */
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -10% -20% auto;
+  height: 70%;
+  background: radial-gradient(60% 60% at 30% 40%, var(--accent-glow), transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+.hero-title {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.hero-lead {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+/* Stat values: gradient text matching the hero accent */
+.stat-value {
+  background: linear-gradient(120deg, var(--text) 0%, var(--accent-light) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Section titles: tighter tracking and balanced line breaks */
+.section-title {
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.section-lead,
+.lead-text {
+  text-wrap: pretty;
+}
+
+/* Project cards: a subtle top accent line and calmer radius */
+.project-card {
+  border-color: var(--border);
+}
+.project-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 18px 40px -24px rgba(76, 157, 255, 0.45);
+}
+
+/* Status badges: slightly stronger contrast */
+.status-badge {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Buttons: visible focus ring for keyboard users */
+.btn:focus-visible,
+.card-link:focus-visible,
+.inline-link:focus-visible,
+.footer-link:focus-visible,
+.resource-link:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Principles and about card: consistent hover feedback */
+.principle {
+  transition: border-color var(--transition), transform var(--transition);
+}
+.principle:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+/* Note marker and license box keep a clear reading width */
+.license-note-text,
+.projects-note {
+  max-width: 70ch;
+  text-wrap: pretty;
+}
+
+/* Mobile: comfortable spacing and readable body text */
+@media (max-width: 640px) {
+  .hero-stats {
+    gap: 16px;
+  }
+  .section-title {
+    font-size: clamp(1.75rem, 7vw, 2.25rem);
+  }
+  .card-meta-grid {
+    gap: 12px;
+  }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .principle,
+  .btn {
+    transition: none;
+  }
+  .project-card:hover,
+  .principle:hover {
+    transform: none;
+  }
+}
