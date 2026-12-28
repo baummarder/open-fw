@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HellFireWirelessBridge: an ESP32-S3 USB-host discovery and Wi-Fi telemetry prototype.">
+  <meta name="theme-color" content="#0b1220">
+  <title>HellFireWirelessBridge – Open Firmware Collective</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../assets/polish.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="Open Firmware Collective home page">
+        <img src="../assets/logo.svg" alt="" class="brand-mark" width="38" height="38">
+        <span class="brand-name">Open<span class="brand-accent">FW</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../index.html#projects">Projects</a></li>
+          <li><a class="nav-link" href="../docs.html">Documentation</a></li>
+          <li><a class="nav-link" href="../about.html">About</a></li>
+          <li><a class="nav-link nav-link-github" href="https://github.com/baummarder/HellFireWirelessBridge" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="section hero">
+      <div class="container hero-inner">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Developer Tools · In Development</span></p>
+        <h1 class="hero-title">HellFire<span class="text-gradient">WirelessBridge</span></h1>
+        <p class="hero-lead">A research prototype for a wireless connection between a Linux host and a USB device, using an ESP32-S3 DevKit as the intermediary.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/baummarder/HellFireWirelessBridge" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
+          <a class="btn btn-secondary" href="../index.html#projects">All projects</a>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container split">
+        <div class="split-intro"><p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Current implementation</span></p><h2 class="section-title">Discovery first.<br>Forwarding later.</h2></div>
+        <div class="split-content">
+          <p class="lead-text">The current firmware initializes the ESP32-S3 USB host, discovers a connected device, reads its descriptors, and exposes read-only status over Wi-Fi.</p>
+          <ul>
+            <li>ESP-IDF firmware targeting ESP32-S3.</li>
+            <li>USB device discovery and descriptor metadata.</li>
+            <li>Wi-Fi station and read-only HTTP endpoints: <code>/healthz</code> and <code>/api/v1/status</code>.</li>
+            <li>Python status client for Linux, with host-side unit tests.</li>
+            <li>GitHub Actions for host tests and firmware compilation.</li>
+          </ul>
+          <p><strong>Important:</strong> USB/IP, USB transfer forwarding, and an ADB tunnel are not implemented. This is not yet a working wireless ADB bridge.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Roadmap</h2>
+        <div class="principles-grid">
+          <div class="principle"><h3 class="principle-title">1. Firmware baseline</h3><p class="principle-text">USB host discovery, descriptor parsing, Wi-Fi status API and Linux client.</p></div>
+          <div class="principle"><h3 class="principle-title">2. Hardware validation</h3><p class="principle-text">Confirm the exact DevKit revision, native USB routing and safe power arrangement before connecting test devices.</p></div>
+          <div class="principle"><h3 class="principle-title">3. USB class support</h3><p class="principle-text">Investigate suitable class drivers and device communication within ESP32-S3 USB host limitations.</p></div>
+          <div class="principle"><h3 class="principle-title">4. Forwarding research</h3><p class="principle-text">Evaluate a realistic host-side transport design. USB/IP and ADB support remain future research, not current features.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Platform limits</h2>
+        <p class="lead-text">The ESP32-S3 USB host supports low-speed and full-speed devices, not high-speed USB. Compatibility and throughput are therefore constrained. Actual device support depends on its USB class and available driver implementation.</p>
+        <p>Hardware testing is pending. The board model and revision, schematic, USB pin routing and VBUS power design must be verified before connecting devices.</p>
+        <p>Project status: <strong>In Development</strong> · License: <strong>Not yet declared</strong>.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p class="footer-copy">Open Firmware Collective (OpenFW) · Independent open-source project.</p>
+      <p><a class="footer-link" href="../index.html">Home</a> · <a class="footer-link" href="https://github.com/baummarder/HellFireWirelessBridge">Source repository</a></p>
+    </div>
+  </footer>
+</body>
+</html>
