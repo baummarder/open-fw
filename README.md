@@ -1,11 +1,11 @@
-# OpenFW
+# Open Firmware Collective (OpenFW)
 
 Independent open-source development for custom firmware research,
 operating-system projects, open software and technical tools.
 
 ---
 
-OpenFW is an independent open-source development and research project. The
+The Open Firmware Collective (OpenFW) is an independent open-source development and research community. The
 repository contains a static website, project documentation, and the current
 OpenFW project directories.
 
