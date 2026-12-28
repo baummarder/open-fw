@@ -95,6 +95,47 @@
           "status": "Planned"
         }
       ]
+    },
+    {
+      "id": "hellfirewirelessbridge",
+      "name": "HellFireWirelessBridge",
+      "description": "A Wi-Fi-connected ESP32-S3 USB-host research prototype with device discovery and a read-only status API. USB/IP and ADB forwarding are not implemented.",
+      "label": "ESP32-S3 Connectivity Tool",
+      "type": "Developer Tools",
+      "category": "Developer Tools",
+      "target": "ESP32-S3 DevKit",
+      "status": "In Development",
+      "statusClass": "status-dev",
+      "featured": true,
+      "license": "Not yet declared",
+      "documentation": "Available",
+      "documentationUrl": "projects/hellfirewirelessbridge.html",
+      "repository": "baummarder/HellFireWirelessBridge",
+      "repositoryUrl": "https://github.com/baummarder/HellFireWirelessBridge",
+      "pageUrl": "projects/hellfirewirelessbridge.html",
+      "image": null,
+      "roadmap": [
+        {
+          "title": "ESP-IDF USB-host initialization and device discovery",
+          "status": "Implemented"
+        },
+        {
+          "title": "Wi-Fi status API and Linux command-line client",
+          "status": "Implemented"
+        },
+        {
+          "title": "Hardware validation on the selected ESP32-S3 DevKit",
+          "status": "Planned"
+        },
+        {
+          "title": "USB class-driver experiments and device communication",
+          "status": "Planned"
+        },
+        {
+          "title": "Evaluate a practical host-side forwarding architecture",
+          "status": "Planned"
+        }
+      ]
     }
   ]
 }
