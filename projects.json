@@ -45,13 +45,13 @@
     {
       "id": "hellfireos",
       "name": "HellFireOS",
-      "description": "Open-source project to create a custom operating system for the first-generation Amazon Fire TV Box (bueller), giving device owners more control over their hardware.",
+      "description": "Open-source project to create a custom operating system for the first-generation Amazon Fire TV Box (bueller). Currently in device research, firmware analysis and kernel bring-up; no working OS exists yet.",
       "label": "Custom OS Project",
       "type": "Custom Operating System",
       "category": "Custom Operating System",
       "target": "Amazon Fire TV Box (Bueller)",
-      "status": "Planned",
-      "statusClass": "status-planned",
+      "status": "In Development",
+      "statusClass": "status-dev",
       "featured": true,
       "license": "Apache-2.0",
       "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -63,15 +63,35 @@
       "image": null,
       "roadmap": [
         {
-          "title": "Define the direction and boundaries of a custom OS for the Amazon Fire TV Box (bueller)",
+          "title": "Device research and documentation",
+          "status": "Research"
+        },
+        {
+          "title": "Boot process and firmware analysis (exit criteria not yet met)",
+          "status": "Research"
+        },
+        {
+          "title": "Reproducible development environment (host kernel build reproduced)",
+          "status": "Research"
+        },
+        {
+          "title": "Kernel and driver research (Bueller config and DTS skeleton compile)",
+          "status": "Research"
+        },
+        {
+          "title": "Initial boot experiments, blocked until safety gates G1–G3 pass",
           "status": "Planned"
         },
         {
-          "title": "Investigate the target platform when project work begins",
+          "title": "Hardware support: display, input, networking, audio",
           "status": "Planned"
         },
         {
-          "title": "Publish development details and build instructions as the project progresses",
+          "title": "First usable system on a sacrificial test unit",
+          "status": "Planned"
+        },
+        {
+          "title": "Long-term development, updates and community maintenance",
           "status": "Planned"
         }
       ]
