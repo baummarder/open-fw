@@ -166,7 +166,7 @@
         <!-- New projects: add an entry to projects.json, copy a <article class="project-card">
              with matching data-project / data-field hooks, and create a matching guide page in
              projects/ with the same hooks. Static text is kept as a no-JavaScript fallback. -->
-        <form class="explorer-controls" data-explorer role="search" hidden>
+        <div class="explorer-controls" data-explorer role="search" hidden>
           <div class="explorer-fields">
             <div class="explorer-field">
               <label class="docs-search-label" for="project-search">Search projects</label>
@@ -198,7 +198,7 @@
             <button class="btn btn-secondary explorer-clear" type="button" data-explorer-clear hidden>Clear filters</button>
           </div>
           <p class="explorer-status" data-explorer-status role="status" aria-live="polite"></p>
-        </form>
+        </div>
 
         <div class="projects-grid">
           <!-- Project: PanaCore (metadata synced from projects.json) -->
@@ -242,7 +242,7 @@
                 <span class="meta-value" data-field="documentation">Available</span>
               </span>
             </div>
-            <div class="card-github" aria-label="GitHub statistics">
+            <div class="card-github" role="group" aria-label="GitHub statistics">
               <span class="card-stat">
                 <span class="meta-key">Stars</span>
                 <span class="meta-value" data-github-field="stars">&mdash;</span>
@@ -272,7 +272,7 @@
           </article>
 
           <!-- Project: HellFireOS (metadata synced from projects.json) -->
-          <article class="project-card" data-project="hellfireos" data-category="Custom Operating System" data-status="Planned" data-github-project="baummarder/HellFireOS">
+          <article class="project-card" data-project="hellfireos" data-category="Custom Operating System" data-status="In Development" data-github-project="baummarder/HellFireOS">
             <div class="card-top">
               <div class="card-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -281,9 +281,9 @@
                   <path d="M12 12c1.2 1 2 2 2 3.2A2.2 2.2 0 0 1 9.8 16c0-.9.3-1.6 1-2.2"/>
                 </svg>
               </div>
-              <span class="status-badge status-planned" data-status-badge>
+              <span class="status-badge status-dev" data-status-badge>
                 <span class="status-dot" aria-hidden="true"></span>
-                <span data-field="status">Planned</span>
+                <span data-field="status">In Development</span>
               </span>
             </div>
             <p class="card-label" data-field="label">Custom OS Project</p>
@@ -291,7 +291,7 @@
               <a class="card-link" href="projects/hellfireos.html" data-field="name" data-link-field="pageUrl">HellFireOS</a>
             </h3>
             <p class="card-desc" data-field="description">
-              Open-source project to create a custom operating system for the first-generation Amazon Fire TV Box (bueller), giving device owners more control over their hardware.
+              Open-source project to create a custom operating system for the first-generation Amazon Fire TV Box (bueller). Currently in device research, firmware analysis and kernel bring-up; no working OS exists yet.
             </p>
             <div class="card-meta card-meta-grid">
               <span class="meta-item">
@@ -311,7 +311,7 @@
                 <span class="meta-value" data-field="documentation">Available</span>
               </span>
             </div>
-            <div class="card-github" aria-label="GitHub statistics">
+            <div class="card-github" role="group" aria-label="GitHub statistics">
               <span class="card-stat">
                 <span class="meta-key">Stars</span>
                 <span class="meta-value" data-github-field="stars">&mdash;</span>
