@@ -24,50 +24,50 @@
    1. Design tokens
    -------------------------------------------------------------------------- */
 :root {
-  /* Surfaces (deep, professional dark platform palette) */
-  --bg: #070b14;
-  --bg-body: #0b111e;
-  --surface: #12192b;
-  --surface-hover: #182238;
-  --surface-soft: rgba(18, 25, 43, 0.6);
-  --surface-raised: #161f36;
+  /* Surfaces (deep, neutral platform palette — less synthetic KI dark mode) */
+  --bg: #080a0f;
+  --bg-body: #0d1117;
+  --surface: #141820;
+  --surface-hover: #1a1f29;
+  --surface-soft: rgba(20, 24, 32, 0.55);
+  --surface-raised: #171c25;
 
-  /* Borders (subtle, structured — no heavy glows) */
-  --border: #24324d;
-  --border-strong: #3d5273;
-  --border-accent: rgba(96, 165, 250, 0.35);
-  --border-focus: #60a5fa;
+  /* Borders (subtle, matte — no heavy glows or AI gradients) */
+  --border: #2a333f;
+  --border-strong: #404d5d;
+  --border-accent: rgba(107, 126, 164, 0.30);
+  --border-focus: #8a9bb4;
 
-  /* Text */
-  --text: #eef2f7;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --text-inverse: #070b14;
+  /* Text (slightly warmer, less clinical) */
+  --text: #e8eaea;
+  --text-secondary: #9aa3ad;
+  --text-muted: #6e767f;
+  --text-inverse: #080a0f;
 
-  /* Accent (professional platform blue) */
-  --accent: #3b82f6;
-  --accent-hover: #60a5fa;
-  --accent-active: #2563eb;
-  --accent-text: #eff6ff;
-  --accent-tint: rgba(59, 130, 246, 0.10);
-  --accent-border: rgba(59, 130, 246, 0.25);
+  /* Accent (muted steel blue — professional, not neon AI blue) */
+  --accent: #6b8ba4;
+  --accent-hover: #8fa8bf;
+  --accent-active: #5a778f;
+  --accent-text: #eef1f4;
+  --accent-tint: rgba(107, 126, 164, 0.08);
+  --accent-border: rgba(107, 126, 164, 0.25);
 
-  /* Semantic colors */
-  --ok: #22c55e;
-  --ok-tint: rgba(34, 197, 94, 0.12);
-  --warn: #f59e0b;
-  --warn-tint: rgba(245, 158, 11, 0.12);
-  --error: #ef4444;
-  --error-tint: rgba(239, 68, 68, 0.12);
-  --info: #3b82f6;
-  --info-tint: rgba(59, 130, 246, 0.12);
+  /* Semantic colors (muted) */
+  --ok: #6aa06a;
+  --ok-tint: rgba(106, 160, 106, 0.10);
+  --warn: #b8862e;
+  --warn-tint: rgba(184, 134, 46, 0.10);
+  --error: #b45959;
+  --error-tint: rgba(180, 89, 89, 0.10);
+  --info: #6b8ba4;
+  --info-tint: rgba(107, 126, 164, 0.10);
 
-  /* Status colors (project states) */
-  --status-dev: #3b82f6;
-  --status-planned: #f59e0b;
-  --status-open: #94a3b8;
-  --status-progress: #22c55e;
-  --status-research: #8b5cf6;
+  /* Status colors (muted) */
+  --status-dev: #6b8ba4;
+  --status-planned: #b8862e;
+  --status-open: #8a93a0;
+  --status-progress: #6aa06a;
+  --status-research: #8a7ca8;
 
   /* Typography */
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -762,7 +762,7 @@ a {
 }
 
 /* --------------------------------------------------------------------------
-   9. Cards & content blocks
+   9. Cards & content blocks (less uniform, less AI-template)
    -------------------------------------------------------------------------- */
 .card {
   display: flex;
@@ -771,13 +771,29 @@ a {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  transition: border-color var(--transition), box-shadow var(--transition),
-    background var(--transition);
+  transition: border-color var(--transition), box-shadow var(--transition);
 }
 
 .card:hover {
   border-color: var(--border-accent);
   box-shadow: var(--shadow-md);
+}
+
+/* Quiet card — no hover lift, subtler border, good for text-heavy sections */
+.card--quiet {
+  background: transparent;
+  border-color: transparent;
+}
+
+.card--quiet:hover {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Featured card — stronger presence, for primary sections */
+.card--featured {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-hover);
 }
 
 .card-header {
@@ -788,6 +804,7 @@ a {
   margin-bottom: 1.5rem;
 }
 
+/* Icon is optional now — cards can live without it */
 .card-icon {
   display: grid;
   place-items: center;
@@ -797,6 +814,11 @@ a {
   background: var(--accent-tint);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
+  flex: none;
+}
+
+.card-icon--none {
+  display: none;
 }
 
 .card-label {
@@ -817,11 +839,21 @@ a {
   margin-bottom: 0.75rem;
 }
 
+.card-title--large {
+  font-size: 1.6rem;
+}
+
 .card-desc {
   color: var(--text-secondary);
   font-size: 0.95rem;
-  line-height: 1.65;
+  line-height: 1.7;
   margin-bottom: 1.5rem;
+}
+
+.card-desc--lead {
+  font-size: 1.05rem;
+  color: var(--text);
+  line-height: 1.75;
 }
 
 .card-meta {
@@ -863,6 +895,12 @@ a {
   border-radius: var(--radius-lg);
 }
 
+.content-block--quiet {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
 .content-block--accent {
   border-left: 3px solid var(--accent);
 }
@@ -874,7 +912,20 @@ a {
 
 .content-block--warn {
   background: var(--warn-tint);
-  border-color: rgba(245, 158, 11, 0.25);
+  border-color: rgba(184, 134, 46, 0.25);
+}
+
+/* Split content — text-first layout without forced icons */
+.split-content-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  color: var(--text-secondary);
+}
+
+.split-content-text .lead-text {
+  color: var(--text);
+  font-size: 1.12rem;
 }
 
 /* --------------------------------------------------------------------------
