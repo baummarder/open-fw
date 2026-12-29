@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="HellFireOS user guide: an accessible introduction to the planned alternative operating system for the Amazon Fire TV Box (bueller), its current research status, stock Fire OS findings, and where to follow development. No installable release exists yet.">
-  <meta name="theme-color" content="#0b1220">
+  <meta name="theme-color" content="#070b14">
   <title>HellFireOS Guide – OpenFW</title>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OpenFW">
@@ -23,15 +23,10 @@
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="page-bg" aria-hidden="true">
-    <span class="glow glow-a"></span>
-    <span class="glow glow-b"></span>
-  </div>
-
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="index.html" aria-label="OpenFW home page">
-        <img src="assets/logo.svg" alt="" class="brand-mark" width="38" height="38">
+        <img src="assets/logo.svg" alt="" class="brand-mark" width="34" height="34">
         <span class="brand-name">Open<span class="brand-accent">FW</span></span>
       </a>
 
@@ -55,8 +50,8 @@
           <li><a class="nav-link" href="about.html">About</a></li>
           <li>
             <a class="nav-link nav-link-github" href="https://github.com/baummarder/open-fw" target="_blank" rel="noopener noreferrer">
-              <svg class="icon" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
-                <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38l-.01-1.33c-2.23.48-2.7-.95-2.7-.95-.36-.92-.89-1.16-.89-1.16-.73-.5.06-.49.06-.49.8.06 1.22.83 1.22.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2-.82a7.6 7.6 0 0 1 4.01 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.28l-.01 2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+              <svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38l-.01-1.33c-2.23.48-2.7-.95-2.7-.95-.36-.92-.89-1.16-.89-1.16-.73-.5.06-.49.06-.49.8.06 1.22.83 1.22.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2-.82a7.6 7.6 0 0 1 4.01 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
               </svg>
               <span>GitHub</span>
             </a>
@@ -81,14 +76,11 @@
           <span>User Guide</span>
         </p>
         <div class="guide-meta">
-          <span class="status-badge status-planned">
-            <span class="status-dot" aria-hidden="true"></span>
-            Planned — research stage
-          </span>
+          <span class="badge badge--planned status-badge">Planned &mdash; research stage</span>
           <p class="guide-device"><span class="guide-device-label">Target device:</span> Amazon Fire TV Box (1st generation, bueller)</p>
         </div>
-        <h1 class="guide-title">HellFireOS Guide</h1>
-        <p class="guide-lead">
+        <h1 class="page-title">HellFireOS Guide</h1>
+        <p class="page-lead">
           An honest introduction to HellFireOS: what it is, which device it targets, what
           research exists today&mdash;and why there is currently nothing to download or install.
           Detailed technical documentation lives in the
@@ -116,7 +108,7 @@
         </section>
 
         <section class="guide-section" id="introduction" aria-labelledby="introduction-title">
-          <p class="guide-section-label">01 · Introduction</p>
+          <p class="guide-section-label">01 &middot; Introduction</p>
           <h2 id="introduction-title" class="guide-section-title">Introduction to HellFireOS</h2>
           <p class="guide-section-text">
             HellFireOS is an open-source project to create an alternative operating system for
@@ -140,7 +132,7 @@
         </section>
 
         <section class="guide-section" id="device" aria-labelledby="device-title">
-          <p class="guide-section-label">02 · Supported device</p>
+          <p class="guide-section-label">02 &middot; Supported device</p>
           <h2 id="device-title" class="guide-section-title">Amazon Fire TV Box (bueller)</h2>
           <p class="guide-section-text">
             HellFireOS targets exactly one device: the first-generation Amazon Fire TV Box,
@@ -150,7 +142,7 @@
             for the sourced specification table. In short terms (<strong>Verified</strong> via published
             specifications summarized by Wikipedia):
           </p>
-          <dl class="guide-details">
+          <div class="guide-details">
             <div class="guide-detail">
               <dt>SoC</dt>
               <dd>Qualcomm Snapdragon 600 (APQ8064T)</dd>
@@ -175,7 +167,7 @@
               <dt>Identifiers (reported)</dt>
               <dd>Model <code>CL1130</code>; Android properties <code>AFTB</code> / <code>bueller</code></dd>
             </div>
-          </dl>
+          </div>
           <p class="guide-section-text">
             Hardware revisions, exact partition layout, and per-unit bootloader states are
             <strong>not documented yet</strong>&mdash;they are listed as open research questions in the
@@ -184,7 +176,7 @@
         </section>
 
         <section class="guide-section" id="status" aria-labelledby="status-title">
-          <p class="guide-section-label">03 · Current status</p>
+          <p class="guide-section-label">03 &middot; Current status</p>
           <h2 id="status-title" class="guide-section-title">Current project status</h2>
           <p class="guide-section-text">
             HellFireOS is <strong>Planned / early research</strong>. The repository&rsquo;s
@@ -207,12 +199,12 @@
         </section>
 
         <section class="guide-section" id="compatibility" aria-labelledby="compatibility-title">
-          <p class="guide-section-label">04 · Compatibility</p>
+          <p class="guide-section-label">04 &middot; Compatibility</p>
           <h2 id="compatibility-title" class="guide-section-title">Device and firmware compatibility</h2>
           <p class="guide-section-text">
             Two different compatibilities are easy to confuse, so this guide separates them:
           </p>
-          <dl class="guide-details">
+          <div class="guide-details">
             <div class="guide-detail">
               <dt>HellFireOS itself</dt>
               <dd>Nothing to be compatible with yet&mdash;there is no release. When one exists, it will target <code>bueller</code> only.</dd>
@@ -221,7 +213,7 @@
               <dt>Stock-research findings</dt>
               <dd>Tested by the community toolkit on exactly one build: Fire OS 5.2.7.4 (Android 5.1.1, API 22), incremental <code>656639420</code>. Other builds are unverified.</dd>
             </div>
-          </dl>
+          </div>
           <p class="guide-section-text">
             <strong>Community-reported:</strong> the tested unit identifies as model <code>AFTB</code>,
             device <code>bueller</code>, SDK 22. The toolkit refuses other models, codenames, or
@@ -233,13 +225,13 @@
           <p class="guide-section-text">
             Generic images are not a shortcut either: this device predates Android&rsquo;s Treble
             split (so no generic system images), there is no official LineageOS build for
-            `bueller`, and CoreELEC targets Amlogic platforms, not this Qualcomm chip
+            <code>bueller</code>, and CoreELEC targets Amlogic platforms, not this Qualcomm chip
             (<strong>Reported</strong> by the toolkit&rsquo;s compatibility notes).
           </p>
         </section>
 
         <section class="guide-section" id="preparation" aria-labelledby="preparation-title">
-          <p class="guide-section-label">05 · Preparation</p>
+          <p class="guide-section-label">05 &middot; Preparation</p>
           <h2 id="preparation-title" class="guide-section-title">Preparation and prerequisites</h2>
           <p class="guide-section-text">
             Since there is nothing to install, &ldquo;preparation&rdquo; today means preparing to
@@ -255,12 +247,12 @@
         </section>
 
         <section class="guide-section" id="stock-research" aria-labelledby="stock-title">
-          <p class="guide-section-label">06 · Stock research</p>
+          <p class="guide-section-label">06 &middot; Stock research</p>
           <h2 id="stock-title" class="guide-section-title">Existing stock Fire OS research</h2>
           <p class="guide-section-text">
             Community researchers have documented how far the <em>stock</em> Amazon system on
-            `bueller` can be modified. Summary of the reported findings (full, attributed
-            detail in the repository&rsquo;s
+            <code>bueller</code> can be modified. Summary of the reported findings (full,
+            attributed detail in the repository&rsquo;s
             <a class="inline-link" href="https://github.com/baummarder/HellFireOS/blob/main/docs/research/firmware.md" target="_blank" rel="noopener noreferrer">firmware research</a>
             and <a class="inline-link" href="https://github.com/baummarder/HellFireOS/blob/main/docs/guides/stock-fire-os.md" target="_blank" rel="noopener noreferrer">stock guide</a>):
           </p>
@@ -270,12 +262,10 @@
             <li><strong>Alternative launchers are apps, not an OS.</strong> Projectivy (4.36 is the last Android 5.1-compatible release) and optional Aurora Store run on stock Fire OS; they do not replace it. (<strong>Community-reported</strong>)</li>
             <li><strong>Control paths are fragile.</strong> One global ADB switch governs USB and network ADB alike; accessibility-service launch switching was rejected by this build&rsquo;s authorizer on the tested unit. (<strong>Community-reported</strong>)</li>
           </ul>
-          <div class="planned-box" role="note">
-            <p class="planned-box-title">
-              Stock research ≠ HellFireOS
-              <span class="availability-badge badge-prepared">Important</span>
-            </p>
-            <p class="planned-box-text">
+          <div class="content-block content-block--warn" role="note">
+            <p class="guide-section-label" style="margin:0 0 0.5rem;">Stock research &ne; HellFireOS</p>
+            <h3 class="card-title" style="margin:0 0 0.5rem;">Important</h3>
+            <p class="guide-section-text" style="margin:0;">
               Temporary root and debloating modify Amazon&rsquo;s stock system. They are not
               permanent root, not a bootloader unlock, and not an installation of HellFireOS.
               The original step-by-step sources are the
@@ -286,14 +276,12 @@
         </section>
 
         <section class="guide-section" id="installation" aria-labelledby="installation-title">
-          <p class="guide-section-label">07 · Installation</p>
+          <p class="guide-section-label">07 &middot; Installation</p>
           <h2 id="installation-title" class="guide-section-title">Development and installation status</h2>
-          <div class="planned-box" role="note">
-            <p class="planned-box-title">
-              No HellFireOS release exists yet
-              <span class="availability-badge badge-prepared">Coming later</span>
-            </p>
-            <p class="planned-box-text">
+          <div class="content-block content-block--warn" role="note">
+            <p class="guide-section-label" style="margin:0 0 0.5rem;">No HellFireOS release exists yet</p>
+            <h3 class="card-title" style="margin:0 0 0.5rem;">Coming later</h3>
+            <p class="guide-section-text" style="margin:0;">
               <strong>There is currently no official HellFireOS patch, image, or installable
               release&mdash;and therefore no HellFireOS installation instructions.</strong> Anyone
               offering a HellFireOS download today is not offering this project.
@@ -314,18 +302,18 @@
             Until then, the repository&mdash;not a download button&mdash;is the destination.
           </p>
           <div class="guide-actions">
-            <a class="btn btn-primary" href="https://github.com/baummarder/HellFireOS" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn--primary" href="https://github.com/baummarder/HellFireOS" target="_blank" rel="noopener noreferrer">
               <span>HellFireOS on GitHub</span>
-              <svg class="icon icon-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-                <path fill="currentColor" d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <svg class="icon icon-arrow" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+                <path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
               </svg>
             </a>
-            <a class="btn btn-secondary" href="projects/hellfireos.html">HellFireOS project page</a>
+            <a class="btn btn--outline" href="projects/hellfireos.html">HellFireOS project page</a>
           </div>
         </section>
 
         <section class="guide-section" id="troubleshooting" aria-labelledby="troubleshooting-title">
-          <p class="guide-section-label">08 · Troubleshooting</p>
+          <p class="guide-section-label">08 &middot; Troubleshooting</p>
           <h2 id="troubleshooting-title" class="guide-section-title">Troubleshooting and known limitations</h2>
           <p class="guide-section-text">
             These are documented findings about the <em>stock-research</em> environment
@@ -338,67 +326,41 @@
             <li><strong>Lost ADB/remote control.</strong> Fire OS 5 has one global ADB switch&mdash;turning off USB debugging also kills network ADB and host helpers. Paired virtual remotes also depend on preserved receiver packages; do not disable control paths before verifying an alternative.</li>
             <li><strong>&ldquo;Wrong device/build&rdquo; refusals.</strong> The toolkit deliberately rejects any model, codename, or API level other than the tested one. That refusal is protection, not a bug to bypass casually.</li>
             <li><strong>No fastboot/EDL path found.</strong> On the tested unit, <code>adb reboot edl</code> only returned to normal ADB; no usable flashing interface was established. (<strong>Reported</strong>)</li>
-            <li><strong>Unlock assumptions are dangerous.</strong> Historical unlock work covered old bootloader generations and reports say a later update fused the downgrade route. Per-unit state is <strong>Unknown</strong>&mdash;never assume unlockability.</li>
-            <li><strong>HellFireOS-specific:</strong> there is no system to troubleshoot yet. Boot experiments are a future roadmap stage, blocked on boot-process answers.</li>
           </ul>
         </section>
 
         <section class="guide-section" id="faq" aria-labelledby="faq-title">
-          <p class="guide-section-label">09 · FAQ</p>
+          <p class="guide-section-label">09 &middot; FAQ</p>
           <h2 id="faq-title" class="guide-section-title">Frequently asked questions</h2>
-          <dl class="guide-details">
+          <div class="guide-details">
             <div class="guide-detail">
               <dt>Can I install HellFireOS today?</dt>
-              <dd>No. There is no patch, image, or release. The repository is the place to follow progress.</dd>
+              <dd>No. No installable release exists yet.</dd>
             </div>
             <div class="guide-detail">
-              <dt>Is the XDA temporary-root method &ldquo;installing HellFireOS&rdquo;?</dt>
-              <dd>No. It temporarily modifies stock Fire OS in memory and disables packages. It is research background, not HellFireOS.</dd>
+              <dt>Is there a download on this website?</dt>
+              <dd>No. This guide links to the repository; the repository is the technical source of truth.</dd>
             </div>
             <div class="guide-detail">
-              <dt>Which devices are supported?</dt>
-              <dd>Only the first-generation Fire TV Box (`bueller`) is targeted. Other Fire TV models are different hardware and are not covered.</dd>
+              <dt>Does this work on newer Fire TV models?</dt>
+              <dd>No. HellFireOS targets <code>bueller</code> only. Newer Fire TV models are different hardware entirely.</dd>
             </div>
             <div class="guide-detail">
-              <dt>Can I flash LineageOS or CoreELEC instead?</dt>
-              <dd>Reported: no official LineageOS bueller build exists, generic images do not apply pre-Treble, and CoreELEC targets Amlogic platforms&mdash;not this Qualcomm device.</dd>
+              <dt>Can I help?</dt>
+              <dd>Yes&mdash;sourced findings, corrections, and questions via issues and pull requests are welcome (see <a class="inline-link" href="contributing.html">Contributing</a>).</dd>
             </div>
-            <div class="guide-detail">
-              <dt>Is my unit unlockable?</dt>
-              <dd>Unknown. Unlockability depends on bootloader generation and fuse state, which are not yet documented per revision. Do not guess.</dd>
-            </div>
-            <div class="guide-detail">
-              <dt>How can I help?</dt>
-              <dd>Read the repository documentation, verify device facts, report sourced findings, and discuss open questions. See <a class="inline-link" href="contributing.html">Contributing</a>.</dd>
-            </div>
-          </dl>
+          </div>
         </section>
 
         <section class="guide-section" id="sources" aria-labelledby="sources-title">
-          <p class="guide-section-label">10 · Sources</p>
+          <p class="guide-section-label">10 &middot; Sources</p>
           <h2 id="sources-title" class="guide-section-title">Sources and further reading</h2>
-          <p class="guide-section-text">
-            This guide summarizes the HellFireOS repository; the repository remains the
-            technical source of truth. Claims above are labelled <strong>Verified</strong> (published
-            specifications), <strong>Community-reported</strong> (toolkit/XDA findings on a tested
-            unit), or <strong>Unknown</strong> (open research questions)&mdash;planned HellFireOS
-            functionality is always described as planned.
-          </p>
           <ul class="guide-list">
-            <li><a class="inline-link" href="https://github.com/baummarder/HellFireOS" target="_blank" rel="noopener noreferrer">HellFireOS repository</a> &mdash; README, roadmap, and full documentation:</li>
-            <li><a class="inline-link" href="https://github.com/baummarder/HellFireOS/blob/main/docs/device/bueller.md" target="_blank" rel="noopener noreferrer">Device profile (bueller)</a></li>
-            <li><a class="inline-link" href="https://github.com/baummarder/HellFireOS/blob/main/docs/guides/stock-fire-os.md" target="_blank" rel="noopener noreferrer">Stock Fire OS guide</a></li>
-            <li><a class="inline-link" href="https://github.com/baummarder/HellFireOS/blob/main/docs/research/firmware.md" target="_blank" rel="noopener noreferrer">Firmware research</a> · <a class="inline-link" href="https://github.com/baummarder/HellFireOS/blob/main/docs/research/hardware.md" target="_blank" rel="noopener noreferrer">Hardware research</a> · <a class="inline-link" href="https://github.com/baummarder/HellFireOS/blob/main/docs/research/boot-process.md" target="_blank" rel="noopener noreferrer">Boot-process research</a></li>
-            <li><a class="inline-link" href="https://github.com/baummarder/HellFireOS/blob/main/docs/architecture/hellfireos-architecture.md" target="_blank" rel="noopener noreferrer">Architecture &amp; open questions</a> · <a class="inline-link" href="https://github.com/baummarder/HellFireOS/blob/main/docs/tools/third-party-tools.md" target="_blank" rel="noopener noreferrer">Third-party tools</a> · <a class="inline-link" href="https://github.com/baummarder/HellFireOS/blob/main/USED_PROJECTS.md" target="_blank" rel="noopener noreferrer">Used Projects</a></li>
-            <li><a class="inline-link" href="https://github.com/baummarder/HellFireOS/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">HellFireOS Roadmap</a></li>
-            <li><a class="inline-link" href="https://github.com/Delitants/firetv-bueller-toolkit" target="_blank" rel="noopener noreferrer">Fire TV Bueller Toolkit</a> &mdash; tested-build temporary-root/debloat workflow and compatibility notes.</li>
-            <li><a class="inline-link" href="https://xdaforums.com/t/root-guide-aftb-bueller-fire-os-5-2-7-4-temp-root-debloat-projectivy-and-aurora.4801644/" target="_blank" rel="noopener noreferrer">XDA reference thread</a> &mdash; original community guide (read online; verify details there).</li>
-            <li><a class="inline-link" href="https://en.wikipedia.org/wiki/Amazon_Fire_TV" target="_blank" rel="noopener noreferrer">Amazon Fire TV (Wikipedia)</a> &mdash; codename and published first-generation specifications.</li>
+            <li><a class="inline-link" href="https://github.com/baummarder/HellFireOS" target="_blank" rel="noopener noreferrer">baummarder/HellFireOS</a> &mdash; technical source of truth, research notes, and roadmap.</li>
+            <li><a class="inline-link" href="https://github.com/Delitants/firetv-bueller-toolkit" target="_blank" rel="noopener noreferrer">Fire TV Bueller Toolkit</a> &mdash; community toolkit behind the stock-research findings.</li>
+            <li><a class="inline-link" href="projects/hellfireos.html">HellFireOS project page</a> &mdash; OpenFW project overview.</li>
+            <li><a class="inline-link" href="contributing.html">Contributing</a> &mdash; how to submit research and corrections.</li>
           </ul>
-          <div class="guide-actions">
-            <a class="btn btn-secondary" href="projects/hellfireos.html">Back to the HellFireOS project page</a>
-            <a class="btn btn-secondary" href="knowledge-base.html">Knowledge Base</a>
-          </div>
         </section>
       </div>
     </div>
@@ -408,10 +370,10 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <a class="brand brand-footer" href="index.html" aria-label="OpenFW home page">
-          <img src="assets/logo.svg" alt="" class="brand-mark" width="32" height="32">
+          <img src="assets/logo.svg" alt="" class="brand-mark" width="30" height="30">
           <span class="brand-name">Open<span class="brand-accent">FW</span></span>
         </a>
-        <p class="footer-tagline">Technology should be open.</p>
+        <p class="footer-tagline">Open technology, built honestly.</p>
       </div>
 
       <div class="footer-nav-wrap">
@@ -429,9 +391,9 @@
         <ul class="footer-nav">
           <li><a class="footer-link" href="knowledge-base.html">Knowledge Base</a></li>
           <li><a class="footer-link" href="devices.html">Device Database</a></li>
-          <li><a class="footer-link" href="hellfireos-guide.html">HellFireOS Guide</a></li>
           <li><a class="footer-link" href="archive.html">OpenFW Archive</a></li>
           <li><a class="footer-link" href="manifesto.html">Manifesto</a></li>
+          <li><a class="footer-link" href="hellfireos-guide.html">HellFireOS Guide</a></li>
           <li><a class="footer-link" href="about.html">About OpenFW</a></li>
           <li><a class="footer-link" href="index.html#open-source">Open Source &amp; License</a></li>
         </ul>

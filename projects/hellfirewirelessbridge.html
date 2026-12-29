@@ -4,83 +4,272 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="HellFireWirelessBridge: an ESP32-S3 USB-host discovery and Wi-Fi telemetry prototype.">
-  <meta name="theme-color" content="#0b1220">
-  <title>HellFireWirelessBridge – Open Firmware Collective</title>
+  <meta name="theme-color" content="#070b14">
+  <title>HellFireWirelessBridge – OpenFW Project Guide</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenFW">
+  <meta property="og:title" content="HellFireWirelessBridge – OpenFW Project Guide">
+  <meta property="og:description" content="ESP32-S3 USB-host discovery and Wi-Fi telemetry research prototype.">
+  <meta property="og:url" content="https://open-fw.is-a.software/projects/hellfirewirelessbridge.html">
+  <meta property="og:image" content="https://open-fw.is-a.software/assets/social-preview.png">
+  <meta property="og:image:alt" content="OpenFW – Open Source Firmware &amp; Software">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HellFireWirelessBridge – OpenFW Project Guide">
+  <meta name="twitter:description" content="ESP32-S3 USB-host discovery and Wi-Fi telemetry research prototype.">
+  <meta name="twitter:image" content="https://open-fw.is-a.software/assets/social-preview.png">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="../assets/polish.css">
 </head>
-<body id="top">
+<body id="top" data-projects-src="../projects.json">
   <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="container nav-wrap">
-      <a class="brand" href="../index.html" aria-label="Open Firmware Collective home page">
-        <img src="../assets/logo.svg" alt="" class="brand-mark" width="38" height="38">
+      <a class="brand" href="../index.html" aria-label="OpenFW home page">
+        <img src="../assets/logo.svg" alt="" class="brand-mark" width="34" height="34">
         <span class="brand-name">Open<span class="brand-accent">FW</span></span>
       </a>
-      <nav class="site-nav" aria-label="Main navigation">
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-controls="site-nav">
+      <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
+        <span></span>
+      </label>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <ul class="nav-list">
           <li><a class="nav-link" href="../index.html">Home</a></li>
-          <li><a class="nav-link" href="../index.html#projects">Projects</a></li>
+          <li><a class="nav-link is-active" href="../index.html#projects" aria-current="location">Projects</a></li>
           <li><a class="nav-link" href="../docs.html">Documentation</a></li>
+          <li><a class="nav-link" href="../updates.html">Updates</a></li>
+          <li><a class="nav-link" href="../knowledge-base.html">Knowledge Base</a></li>
+          <li><a class="nav-link" href="../devices.html">Devices</a></li>
+          <li><a class="nav-link" href="../community.html">Community</a></li>
+          <li><a class="nav-link" href="../archive.html">Archive</a></li>
+          <li><a class="nav-link" href="../contributing.html">Contributing</a></li>
+          <li><a class="nav-link" href="../manifesto.html">Manifesto</a></li>
           <li><a class="nav-link" href="../about.html">About</a></li>
-          <li><a class="nav-link nav-link-github" href="https://github.com/baummarder/HellFireWirelessBridge" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li>
+            <a class="nav-link nav-link-github" href="https://github.com/baummarder/open-fw" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38l-.01-1.33c-2.23.48-2.7-.95-2.7-.95-.36-.92-.89-1.16-.89-1.16-.73-.5.06-.49.06-.49.8.06 1.22.83 1.22.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2-.82a7.6 7.6 0 0 1 4.01 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </li>
         </ul>
       </nav>
     </div>
   </header>
-  <main id="main">
-    <section class="section hero">
-      <div class="container hero-inner">
-        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Developer Tools · In Development</span></p>
-        <h1 class="hero-title">HellFire<span class="text-gradient">WirelessBridge</span></h1>
-        <p class="hero-lead">A research prototype for a wireless connection between a Linux host and a USB device, using an ESP32-S3 DevKit as the intermediary.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/baummarder/HellFireWirelessBridge" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-          <a class="btn btn-secondary" href="../index.html#projects">All projects</a>
+
+  <main id="main" class="guide-main" data-project="hellfirewirelessbridge">
+    <div class="container">
+      <a class="back-link" href="../index.html">
+        <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M19 12H5M11 6l-6 6 6 6"/>
+        </svg>
+        <span>Back to homepage</span>
+      </a>
+
+      <header class="guide-hero">
+        <p class="eyebrow">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span>Project Guide</span>
+        </p>
+        <div class="guide-meta">
+          <span class="badge badge--dev status-badge" data-status-badge>
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-field="status">In Development</span>
+          </span>
+          <p class="guide-device"><span class="guide-device-label">Target device:</span> <span data-field="target">ESP32-S3 DevKit</span></p>
         </div>
-      </div>
-    </section>
-    <section class="section">
-      <div class="container split">
-        <div class="split-intro"><p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Current implementation</span></p><h2 class="section-title">Discovery first.<br>Forwarding later.</h2></div>
-        <div class="split-content">
-          <p class="lead-text">The current firmware initializes the ESP32-S3 USB host, discovers a connected device, reads its descriptors, and exposes read-only status over Wi-Fi.</p>
-          <ul>
+        <h1 class="page-title" data-field="name">HellFireWirelessBridge</h1>
+        <p class="page-lead" data-field="description">
+          A Wi-Fi-connected ESP32-S3 USB-host research prototype with device discovery and a
+          read-only status API. USB/IP and ADB forwarding are not implemented.
+        </p>
+      </header>
+
+      <div class="guide-layout">
+        <section class="guide-section" aria-labelledby="overview-title">
+          <p class="guide-section-label">Overview</p>
+          <h2 id="overview-title" class="guide-section-title">About this project</h2>
+          <div class="guide-details">
+            <div class="guide-detail">
+              <dt>Status</dt>
+              <dd data-field="status">In Development</dd>
+            </div>
+            <div class="guide-detail">
+              <dt>Type</dt>
+              <dd data-field="type">Developer Tools</dd>
+            </div>
+            <div class="guide-detail">
+              <dt>Target</dt>
+              <dd data-field="target">ESP32-S3 DevKit</dd>
+            </div>
+            <div class="guide-detail">
+              <dt>License</dt>
+              <dd data-field="license">Not yet declared</dd>
+            </div>
+            <div class="guide-detail">
+              <dt>Documentation</dt>
+              <dd data-field="documentation">Available</dd>
+            </div>
+            <div class="guide-detail">
+              <dt>Repository</dt>
+              <dd>
+                <a class="inline-link" href="https://github.com/baummarder/HellFireWirelessBridge" data-link-field="repositoryUrl" data-field="repositoryUrl" target="_blank" rel="noopener noreferrer">baummarder/HellFireWirelessBridge</a>
+              </dd>
+            </div>
+          </div>
+          <p class="guide-section-text">
+            HellFireWirelessBridge is a research prototype for a wireless connection between a
+            Linux host and a USB device, using an ESP32-S3 DevKit as the intermediary. The current
+            firmware initializes the ESP32-S3 USB host, discovers a connected device, reads its
+            descriptors, and exposes read-only status over Wi-Fi.
+          </p>
+          <p class="guide-section-text">
+            <strong>Important:</strong> USB/IP, USB transfer forwarding, and an ADB tunnel are not
+            implemented. This is not yet a working wireless ADB bridge.
+          </p>
+        </section>
+
+        <section class="guide-section" aria-labelledby="implementation-title">
+          <p class="guide-section-label">Current implementation</p>
+          <h2 id="implementation-title" class="guide-section-title">Discovery first. Forwarding later.</h2>
+          <ul class="guide-list">
             <li>ESP-IDF firmware targeting ESP32-S3.</li>
             <li>USB device discovery and descriptor metadata.</li>
             <li>Wi-Fi station and read-only HTTP endpoints: <code>/healthz</code> and <code>/api/v1/status</code>.</li>
             <li>Python status client for Linux, with host-side unit tests.</li>
             <li>GitHub Actions for host tests and firmware compilation.</li>
           </ul>
-          <p><strong>Important:</strong> USB/IP, USB transfer forwarding, and an ADB tunnel are not implemented. This is not yet a working wireless ADB bridge.</p>
-        </div>
+        </section>
+
+        <section class="guide-section" aria-labelledby="activity-title" data-github-project="baummarder/HellFireWirelessBridge">
+          <p class="guide-section-label">Repository activity</p>
+          <h2 id="activity-title" class="guide-section-title">Latest GitHub activity</h2>
+          <p class="guide-section-text">
+            Live public data from the
+            <a class="inline-link" href="https://github.com/baummarder/HellFireWirelessBridge" target="_blank" rel="noopener noreferrer">baummarder/HellFireWirelessBridge</a>
+            repository. Activity shown here is repository activity only&mdash;it does not imply
+            completed features.
+          </p>
+          <div class="guide-details">
+            <div class="guide-detail">
+              <dt>Stars</dt>
+              <dd data-github-field="stars">&mdash;</dd>
+            </div>
+            <div class="guide-detail">
+              <dt>Forks</dt>
+              <dd data-github-field="forks">&mdash;</dd>
+            </div>
+            <div class="guide-detail">
+              <dt>Open issues</dt>
+              <dd data-github-field="issues">&mdash;</dd>
+            </div>
+            <div class="guide-detail">
+              <dt>Primary language</dt>
+              <dd data-github-field="language">&mdash;</dd>
+            </div>
+            <div class="guide-detail">
+              <dt>License (GitHub metadata)</dt>
+              <dd data-github-field="license">&mdash;</dd>
+            </div>
+            <div class="guide-detail">
+              <dt>README</dt>
+              <dd data-github-field="readme">&mdash;</dd>
+            </div>
+            <div class="guide-detail">
+              <dt>Last update</dt>
+              <dd><time data-github-field="updated">&mdash;</time></dd>
+            </div>
+            <div class="guide-detail">
+              <dt>Latest commit</dt>
+              <dd data-github-field="commit">&mdash;</dd>
+            </div>
+            <div class="guide-detail">
+              <dt>Latest release</dt>
+              <dd data-github-field="release">&mdash;</dd>
+            </div>
+          </div>
+          <p class="github-state" data-github-project-status role="status">
+            Live GitHub activity requires JavaScript. See the
+            <a class="inline-link" href="https://github.com/baummarder/HellFireWirelessBridge" target="_blank" rel="noopener noreferrer">repository on GitHub</a>.
+          </p>
+        </section>
+
+        <section class="guide-section" aria-labelledby="roadmap-title">
+          <p class="guide-section-label">Roadmap</p>
+          <h2 id="roadmap-title" class="guide-section-title">Planned direction</h2>
+          <p class="guide-section-text">
+            Items follow the goals stated in the project README. They are plans&mdash;not completed
+            features or progress claims. Managed in <code>projects.json</code>.
+          </p>
+          <ul class="roadmap-list" data-roadmap-list>
+            <li class="roadmap-item"><span class="roadmap-item-title">ESP-IDF USB-host initialization and device discovery</span><span class="status-badge status-dev"><span class="status-dot" aria-hidden="true"></span>Implemented</span></li>
+            <li class="roadmap-item"><span class="roadmap-item-title">Wi-Fi status API and Linux command-line client</span><span class="status-badge status-dev"><span class="status-dot" aria-hidden="true"></span>Implemented</span></li>
+            <li class="roadmap-item"><span class="roadmap-item-title">Hardware validation on the selected ESP32-S3 DevKit</span><span class="status-badge status-planned"><span class="status-dot" aria-hidden="true"></span>Planned</span></li>
+            <li class="roadmap-item"><span class="roadmap-item-title">USB class-driver experiments and device communication</span><span class="status-badge status-planned"><span class="status-dot" aria-hidden="true"></span>Planned</span></li>
+            <li class="roadmap-item"><span class="roadmap-item-title">Evaluate a practical host-side forwarding architecture</span><span class="status-badge status-planned"><span class="status-dot" aria-hidden="true"></span>Planned</span></li>
+          </ul>
+        </section>
       </div>
-    </section>
-    <section class="section section-alt">
-      <div class="container">
-        <h2 class="section-title">Roadmap</h2>
-        <div class="principles-grid">
-          <div class="principle"><h3 class="principle-title">1. Firmware baseline</h3><p class="principle-text">USB host discovery, descriptor parsing, Wi-Fi status API and Linux client.</p></div>
-          <div class="principle"><h3 class="principle-title">2. Hardware validation</h3><p class="principle-text">Confirm the exact DevKit revision, native USB routing and safe power arrangement before connecting test devices.</p></div>
-          <div class="principle"><h3 class="principle-title">3. USB class support</h3><p class="principle-text">Investigate suitable class drivers and device communication within ESP32-S3 USB host limitations.</p></div>
-          <div class="principle"><h3 class="principle-title">4. Forwarding research</h3><p class="principle-text">Evaluate a realistic host-side transport design. USB/IP and ADB support remain future research, not current features.</p></div>
-        </div>
-      </div>
-    </section>
-    <section class="section">
-      <div class="container">
-        <h2 class="section-title">Platform limits</h2>
-        <p class="lead-text">The ESP32-S3 USB host supports low-speed and full-speed devices, not high-speed USB. Compatibility and throughput are therefore constrained. Actual device support depends on its USB class and available driver implementation.</p>
-        <p>Hardware testing is pending. The board model and revision, schematic, USB pin routing and VBUS power design must be verified before connecting devices.</p>
-        <p>Project status: <strong>In Development</strong> · License: <strong>Not yet declared</strong>.</p>
-      </div>
-    </section>
+    </div>
   </main>
+
   <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="../index.html" aria-label="OpenFW home page">
+          <img src="../assets/logo.svg" alt="" class="brand-mark" width="30" height="30">
+          <span class="brand-name">Open<span class="brand-accent">FW</span></span>
+        </a>
+        <p class="footer-tagline">Open technology, built honestly.</p>
+      </div>
+
+      <div class="footer-nav-wrap">
+        <p class="footer-heading">Explore</p>
+        <ul class="footer-nav">
+          <li><a class="footer-link" href="../index.html">Home</a></li>
+          <li><a class="footer-link" href="../index.html#projects">Projects</a></li>
+          <li><a class="footer-link" href="../docs.html">Documentation</a></li>
+          <li><a class="footer-link" href="../updates.html">Updates</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-nav-wrap">
+        <p class="footer-heading">Platform</p>
+        <ul class="footer-nav">
+          <li><a class="footer-link" href="../knowledge-base.html">Knowledge Base</a></li>
+          <li><a class="footer-link" href="../devices.html">Device Database</a></li>
+          <li><a class="footer-link" href="../archive.html">OpenFW Archive</a></li>
+          <li><a class="footer-link" href="../manifesto.html">Manifesto</a></li>
+          <li><a class="footer-link" href="../hellfireos-guide.html">HellFireOS Guide</a></li>
+          <li><a class="footer-link" href="../about.html">About OpenFW</a></li>
+          <li><a class="footer-link" href="../index.html#open-source">Open Source &amp; License</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-nav-wrap">
+        <p class="footer-heading">Community</p>
+        <ul class="footer-nav">
+          <li><a class="footer-link" href="../community.html">Community</a></li>
+          <li><a class="footer-link" href="../contributing.html">Contributing</a></li>
+          <li><a class="footer-link" href="https://github.com/baummarder/open-fw" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a class="footer-link" href="https://github.com/baummarder/open-fw" target="_blank" rel="noopener noreferrer">Website repository</a></li>
+        </ul>
+      </div>
+    </div>
+
     <div class="container footer-bottom">
-      <p class="footer-copy">Open Firmware Collective (OpenFW) · Independent open-source project.</p>
-      <p><a class="footer-link" href="../index.html">Home</a> · <a class="footer-link" href="https://github.com/baummarder/HellFireWirelessBridge">Source repository</a></p>
+      <p class="footer-copy">&copy; 2026 OpenFW. Open-source project.</p>
+      <p class="footer-note">
+        <a class="footer-link" href="https://github.com/baummarder/open-fw/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License in repository</a>
+      </p>
     </div>
   </footer>
+
+  <script src="../assets/projects.js" defer></script>
+  <script src="../assets/github.js" defer></script>
 </body>
 </html>
