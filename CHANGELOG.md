@@ -5,6 +5,12 @@ It is separate from live GitHub activity on the Updates page.
 
 ## Published updates
 
+### 2026-12-29
+
+- **Community:** The official OpenFW Discord server is now available. The website homepage and Community page link to the server, and the platform documentation records the invite and bot setup repository.
+- **Website:** Added a dedicated Discord community banner with a direct invitation link.
+
+
 ### 2026-12-28
 
 - **Identity:** The website landing page and repository overview now introduce the Open Firmware Collective (OpenFW) name.
