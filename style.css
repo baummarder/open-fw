@@ -1102,6 +1102,20 @@ a {
   transition: border-color var(--transition), box-shadow var(--transition);
 }
 
+/* Whole-card link: click anywhere on the card to open the project page.
+   Real links inside (title, repo) sit above it via z-index. */
+.project-card .card-link--stretched {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.project-card .card-link,
+.project-card .card-repo-link {
+  position: relative;
+  z-index: 2;
+}
+
 .project-card:hover {
   border-color: var(--border-accent);
   box-shadow: var(--shadow-md);
