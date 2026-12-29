@@ -20,29 +20,24 @@ Website pages: [Community](https://open-fw.is-a.software/community.html) ·
 | Community via GitHub (issues, pull requests) | Implemented | Current collaboration channel |
 | Knowledge Base | Implemented (growing) | Category index with search/filtering and introductory Markdown articles (`knowledge/` + `knowledge.json`); empty categories marked "In Preparation" until published |
 | Device Database | Implemented (initial) | Searchable catalog (`devices.html`, `devices.json`, profiles under `devices/`); starts with the Panasonic DMP-BDT310EG, specifications marked unverified where unknown |
-| Discord community server | Planned | No server exists yet; no invite link is published |
+| Discord community server | Available | Official invite: [discord.gg/wQr92JxtuF](https://discord.gg/wQr92JxtuF) |
 | Archive file hosting, search, downloads | Planned ("Coming Soon") | `archive.html` is an illustrative layout only; it hosts no files |
 | Archive uploads, accounts, moderation backend | Planned | No backend, no user accounts, no uploads in this phase |
-| Discord bot | Not planned for now | A server, when created, starts without a bot |
+| Discord bot | In development | Separate setup repository: [OFC-Discord-Setup](https://github.com/baummarder/OFC-Discord-Setup) |
 
 ## Community structure (planned)
 
-OpenFW aims to bring together firmware developers, software developers, hardware
+OpenFW brings together firmware developers, software developers, hardware
 enthusiasts, reverse engineers, documentation contributors, and digital preservation
-enthusiasts. The planned structure is:
+enthusiasts. The current structure is:
 
 - **GitHub (today):** issues, pull requests, documentation, and project work. This is
   the only official collaboration channel at present.
-- **Discord (planned):** real-time conversation with topic channels (for example
-  firmware research, hardware and repair, documentation, preservation, and website
-  development), announcements, and community moderation. Channel names and roles will
-  be published when the server is actually created—not before.
+- **Discord (available):** real-time conversation, project channels, announcements, and community exchange. Join via [the official invite](https://discord.gg/wQr92JxtuF).
 - **Guidelines:** the [Code of Conduct](../CODE_OF_CONDUCT.md) applies to all OpenFW
   spaces, including the future Discord server. Chat-specific moderation rules will be
   published before the server opens.
-- **No automatic creation:** neither a Discord server nor a bot is created
-  automatically by this website or repository. Any future invite link will be
-  published on `community.html` and in this document together.
+- **Bot setup:** the Discord server is configured separately with the [OFC Discord Setup repository](https://github.com/baummarder/OFC-Discord-Setup). The website does not create or administer the server.
 
 ## OpenFW Archive concept
 
