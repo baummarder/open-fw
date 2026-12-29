@@ -1931,3 +1931,86 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Official Discord community banner */
+.discord-banner-section {
+  padding-top: 1.5rem;
+}
+
+.discord-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  overflow: hidden;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid rgba(88, 101, 242, 0.42);
+  border-radius: var(--radius-lg, 1.25rem);
+  background: radial-gradient(ellipse at 85% 50%, rgba(88, 101, 242, 0.24), transparent 42%), linear-gradient(120deg, #10182a, #17172b 58%, #202044);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.2);
+}
+
+.discord-banner-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 46rem;
+}
+
+.discord-banner-copy h2,
+.discord-banner-copy h3 {
+  margin: 0 0 0.75rem;
+  color: #f5f7ff;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.12;
+}
+
+.discord-banner-copy p:not(.eyebrow) {
+  max-width: 42rem;
+  color: #c8cce0;
+  line-height: 1.7;
+}
+
+.discord-banner-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+  background: #5865f2;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+.discord-banner-button:hover,
+.discord-banner-button:focus-visible {
+  background: #4752c4;
+  color: #fff;
+}
+
+.discord-banner-mark {
+  flex: 0 0 auto;
+  color: rgba(255,255,255,.92);
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -.06em;
+  text-align: right;
+}
+
+.discord-banner-mark span {
+  display: block;
+  margin-top: .35rem;
+  color: #aeb5df;
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+}
+
+.discord-banner--page {
+  margin-top: 1rem;
+}
+
+@media (max-width: 680px) {
+  .discord-banner { align-items: flex-start; flex-direction: column; }
+  .discord-banner-mark { align-self: flex-end; font-size: 2rem; }
+}
